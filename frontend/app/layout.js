@@ -125,6 +125,12 @@ export const metadata = {
     type: "profile",
     images: [
       {
+        url: `${siteUrl}/chinmaya-portrait.jpg`,
+        width: 800,
+        height: 800,
+        alt: "Chinmaya Kumar Mishra — Full Stack Developer & Application Security Engineer in Odisha, India",
+      },
+      {
         url: `${siteUrl}/chinmaya.png`,
         width: 824,
         height: 1024,
@@ -322,6 +328,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="image_src" href={`${siteUrl}/chinmaya-portrait.jpg`} />
+        <meta name="thumbnail" content={`${siteUrl}/chinmaya-portrait.jpg`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
