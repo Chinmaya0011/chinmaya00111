@@ -1,31 +1,15 @@
 {
-  "name": "chinmaya-appsec-portfolio",
+  "name": "portfolio-monorepo",
   "version": "1.0.0",
   "private": true,
+  "description": "Full-Stack Portfolio Monorepo - Next.js Frontend & Node.js Express Backend",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "generate-assets": "node scripts/generate-assets.js"
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:frontend": "npm --prefix frontend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend start",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install"
   },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "framer-motion": "^11.18.2",
-    "lucide-react": "^0.468.0",
-    "next": "^15.5.29",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwind-merge": "^2.6.0"
-  },
-  "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.33",
-    "sharp": "^0.35.5",
-    "tailwindcss": "^3.4.19"
-  },
-  "overrides": {
-    "postcss": "^8.5.33"
-  }
+  "author": "Chinmaya Kumar Mishra"
 }
-
