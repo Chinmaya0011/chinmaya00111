@@ -2,75 +2,73 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const portfolioRoutes = require("./routes/portfolioRoutes");
+const blogRoutes = require("./routes/blogRoutes");
+const contactRoutes = require("./routes/contactRoutes");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
-// Middlewares
+// Security & Parsing Middlewares
 app.use(cors({
-  origin: CLIENT_URL,
+  origin: [CLIENT_URL, "https://www.chinmayakumarmishra.sbs", "https://chinmayakumarmishra.sbs"],
   credentials: true,
 }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Security Request Logger
+// Lightweight Request Logger
 app.use((req, res, next) => {
   const timestamp = new Date().toISOString();
-  console.log(`[${timestamp}] ${req.method} ${req.url} - ${req.ip}`);
+  console.log(`[${timestamp}] ${req.method} ${req.url}`);
   next();
 });
 
-// Health check endpoint
+// System Health Check
 app.get("/api/health", (req, res) => {
   res.status(200).json({
-    status: "ok",
+    status: "healthy",
     service: "portfolio-backend",
+    version: "1.0.0",
     timestamp: new Date().toISOString(),
-    uptime: process.uptime(),
+    uptime: `${Math.floor(process.uptime())}s`
   });
 });
 
-// Contact message endpoint stub
-app.post("/api/contact", (req, res) => {
-  const { name, email, topic, message } = req.body;
+// Mount Resource Routes
+app.use("/api/portfolio", portfolioRoutes);
+app.use("/api/blogs", blogRoutes);
+app.use("/api/contact", contactRoutes);
 
-  if (!name || !email || !message) {
-    return res.status(400).json({
-      error: "Missing required fields: name, email, and message are required.",
-    });
-  }
-
-  console.log("Received contact form submission:", { name, email, topic, messageLength: message.length });
-
-  return res.status(200).json({
-    success: true,
-    message: "Thank you for reaching out. Your message has been received.",
-  });
-});
-
-// 404 Handler
+// 404 Route Handler
 app.use((req, res) => {
   res.status(404).json({
-    error: "Endpoint not found",
-    path: req.originalUrl,
+    success: false,
+    error: `Endpoint not found: ${req.method} ${req.originalUrl}`
   });
 });
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-  console.error("Unhandled Server Error:", err);
+  console.error("Internal Server Error:", err);
   res.status(500).json({
+    success: false,
     error: "Internal Server Error",
-    message: process.env.NODE_ENV === "development" ? err.message : undefined,
+    message: process.env.NODE_ENV === "development" ? err.message : undefined
   });
 });
 
 // Start Server
 if (process.env.NODE_ENV !== "test") {
   app.listen(PORT, () => {
-    console.log(`Portfolio backend server running on port ${PORT}`);
-    console.log(`Health check: http://localhost:${PORT}/api/health`);
+    console.log(`===============================================`);
+    console.log(`🚀 Portfolio Express Backend listening on :${PORT}`);
+    console.log(`   Health:    http://localhost:${PORT}/api/health`);
+    console.log(`   Portfolio: http://localhost:${PORT}/api/portfolio`);
+    console.log(`   Blogs:     http://localhost:${PORT}/api/blogs`);
+    console.log(`   Contact:   http://localhost:${PORT}/api/contact`);
+    console.log(`===============================================`);
   });
 }
 

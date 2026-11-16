@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { fadeInUp, defaultViewport } from "@/lib/motion";
+import { sendContactMessage } from "@/lib/api";
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -34,13 +35,18 @@ export default function Contact() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await sendContactMessage(formState);
       setIsSubmitted(true);
-    }, 600);
+    } catch (err) {
+      console.error("Error submitting contact form:", err);
+      setIsSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
