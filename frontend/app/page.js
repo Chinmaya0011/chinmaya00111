@@ -1,11 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import InfiniteMarquee from "@/components/ui/InfiniteMarquee";
 import Statistics from "@/components/Statistics";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import InteractiveTerminal from "@/components/InteractiveTerminal";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
+import SecurityArchitecture from "@/components/SecurityArchitecture";
 import Experience from "@/components/Experience";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
@@ -26,12 +28,14 @@ export default function Home() {
       <Navbar />
       <main className="relative">
         <Hero />
+        <InfiniteMarquee />
         <Statistics />
         <About />
         <Skills />
         <InteractiveTerminal />
         <Services />
         <Projects />
+        <SecurityArchitecture />
         <Experience />
         <Testimonials />
         <Contact />

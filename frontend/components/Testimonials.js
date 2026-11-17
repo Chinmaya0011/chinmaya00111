@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight, MessageSquareQuote } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
+import { 
+  Star, 
+  Quote, 
+  CheckCircle2, 
+  ChevronLeft, 
+  ChevronRight, 
+  MessageSquareQuote,
+  Sparkles
+} from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
+import MagneticButton from "./ui/MagneticButton";
 import { fadeInUp, defaultViewport } from "@/lib/motion";
 
 const testimonials = [
@@ -37,10 +47,92 @@ const testimonials = [
     tags: ["Next.js", "OpenAI / RAG", "GitHub API"],
     rating: 5,
   },
+  {
+    id: 4,
+    name: "V. Nair",
+    role: "Startup Founder & CTO",
+    project: "Freelance Full-Stack Web Platform",
+    content:
+      "Delivered a complex full-stack dashboard within our tight deadline. Excellent architectural choices, responsive layouts across devices, and zero security vulnerabilities reported during independent audits.",
+    tags: ["React 19", "Node.js REST", "Tailwind CSS"],
+    rating: 5,
+  }
 ];
 
 export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    skipSnaps: false,
+    dragFree: false
+  });
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const scrollTo = useCallback((index) => {
+    if (emblaApi) emblaApi.scrollTo(index);
+  }, [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  const onScroll = useCallback(() => {
+    if (!emblaApi) return;
+    const progress = Math.max(0, Math.min(1, emblaApi.scrollProgress()));
+    setScrollProgress(progress * 100);
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    onScroll();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    emblaApi.on("scroll", onScroll);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+      emblaApi.off("scroll", onScroll);
+    };
+  }, [emblaApi, onSelect, onScroll]);
+
+  // Autoplay with hover pause
+  useEffect(() => {
+    if (!emblaApi) return;
+    let isHovered = false;
+    const interval = setInterval(() => {
+      if (!isHovered && emblaApi) {
+        emblaApi.scrollNext();
+      }
+    }, 6000);
+
+    const rootNode = emblaApi.rootNode();
+    const handleEnter = () => { isHovered = true; };
+    const handleLeave = () => { isHovered = false; };
+    rootNode.addEventListener("mouseenter", handleEnter);
+    rootNode.addEventListener("mouseleave", handleLeave);
+
+    return () => {
+      clearInterval(interval);
+      rootNode.removeEventListener("mouseenter", handleEnter);
+      rootNode.removeEventListener("mouseleave", handleLeave);
+    };
+  }, [emblaApi]);
 
   return (
     <section className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent">
@@ -52,7 +144,7 @@ export default function Testimonials() {
           whileInView="visible"
           viewport={defaultViewport}
           variants={fadeInUp}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
         >
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E7E5E0] text-[11px] font-mono font-bold text-[#3B5BFF] uppercase tracking-wider mb-2.5 shadow-xs">
@@ -63,75 +155,122 @@ export default function Testimonials() {
               Trusted by Founders &amp; Engineers
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#666666] font-sans max-w-sm">
-            What founders, managers, and collaborators say about my development speed, security rigor, and architectural reliability.
-          </p>
+
+          {/* Navigation Controls in Header */}
+          <div className="flex items-center gap-2.5">
+            <MagneticButton
+              as="button"
+              onClick={scrollPrev}
+              strength={0.25}
+              className="p-2.5 rounded-xl bg-white border border-[#E7E5E0] text-[#171717] hover:border-[#3B5BFF]/50 hover:text-[#3B5BFF] transition-colors shadow-xs"
+              aria-label="Previous testimonial"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </MagneticButton>
+            <MagneticButton
+              as="button"
+              onClick={scrollNext}
+              strength={0.25}
+              className="p-2.5 rounded-xl bg-white border border-[#E7E5E0] text-[#171717] hover:border-[#3B5BFF]/50 hover:text-[#3B5BFF] transition-colors shadow-xs"
+              aria-label="Next testimonial"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </MagneticButton>
+          </div>
         </motion.div>
 
-        {/* 3 Testimonials Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {testimonials.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              variants={fadeInUp}
-              transition={{ delay: idx * 0.1 }}
-            >
-              <SpotlightCard
-                spotlightColor="rgba(59, 91, 255, 0.08)"
-                borderColor="rgba(59, 91, 255, 0.35)"
-                className="bg-white/90 backdrop-blur-md border border-[#E7E5E0] hover:border-[#3B5BFF]/50 p-6 sm:p-7 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group"
+        {/* Embla Touch / Drag Carousel Viewport */}
+        <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing rounded-2xl">
+          <div className="flex -ml-6">
+            {testimonials.map((item) => (
+              <div
+                key={item.id}
+                className="flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_33.333%] min-w-0 pl-6"
               >
-                <div>
-                  {/* Top Quote & Rating */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                <SpotlightCard
+                  spotlightColor="rgba(59, 91, 255, 0.08)"
+                  borderColor="rgba(59, 91, 255, 0.35)"
+                  className="bg-white/90 backdrop-blur-md border border-[#E7E5E0] hover:border-[#3B5BFF]/50 p-6 sm:p-7 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group"
+                >
+                  <div>
+                    {/* Top Quote & Rating */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-1">
+                        {[...Array(item.rating)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        ))}
+                      </div>
+                      <Quote className="w-6 h-6 text-[#E7E5E0] group-hover:text-[#3B5BFF]/40 transition-colors" />
+                    </div>
+
+                    {/* Testimonial Quote */}
+                    <p className="text-xs sm:text-sm text-[#444444] font-sans leading-relaxed mb-6 italic">
+                      &ldquo;{item.content}&rdquo;
+                    </p>
+                  </div>
+
+                  {/* Author Info & Verified Badge */}
+                  <div className="pt-4 border-t border-[#E7E5E0]">
+                    <div className="flex items-center justify-between mb-2">
+                      <div>
+                        <h4 className="text-sm font-bold text-[#171717] font-sans tracking-tight">
+                          {item.name}
+                        </h4>
+                        <p className="text-xs text-[#666666] font-sans">
+                          {item.role}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                        Verified
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 mt-2.5">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E7E5E0] text-[#555555]"
+                        >
+                          {tag}
+                        </span>
                       ))}
                     </div>
-                    <Quote className="w-6 h-6 text-[#E7E5E0] group-hover:text-[#3B5BFF]/40 transition-colors" />
                   </div>
+                </SpotlightCard>
+              </div>
+            ))}
+          </div>
+        </div>
 
-                  {/* Testimonial Quote */}
-                  <p className="text-xs sm:text-sm text-[#444444] font-sans leading-relaxed mb-6 italic">
-                    &ldquo;{item.content}&rdquo;
-                  </p>
-                </div>
+        {/* Carousel Bottom Indicator: Progress Bar & Dots */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="w-full sm:w-48 h-1.5 bg-[#E7E5E0] rounded-full overflow-hidden">
+            <motion.div
+              className="h-full bg-[#3B5BFF] rounded-full"
+              style={{ width: `${Math.max(25, scrollProgress)}%` }}
+              transition={{ ease: "easeOut", duration: 0.2 }}
+            />
+          </div>
 
-                {/* Author Info & Verified Badge */}
-                <div className="pt-4 border-t border-[#E7E5E0]">
-                  <div className="flex items-center justify-between mb-2">
-                    <div>
-                      <h4 className="text-sm font-bold text-[#171717] font-sans tracking-tight">
-                        {item.name}
-                      </h4>
-                      <p className="text-xs text-[#666666] font-sans">
-                        {item.role}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      Verified
-                    </span>
-                  </div>
+          <div className="flex items-center gap-2">
+            {testimonials.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollTo(idx)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  selectedIndex === idx
+                    ? "w-6 bg-[#3B5BFF]"
+                    : "w-2 bg-[#D5D3CC] hover:bg-[#888888]"
+                }`}
+                aria-label={`Jump to testimonial ${idx + 1}`}
+              />
+            ))}
+          </div>
 
-                  <div className="flex flex-wrap gap-1.5 mt-2.5">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E7E5E0] text-[#555555]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+          <span className="text-[11px] font-mono text-[#888888]">
+            Slide {selectedIndex + 1} of {testimonials.length}
+          </span>
         </div>
 
       </div>
