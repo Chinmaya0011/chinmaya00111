@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { blogPosts } from "@/data/blogsData";
+import { fetchBlogPosts } from "@/lib/api";
 import {
   BookOpen,
   ArrowRight,
@@ -47,7 +47,8 @@ export const metadata = {
   },
 };
 
-export default function BlogsPage() {
+export default async function BlogsPage() {
+  const blogPosts = await fetchBlogPosts();
   const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[0];
   const regularPosts = blogPosts.filter((p) => p.slug !== featuredPost?.slug);
 
@@ -115,35 +116,41 @@ export default function BlogsPage() {
           <div className="mb-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#666666] hover:text-[#365CF5] transition-colors mb-4 group"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors mb-3 group"
             >
               <ChevronLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to Portfolio</span>
             </Link>
 
-            <div className="flex items-center gap-2 text-[#365CF5] font-mono text-xs font-bold uppercase tracking-widest mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#365CF5]" />
-              <span>ENGINEERING WRITING // SECURE ARCHITECTURE &amp; FULL-STACK</span>
-            </div>
-
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#171717] tracking-tight font-sans mb-4">
               Engineering Publications &amp; AppSec Research
             </h1>
 
-            <p className="text-[#666666] text-base sm:text-lg max-w-3xl leading-relaxed font-sans">
+            <p className="text-[#555555] text-base sm:text-lg max-w-[68ch] leading-relaxed font-sans">
               Authoritative, production-grade technical publications covering web architecture, API authorization defenses, automated SAST static analysis, and full-stack security engineering.
             </p>
           </div>
 
+          {/* Empty State */}
+          {(!blogPosts || blogPosts.length === 0) && (
+            <div className="p-12 text-center border border-[#E7E5E0] bg-white rounded-2xl mb-12">
+              <BookOpen className="w-10 h-10 text-[#365CF5] mx-auto mb-3 opacity-60" />
+              <h2 className="text-lg font-bold text-[#171717] mb-1 font-sans">Engineering Publications</h2>
+              <p className="text-xs sm:text-sm text-[#555555] max-w-md mx-auto font-sans leading-relaxed">
+                Articles and security research are loaded dynamically from the backend REST API. Check back soon for new publications.
+              </p>
+            </div>
+          )}
+
           {/* Featured Post Card */}
           {featuredPost && (
             <div className="mb-16">
-              <div className="flex items-center justify-between mb-3 text-xs font-mono text-[#666666]">
+              <div className="flex items-center justify-between mb-3 text-xs font-mono text-[#555555]">
                 <span className="font-semibold text-[#171717] tracking-wider uppercase flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-600" />
                   FEATURED PUBLICATION
                 </span>
-                <span>DEEP DIVE ({featuredPost.readTime.toUpperCase()})</span>
+                <span>DEEP DIVE ({featuredPost.readTime?.toUpperCase() || "INVESTIGATION"})</span>
               </div>
 
               <article className="editorial-card p-6 sm:p-10 border border-[#E7E5E0] bg-white rounded-2xl relative overflow-hidden group hover:border-[#365CF5]/40 transition-all">

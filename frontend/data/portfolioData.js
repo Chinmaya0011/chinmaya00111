@@ -21,7 +21,7 @@ export const personalInfo = {
     linkedin: "https://www.linkedin.com/in/chinmaya00111/",
     portfolio: "https://www.chinmayakumarmishra.sbs/",
     email: "mailto:imchinu17@gmail.com",
-    resume: "/resumes/Chinmaya_AppSec_Resume.pdf"
+    resume: "/resumes/Chinmaya_AI_AppSec_Resume.pdf"
   },
   resumeTitle: "AI Application Security & Full-Stack Resume",
   heroIntro:
@@ -92,9 +92,17 @@ export const projects = [
   {
     id: "github-scanner",
     number: "PROJECT 01",
+    status: "Open Source",
     title: "GitHub Security Scanner",
+    subtitle: "Multi-Tenant Automated SAST & Vulnerability Triage Platform",
     description:
       "An application security platform integrating GitHub repositories with automated security scanning workflows. Designed to connect repository access, scanning processes, and vulnerability findings through a developer-facing dashboard.",
+    problem:
+      "Development teams connecting multiple GitHub repositories to automated scanners often face fragmented triage views and cross-tenant authorization risks if scan results are queried without strict ownership checks.",
+    implementation:
+      "Built a Next.js developer dashboard backed by Node.js/Express and MongoDB services that integrate with GitHub Apps via OAuth and run Semgrep static analysis workflows on repository targets.",
+    securityConsiderations:
+      "Scoped GitHub App installation tokens, verified JWT/OAuth identity claims on every scan route, and enforced tenant ownership filters on MongoDB queries to prevent cross-tenant BOLA/IDOR access.",
     technologies: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Apps", "OAuth"],
     stack: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Apps", "OAuth"],
     githubUrl: "https://github.com/chinmaya0011/github-scanner-platform",
@@ -103,9 +111,17 @@ export const projects = [
   {
     id: "ai-github-assistant",
     number: "PROJECT 02",
+    status: "Open Source",
     title: "AI GitHub Repository Assistant",
+    subtitle: "RAG Codebase Intelligence & Secure GitHub Integration",
     description:
       "An AI-powered repository assistant that enables developers to interact with code repositories through LLM-based workflows and GitHub integrations.",
+    problem:
+      "Reviewing unfamiliar repositories and tracing architectural flows manually is slow, while naive LLM repository chat tools risk leaking unauthorized files or falling prey to indirect prompt injection.",
+    implementation:
+      "Engineered a Next.js and Express.js pipeline that indexes repository context for retrieval-augmented generation (RAG) using OpenAI APIs, MongoDB storage, and GitHub Apps repository permissions.",
+    securityConsiderations:
+      "Pre-filtered vector retrieval context by authorized user/repository permissions and separated untrusted repository content from system instructions to reduce indirect prompt injection risk.",
     technologies: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Apps"],
     stack: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Apps"],
     githubUrl: "https://github.com/chinmaya0011/ai-github-chatbot",
@@ -114,9 +130,17 @@ export const projects = [
   {
     id: "booksaathi",
     number: "PROJECT 03",
+    status: "Open Source",
     title: "BookSaathi",
+    subtitle: "Multi-Tenant Practice Management & Real-Time Scheduling SaaS",
     description:
       "A multi-tenant practice management SaaS featuring appointment management, real-time updates, and integrated payment workflows.",
+    problem:
+      "Independent practices managing appointments, real-time schedule updates, and payments across multiple tenants risk double-booking races and cross-workspace data exposure.",
+    implementation:
+      "Developed a multi-tenant Next.js and Node.js SaaS using MongoDB atomic updates for slot integrity and Socket.IO channels for real-time schedule synchronization.",
+    securityConsiderations:
+      "Enforced organization-scoped tenant identifiers across database read/write operations and authenticated Socket.IO room subscriptions to isolate workspace data.",
     technologies: ["Next.js", "React", "Node.js", "MongoDB", "Socket.IO"],
     stack: ["Next.js", "React", "Node.js", "MongoDB", "Socket.IO"],
     githubUrl: "https://github.com/chinmaya0011/booksaathi-saas",
@@ -167,6 +191,7 @@ export const servicesData = [
     number: "01",
     id: "web-app-dev",
     title: "Web Application Development",
+    contactTopic: "Full-Stack Development Project",
     description: "Build modern, scalable, responsive web applications for businesses and startups.",
     services: [
       "Business websites and landing pages.",
@@ -181,22 +206,25 @@ export const servicesData = [
   },
   {
     number: "02",
-    id: "android-dev",
-    title: "Android Application Development",
-    description: "Develop modern Android applications with reliable backend integration and practical user experiences.",
+    id: "ai-llm-sec",
+    title: "AI & LLM Application Security",
+    contactTopic: "Application Security / Code Audit",
+    description: "Evaluate and harden LLM-powered features, RAG pipelines, and AI integrations against prompt injection and data leakage.",
     services: [
-      "Android application development.",
-      "API and backend integration.",
-      "Authentication and user management.",
-      "Database integration.",
-      "Application maintenance and improvements."
+      "RAG permission and tenant-isolation review.",
+      "Prompt injection and context boundary hardening.",
+      "AI tool-calling & API authorization review.",
+      "LLM-assisted SAST workflow integration.",
+      "Output validation and guardrail design."
     ],
-    technologies: ["Android", "REST APIs", "Node.js", "MongoDB", "Auth"]
+    technologies: ["OpenAI API", "RAG", "Prompt Hardening", "Guardrails", "Node.js"],
+    disclaimer: "All security reviews are conducted strictly with explicit authorization and an agreed scope."
   },
   {
     number: "03",
     id: "app-security",
     title: "Application Security & Vulnerability Assessment",
+    contactTopic: "Application Security / Code Audit",
     description: "Help businesses identify and understand security weaknesses in their web applications and APIs.",
     services: [
       "Authorized web application security testing.",
@@ -215,6 +243,7 @@ export const servicesData = [
     number: "04",
     id: "freelance-engineering",
     title: "Part-Time & Freelance Engineering",
+    contactTopic: "Freelance / Part-Time Engineering",
     description: "Provide flexible technical support for startups, small businesses, and development teams.",
     services: [
       "Part-time development.",

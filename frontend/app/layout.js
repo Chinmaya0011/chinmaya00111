@@ -1,17 +1,19 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -26,54 +28,28 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chinmaya Kumar Mishra | Full Stack Developer & Application Security in Odisha, India",
+    default: "Chinmaya Kumar Mishra | AI Application Security Engineer & Full-Stack Engineer",
     template: "%s | Chinmaya Kumar Mishra",
   },
   description:
-    "Chinmaya Kumar Mishra is a Full Stack Developer based in Ganjam, Odisha, India, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security. Explore modern web development projects and secure application engineering.",
+    "Chinmaya Kumar Mishra is an AI Application Security Engineer and Full-Stack Engineer based in Bhubaneswar, Odisha, India, specializing in Next.js, Node.js, OWASP API security, Semgrep AST scanning, and LLM security engineering.",
   keywords: [
-    // Primary Role & Technology Keywords
-    "Full Stack Developer in Odisha",
-    "Full Stack Developer in Ganjam",
-    "Full Stack Developer in Berhampur",
-    "Web Developer in Berhampur",
-    "Software Developer in Odisha",
-    "MERN Stack Developer in Odisha",
-    "React Developer in Odisha",
-    "Next.js Developer in India",
-    "Node.js Developer in India",
-    "Application Security Engineer in India",
-    // Local SEO & Geographical Keywords
-    "Khallikote, Odisha",
-    "Ganjam, Odisha",
-    "Berhampur, Odisha",
-    "Rambha, Odisha",
-    "Khordha, Odisha",
-    "Bhubaneswar, Odisha",
-    "Keshpur, Odisha",
-    "PIN Code 761029",
-    "PIN Code 761030",
-    "761029",
-    "761030",
-    // Technical Skills & Capabilities
     "Chinmaya Kumar Mishra",
-    "Chinmaya Mishra",
-    "React.js",
+    "AI Application Security Engineer",
+    "Application Security Engineer",
+    "Full Stack Engineer",
+    "Product Security Engineer",
+    "OWASP Top 10",
+    "BOLA IDOR Mitigation",
+    "Semgrep AST",
+    "LLM Security",
+    "RAG Security",
     "Next.js",
+    "React",
     "Node.js",
     "Express.js",
     "MongoDB",
-    "MERN Stack",
-    "REST APIs",
-    "Application Security",
-    "Web Security",
-    "OWASP Top 10",
-    "OAuth 2.0",
-    "Secure Code Review",
-    "Vulnerability Analysis",
-    "GitHub Apps",
-    "Docker",
-    "Freelance Web Developer India",
+    "Bhubaneswar, Odisha, India",
   ],
   authors: [{ name: "Chinmaya Kumar Mishra", url: `${siteUrl}/` }],
   creator: "Chinmaya Kumar Mishra",
@@ -82,7 +58,7 @@ export const metadata = {
     canonical: `${siteUrl}/`,
   },
   category: "technology",
-  classification: "Full Stack Developer and Application Security Portfolio",
+  classification: "AI Application Security and Full-Stack Engineering Portfolio",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -117,9 +93,9 @@ export const metadata = {
     google: "XWfRmtiHt4gGRl2kjgSULgG3lEOqQ0kQMCd688OF3G8",
   },
   openGraph: {
-    title: "Chinmaya Kumar Mishra | Full Stack Developer & AppSec Engineer",
+    title: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
     description:
-      "Chinmaya Kumar Mishra is a Full Stack Developer based in Ganjam, Odisha, India, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security.",
+      "AI Application Security Engineer and Full-Stack Engineer building secure web systems, Semgrep AST scanning workflows, and LLM-driven vulnerability tooling.",
     url: `${siteUrl}/`,
     siteName: "Chinmaya Kumar Mishra Portfolio",
     locale: "en_IN",
@@ -129,27 +105,27 @@ export const metadata = {
         url: `${siteUrl}/chinmaya-portrait.jpg`,
         width: 800,
         height: 800,
-        alt: "Chinmaya Kumar Mishra — Full Stack Developer & Application Security Engineer in Odisha, India",
+        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
       },
       {
         url: `${siteUrl}/chinmaya.png`,
         width: 824,
         height: 1024,
-        alt: "Chinmaya Kumar Mishra — Full Stack Developer & Application Security Engineer in Odisha, India",
+        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
       },
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Chinmaya Kumar Mishra — Full Stack Developer & Application Security Portfolio",
+        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineering Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chinmaya Kumar Mishra | Full Stack Developer in Odisha, India",
+    title: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
     description:
-      "Full Stack Developer based in Ganjam, Odisha, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security.",
+      "Building resilient full-stack systems, Semgrep AST workflows, and AI-assisted vulnerability analysis.",
     images: [`${siteUrl}/og-image.png`],
     creator: "@chinmaya00111",
   },
@@ -182,38 +158,18 @@ const structuredData = {
         caption: "Chinmaya Kumar Mishra",
       },
       jobTitle: [
-        "Full Stack Developer",
+        "AI Application Security Engineer",
         "Application Security Engineer",
-        "Software Developer",
+        "Full-Stack Engineer",
       ],
       description:
-        "Chinmaya Kumar Mishra is a Full Stack Developer based in Ganjam, Odisha, India, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security.",
+        "Chinmaya Kumar Mishra is an AI Application Security Engineer and Full-Stack Engineer based in Bhubaneswar, Odisha, India, specializing in Next.js, Node.js, API security, Semgrep SAST, and LLM security.",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Ganjam",
+        addressLocality: "Bhubaneswar",
         addressRegion: "Odisha",
-        postalCode: "761029",
         addressCountry: "IN",
       },
-      homeLocation: {
-        "@type": "Place",
-        name: "Ganjam, Odisha, India",
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: "19.3800",
-          longitude: "85.0500",
-        },
-      },
-      areaServed: [
-        { "@type": "AdministrativeArea", name: "Ganjam, Odisha" },
-        { "@type": "AdministrativeArea", name: "Berhampur, Odisha" },
-        { "@type": "AdministrativeArea", name: "Khallikote, Odisha" },
-        { "@type": "AdministrativeArea", name: "Rambha, Odisha" },
-        { "@type": "AdministrativeArea", name: "Keshpur, Odisha" },
-        { "@type": "AdministrativeArea", name: "Bhubaneswar, Odisha" },
-        { "@type": "AdministrativeArea", name: "Khordha, Odisha" },
-        { "@type": "Country", name: "India" },
-      ],
       worksFor: {
         "@type": "Organization",
         name: "Secure Code LLC",
@@ -233,21 +189,19 @@ const structuredData = {
         "https://www.linkedin.com/in/chinmaya00111/",
       ],
       knowsAbout: [
-        "Full Stack Web Development",
-        "MERN Stack",
-        "React.js",
+        "Application Security",
+        "AI Security Engineering",
+        "Full-Stack Web Development",
         "Next.js",
+        "React",
         "Node.js",
         "Express.js",
-        "REST APIs",
         "MongoDB",
-        "Application Security",
-        "Web Security",
         "OWASP Top 10",
         "OAuth 2.0",
+        "Semgrep SAST",
         "Secure Code Review",
-        "Vulnerability Analysis",
-        "Docker",
+        "RAG Security",
         "GitHub Apps",
       ],
     },
@@ -255,14 +209,10 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | Full Stack Developer & AppSec Portfolio",
-      alternateName: [
-        "Chinmaya Mishra Portfolio",
-        "Chinmay Kumar Mishra Web Developer",
-      ],
+      name: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Portfolio",
       inLanguage: "en-IN",
       description:
-        "Official portfolio of Chinmaya Kumar Mishra: Full Stack Developer specializing in React, Next.js, Node.js, and Application Security across Ganjam, Berhampur, and Odisha, India.",
+        "Official portfolio and engineering blog of Chinmaya Kumar Mishra: AI Application Security Engineer and Full-Stack Engineer.",
       publisher: {
         "@id": `${siteUrl}/#person`,
       },
@@ -271,7 +221,7 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profilepage`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | Full Stack Developer in Odisha, India",
+      name: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
@@ -280,7 +230,7 @@ const structuredData = {
         "@id": `${siteUrl}/#primaryimage`,
         url: `${siteUrl}/chinmaya.png`,
         contentUrl: `${siteUrl}/chinmaya.png`,
-        caption: "Chinmaya Kumar Mishra — Full Stack Developer & Application Security Engineer",
+        caption: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
       },
       mainEntity: {
         "@id": `${siteUrl}/#person`,
@@ -327,7 +277,11 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${ibmPlexSans.variable} ${jetBrainsMono.variable} font-sans`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="image_src" href={`${siteUrl}/chinmaya-portrait.jpg`} />
         <meta name="thumbnail" content={`${siteUrl}/chinmaya-portrait.jpg`} />
@@ -338,13 +292,11 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className={`min-h-screen bg-[#FAF9F6] text-[#171717] antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative ${inter.className}`}
+        className="min-h-screen bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative"
       >
         <SmoothScroll>
           <AnimatedBackground />
-          <div className="relative z-10">
-            {children}
-          </div>
+          <div className="relative z-10">{children}</div>
         </SmoothScroll>
       </body>
     </html>

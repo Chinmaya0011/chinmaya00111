@@ -1,46 +1,59 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import InfiniteMarquee from "@/components/ui/InfiniteMarquee";
-import Statistics from "@/components/Statistics";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import InteractiveTerminal from "@/components/InteractiveTerminal";
-import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import SecurityArchitecture from "@/components/SecurityArchitecture";
+import SecurityWriting from "@/components/SecurityWriting";
 import Experience from "@/components/Experience";
-import Testimonials from "@/components/Testimonials";
+import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { fetchPortfolio, fetchBlogPosts } from "@/lib/api";
 
 export const metadata = {
-  title: "Chinmaya Kumar Mishra | Full Stack Developer & Application Security in Odisha, India",
+  title: "Chinmaya Kumar Mishra | AI Application Security Engineer & Full-Stack Engineer",
   description:
-    "Chinmaya Kumar Mishra is a Full Stack Developer based in Ganjam, Odisha, India, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security. Explore modern web development projects and secure application engineering.",
+    "Portfolio of Chinmaya Kumar Mishra — AI Application Security Engineer and Full-Stack Engineer building secure web systems, Semgrep AST tooling, and LLM-driven vulnerability workflows.",
   alternates: {
     canonical: "https://www.chinmayakumarmishra.sbs/",
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [portfolio, blogPosts] = await Promise.all([
+    fetchPortfolio(),
+    fetchBlogPosts(),
+  ]);
+
   return (
-    <div className="min-h-screen bg-transparent text-[#171717] selection:bg-[#3B5BFF]/15 selection:text-[#3B5BFF]">
-      <Navbar />
+    <div className="min-h-screen bg-transparent text-[#171717]">
+      <Navbar personalInfo={portfolio.personalInfo} />
       <main className="relative">
-        <Hero />
-        <InfiniteMarquee />
-        <Statistics />
-        <About />
-        <Skills />
-        <InteractiveTerminal />
-        <Services />
-        <Projects />
+        <Hero personalInfo={portfolio.personalInfo} />
+        <About
+          personalInfo={portfolio.personalInfo}
+          education={portfolio.education}
+          certifications={portfolio.certifications}
+        />
+        <Skills expertiseAreas={portfolio.expertiseAreas} />
+        <InteractiveTerminal personalInfo={portfolio.personalInfo} />
+        <Projects projects={portfolio.projects} />
         <SecurityArchitecture />
-        <Experience />
-        <Testimonials />
-        <Contact />
+        <SecurityWriting posts={blogPosts} />
+        <Experience experiences={portfolio.experiences} />
+        <Services
+          servicesData={portfolio.servicesData}
+          clientExperience={portfolio.clientExperience}
+          servicesCta={portfolio.servicesCta}
+        />
+        <Contact
+          personalInfo={portfolio.personalInfo}
+          servicesCta={portfolio.servicesCta}
+        />
       </main>
-      <Footer />
+      <Footer personalInfo={portfolio.personalInfo} />
     </div>
   );
 }

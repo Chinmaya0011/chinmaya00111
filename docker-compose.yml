@@ -1,0 +1,65 @@
+services:
+  portfolio-mongo:
+    image: mongo:7
+    container_name: portfolio-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: portfolio
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - portfolio-network
+
+  portfolio-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: portfolio-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_URL: http://localhost:3000
+      MONGODB_URI: mongodb://portfolio-mongo:27017/portfolio
+    expose:
+      - "5000"
+    depends_on:
+      - portfolio-mongo
+    networks:
+      - portfolio-network
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  portfolio-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        DOCKER_BUILD: "1"
+        BACKEND_INTERNAL_URL: http://portfolio-backend:5000
+    container_name: portfolio-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      portfolio-backend:
+        condition: service_healthy
+    networks:
+      - portfolio-network
+
+volumes:
+  mongo-data:
+
+networks:
+  portfolio-network:
+    driver: bridge

@@ -15,7 +15,7 @@ module.exports = {
         border: "#E7E5E0",
         "border-dark": "#D5D3CC",
         primary: "#171717",
-        secondary: "#666666",
+        secondary: "#555555",
         accent: {
           DEFAULT: "#365CF5",
           hover: "#2548D9",
@@ -24,24 +24,16 @@ module.exports = {
       },
       fontFamily: {
         sans: [
-          "var(--font-inter)",
-          "Inter",
+          "var(--font-sans)",
+          "IBM Plex Sans",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
-          "Roboto",
           "sans-serif",
         ],
-        serif: [
-          "Newsreader",
-          "Georgia",
-          "Cambria",
-          "'Times New Roman'",
-          "serif",
-        ],
         mono: [
-          "var(--font-jetbrains-mono)",
-          "'JetBrains Mono'",
+          "var(--font-mono)",
+          "JetBrains Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

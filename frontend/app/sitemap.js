@@ -1,8 +1,8 @@
-import { getAllPosts } from "@/data/blogsData";
+import { fetchBlogPosts } from "@/lib/api";
 
-export default function sitemap() {
+export default async function sitemap() {
   const baseUrl = "https://www.chinmayakumarmishra.sbs";
-  const posts = getAllPosts();
+  const posts = await fetchBlogPosts();
 
   const blogUrls = posts.map((post) => ({
     url: `${baseUrl}/blogs/${post.slug}`,

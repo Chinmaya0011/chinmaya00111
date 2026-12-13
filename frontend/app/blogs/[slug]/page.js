@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogArticleContent from "@/components/BlogArticleContent";
-import { getPostBySlug, getAllPosts } from "@/data/blogsData";
+import { fetchBlogPostBySlug, fetchBlogPosts } from "@/lib/api";
 import {
   ChevronLeft,
   Calendar,
@@ -15,16 +15,18 @@ import {
 
 const siteUrl = "https://www.chinmayakumarmishra.sbs";
 
-export function generateStaticParams() {
-  const posts = getAllPosts();
-  return posts.map((post) => ({
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const posts = await fetchBlogPosts();
+  return (posts || []).map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await fetchBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -73,7 +75,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await fetchBlogPostBySlug(slug);
 
   if (!post) {
     notFound();

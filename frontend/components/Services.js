@@ -1,46 +1,62 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Globe, 
-  Smartphone, 
-  ShieldCheck, 
-  Briefcase, 
-  CheckCircle2, 
-  ArrowRight, 
-  Mail, 
-  MessageSquare, 
-  MapPin, 
+import {
+  Globe,
+  Cpu,
+  ShieldCheck,
+  Briefcase,
+  CheckCircle2,
+  ArrowRight,
+  MessageSquare,
   Phone,
   AlertCircle,
   Award,
-  Sparkles
 } from "lucide-react";
 import { servicesData, clientExperience, servicesCta } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import MagneticButton from "./ui/MagneticButton";
 import { fadeInUp, defaultViewport } from "@/lib/motion";
 
-export default function Services() {
+export default function Services({
+  servicesData: propServicesData,
+  clientExperience: propClientExperience,
+  servicesCta: propServicesCta,
+}) {
+  const services = propServicesData || servicesData;
+  const clientExp = propClientExperience || clientExperience;
+  const cta = propServicesCta || servicesCta;
+
   const serviceIcons = {
     "web-app-dev": Globe,
-    "android-dev": Smartphone,
+    "ai-llm-sec": Cpu,
     "app-security": ShieldCheck,
-    "freelance-engineering": Briefcase
+    "freelance-engineering": Briefcase,
   };
 
-  const serviceGradients = {
-    "web-app-dev": "from-blue-500/10 to-indigo-500/10 text-blue-600 border-blue-500/20",
-    "android-dev": "from-emerald-500/10 to-teal-500/10 text-emerald-600 border-emerald-500/20",
-    "app-security": "from-purple-500/10 to-pink-500/10 text-purple-600 border-purple-500/20",
-    "freelance-engineering": "from-amber-500/10 to-orange-500/10 text-amber-600 border-amber-500/20"
+  const serviceBadgeStyles = {
+    "web-app-dev": "bg-[#365CF5]/10 text-[#2548D9] border-[#365CF5]/20",
+    "ai-llm-sec": "bg-slate-900/5 text-[#171717] border-slate-900/15",
+    "app-security": "bg-emerald-500/10 text-emerald-800 border-emerald-600/20",
+    "freelance-engineering": "bg-amber-500/10 text-amber-800 border-amber-600/20",
+  };
+
+  const handleInquireClick = (e, topic) => {
+    e.preventDefault();
+    if (topic) {
+      window.dispatchEvent(new CustomEvent("selectContactTopic", { detail: topic }));
+    }
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = `/#contact`;
+    }
   };
 
   return (
     <section id="services" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -48,29 +64,23 @@ export default function Services() {
           variants={fadeInUp}
           className="max-w-3xl mb-12 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E7E5E0] text-[11px] font-mono font-bold text-[#3B5BFF] uppercase tracking-wider mb-2.5 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#3B5BFF]" />
-            <span>SERVICES &amp; CONSULTING // 04</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-3 font-sans">
             Services &amp; Technical Consulting
           </h2>
 
-          <p className="text-sm sm:text-base font-semibold text-[#3B5BFF] font-mono uppercase tracking-wider mb-3">
-            Full-Stack Engineering · Security Audits · Technical Architecture
+          <p className="text-xs sm:text-sm font-semibold text-[#2548D9] font-mono uppercase tracking-wider mb-3">
+            Full-Stack Engineering · AI Security · Authorized AppSec Assessments
           </p>
 
-          <p className="text-[#666666] text-sm sm:text-base leading-relaxed font-sans">
-            I partner with startups, product companies, and founders to build scalable digital applications, audit source code, and remediate application security risks. Available for freelance engagements, contract development, and technical consulting.
+          <p className="text-[#555555] text-base leading-relaxed font-sans max-w-[58ch]">
+            Alongside full-time engineering, I partner with startups and product teams on selective contract builds, LLM security hardening, and authorized application security reviews.
           </p>
         </motion.div>
 
-        {/* 4 Professional Service Spotlight Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-          {servicesData.map((item, idx) => {
+          {services.map((item, idx) => {
             const Icon = serviceIcons[item.id] || Globe;
-            const gradientStyle = serviceGradients[item.id] || serviceGradients["web-app-dev"];
+            const badgeStyle = serviceBadgeStyles[item.id] || serviceBadgeStyles["web-app-dev"];
 
             return (
               <motion.div
@@ -83,65 +93,56 @@ export default function Services() {
                 className="h-full"
               >
                 <SpotlightCard
-                  spotlightColor="rgba(59, 91, 255, 0.08)"
-                  borderColor="rgba(59, 91, 255, 0.35)"
-                  className="rounded-2xl bg-white/90 backdrop-blur-md border border-[#E7E5E0] hover:border-[#3B5BFF]/50 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group"
+                  spotlightColor="rgba(54, 92, 245, 0.08)"
+                  borderColor="rgba(54, 92, 245, 0.35)"
+                  className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E5E0] hover:border-[#365CF5]/50 p-6 sm:p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group"
                 >
                   <div>
-                    {/* Card Header: Service Number & Icon */}
                     <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E7E5E0]">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradientStyle} flex items-center justify-center shrink-0 border group-hover:scale-105 transition-transform`}>
+                        <div className={`w-10 h-10 rounded-xl ${badgeStyle} flex items-center justify-center shrink-0 border group-hover:scale-105 transition-transform`}>
                           <Icon className="w-5 h-5" />
                         </div>
-                        <span className="font-mono text-xs font-bold text-[#3B5BFF] uppercase tracking-wider">
-                          SERVICE {item.number}
+                        <span className="font-mono text-xs font-bold text-[#2548D9] uppercase tracking-wider">
+                          TRACK {item.number}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#888888] font-bold">
-                        DELIVERABLE
-                      </span>
                     </div>
 
-                    {/* Service Title */}
                     <h3 className="text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight mb-2.5">
                       {item.title}
                     </h3>
 
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-[#666666] font-sans leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-6">
                       {item.description}
                     </p>
 
-                    {/* Services Checklist */}
                     <div className="space-y-2 mb-6">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#888888] font-bold block mb-2">
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#5C5B56] font-bold block mb-2">
                         Scope of Deliverables
                       </span>
                       {item.services.map((srv, sIdx) => (
-                        <div key={sIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#444444] font-sans">
-                          <CheckCircle2 className="w-4 h-4 text-[#3B5BFF] shrink-0 mt-0.5" />
+                        <div key={sIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333] font-sans">
+                          <CheckCircle2 className="w-4 h-4 text-[#365CF5] shrink-0 mt-0.5" />
                           <span>{srv}</span>
                         </div>
                       ))}
                     </div>
 
-                    {/* Disclaimer if security */}
                     {item.disclaimer && (
-                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 text-xs font-sans mb-6 flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="pt-3 mt-2 border-t border-amber-200/80 text-amber-900 text-xs sm:text-sm font-sans mb-6 flex items-start gap-2">
+                        <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                         <span>{item.disclaimer}</span>
                       </div>
                     )}
                   </div>
 
-                  {/* Card Bottom: Tech Pills & Inquiry Button */}
                   <div className="pt-5 border-t border-[#E7E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex flex-wrap gap-1.5">
                       {item.technologies.map((t) => (
                         <span
                           key={t}
-                          className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E5E0] text-[11px] font-mono text-[#171717]"
+                          className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717]"
                         >
                           {t}
                         </span>
@@ -149,8 +150,9 @@ export default function Services() {
                     </div>
 
                     <a
-                      href="/#contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#3B5BFF] hover:text-[#2F4EE6] group-hover:translate-x-1 transition-all self-start sm:self-auto shrink-0"
+                      href={`/#contact?topic=${encodeURIComponent(item.contactTopic || "Full-Stack Development Project")}`}
+                      onClick={(e) => handleInquireClick(e, item.contactTopic)}
+                      className="min-h-[44px] px-2 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#2548D9] hover:text-[#1E3BB3] transition-all self-start sm:self-auto shrink-0"
                     >
                       <span>Inquire</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -162,7 +164,6 @@ export default function Services() {
           })}
         </div>
 
-        {/* Client Experience Callout Banner */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -170,21 +171,21 @@ export default function Services() {
           variants={fadeInUp}
         >
           <SpotlightCard
-            spotlightColor="rgba(59, 91, 255, 0.09)"
-            borderColor="rgba(59, 91, 255, 0.35)"
-            className="rounded-2xl bg-gradient-to-br from-white via-white to-[#F5F7FF] border border-[#E7E5E0] p-6 sm:p-8 shadow-xs"
+            spotlightColor="rgba(54, 92, 245, 0.09)"
+            borderColor="rgba(54, 92, 245, 0.35)"
+            className="rounded-2xl bg-white/95 border border-[#E7E5E0] p-6 sm:p-8 shadow-xs"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#3B5BFF]/10 text-[#3B5BFF] border border-[#3B5BFF]/20 flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#365CF5]/10 text-[#2548D9] border border-[#365CF5]/20 flex items-center justify-center shrink-0">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-[#171717] font-sans tracking-tight mb-1">
-                    {clientExperience.headline}
+                    {clientExp.headline}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#555555] font-sans max-w-xl">
-                    {clientExperience.description}
+                  <p className="text-xs sm:text-sm text-[#555555] font-sans max-w-[60ch] leading-relaxed">
+                    {clientExp.description}
                   </p>
                 </div>
               </div>
@@ -194,25 +195,24 @@ export default function Services() {
                   as="a"
                   href="/#contact"
                   strength={0.2}
-                  className="px-5 py-2.5 rounded-xl bg-[#3B5BFF] text-white text-xs font-mono font-semibold hover:bg-[#2F4EE6] transition-all shadow-xs flex items-center gap-2"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#365CF5] text-white text-xs font-mono font-semibold hover:bg-[#2548D9] transition-all shadow-xs flex items-center gap-2"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Start a Discussion</span>
                 </MagneticButton>
                 <a
-                  href={servicesCta.whatsappUrl}
+                  href={cta.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-xl bg-white border border-[#E7E5E0] text-[#171717] text-xs font-mono font-medium hover:bg-[#FAF9F6] transition-all shadow-xs flex items-center gap-2"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E7E5E0] text-[#171717] text-xs font-mono font-medium hover:bg-[#FAF9F6] transition-all shadow-xs flex items-center gap-2"
                 >
-                  <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                  <Phone className="w-3.5 h-3.5 text-emerald-700" />
                   <span>WhatsApp</span>
                 </a>
               </div>
             </div>
           </SpotlightCard>
         </motion.div>
-
       </div>
     </section>
   );
