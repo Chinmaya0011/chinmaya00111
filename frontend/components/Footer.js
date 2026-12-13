@@ -62,7 +62,21 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
             <a href="/#projects" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Work</a>
             <a href="/#architecture" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Architecture</a>
             <a href="/#experience" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Experience</a>
+            <a href="/services" className="min-h-[44px] inline-flex items-center px-1 text-[#2548D9] font-semibold hover:underline transition-colors">Services</a>
             <a href="/blogs" className="min-h-[44px] inline-flex items-center px-1 text-[#2548D9] font-semibold hover:underline transition-colors">Blog</a>
+            <a href="/security" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Security</a>
+            <a href="/privacy" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Privacy</a>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(new CustomEvent("openCookieConsent"));
+                }
+              }}
+              className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors"
+            >
+              Cookies
+            </button>
             <a href="/#contact" className="min-h-[44px] inline-flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Contact</a>
 
             <div className="h-4 w-px bg-[#E7E5E0] hidden sm:block" />

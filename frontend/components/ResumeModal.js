@@ -8,7 +8,8 @@ const resumes = [
     id: "ai-appsec",
     title: "AI Application Security Engineer CV",
     focus: "LLM vulnerability analysis, RAG security, Semgrep SAST workflows, and full-stack security tooling.",
-    file: "/resumes/Chinmaya_AI_AppSec_Resume.pdf",
+    previewUrl: "/api/resume/preview?variant=ai-appsec",
+    downloadUrl: "/api/resume/download?variant=ai-appsec",
     downloadName: "Chinmaya_AI_AppSec_Resume.pdf",
     badge: "AI + AppSec",
     icon: Cpu,
@@ -17,16 +18,18 @@ const resumes = [
     id: "appsec",
     title: "Application Security Engineer CV",
     focus: "Secure code review, OWASP Top 10 / BOLA mitigation, API authentication, and vulnerability assessment.",
-    file: "/resumes/Chinmaya_AppSec_Resume.pdf",
+    previewUrl: "/api/resume/preview?variant=appsec",
+    downloadUrl: "/api/resume/download?variant=appsec",
     downloadName: "Chinmaya_AppSec_Resume.pdf",
     badge: "AppSec",
     icon: ShieldCheck,
   },
   {
-    id: "ai-fullstack",
+    id: "fullstack",
     title: "AI Full-Stack Engineer CV",
     focus: "Next.js, React, Node.js/Express, MongoDB, RAG pipelines, and multi-tenant web architecture.",
-    file: "/resumes/Chinmaya_AI_FullStack_Resume.pdf",
+    previewUrl: "/api/resume/preview?variant=fullstack",
+    downloadUrl: "/api/resume/download?variant=fullstack",
     downloadName: "Chinmaya_AI_FullStack_Resume.pdf",
     badge: "Full-Stack",
     icon: Layers,
@@ -89,7 +92,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
               <div className="flex flex-wrap items-center gap-2.5 pl-0 sm:pl-12">
                 <a
-                  href={resume.file}
+                  href={resume.downloadUrl}
                   download={resume.downloadName}
                   className="min-h-[44px] flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
                 >
@@ -98,7 +101,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 </a>
 
                 <a
-                  href={resume.file}
+                  href={resume.previewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-4 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#171717] text-xs font-mono font-medium transition-colors flex items-center justify-center gap-2"

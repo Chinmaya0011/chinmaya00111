@@ -102,10 +102,33 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
     },
     {
       id: "services",
-      name: "Services & Technical Consulting",
+      name: "Services & Technical Consulting Page",
       category: "Services",
       icon: Briefcase,
-      run: () => jumpToSection("services"),
+      run: () => {
+        onClose();
+        router.push("/services");
+      },
+    },
+    {
+      id: "security-architecture",
+      name: "Security Architecture & Controls",
+      category: "Security",
+      icon: ShieldCheck,
+      run: () => {
+        onClose();
+        router.push("/security");
+      },
+    },
+    {
+      id: "privacy-policy",
+      name: "Privacy Policy & Cookie Governance",
+      category: "Legal",
+      icon: ShieldCheck,
+      run: () => {
+        onClose();
+        router.push("/privacy");
+      },
     },
     {
       id: "experience",

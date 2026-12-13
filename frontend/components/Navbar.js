@@ -86,6 +86,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
     { label: "About", href: "/#about", id: "about" },
     { label: "Work", href: "/#projects", id: "projects" },
     { label: "Architecture", href: "/#architecture", id: "architecture" },
+    { label: "Services", href: "/services", id: "services" },
     { label: "Experience", href: "/#experience", id: "experience" },
     { label: "Blog", href: "/blogs", id: "blogs" },
   ];
@@ -136,6 +137,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
               const isActive =
                 activeSection === link.id ||
                 (link.id === "blogs" && pathname.startsWith("/blogs")) ||
+                (link.id === "services" && pathname.startsWith("/services")) ||
                 (link.id === "architecture" && activeSection === "writing");
               return (
                 <a

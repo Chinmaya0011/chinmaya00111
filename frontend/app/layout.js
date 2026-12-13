@@ -1,6 +1,8 @@
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollProgress from "@/components/ScrollProgress";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -294,6 +296,8 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="min-h-screen bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative"
       >
+        <ScrollProgress />
+        <CookieConsent />
         <SmoothScroll>
           <AnimatedBackground />
           <div className="relative z-10">{children}</div>
