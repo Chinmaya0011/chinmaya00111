@@ -11,9 +11,7 @@
   --text-muted: #5C5B56;
   --accent-blue: #365CF5;
   --accent-blue-ink: #2548D9;
-  --accent-cobalt: #3B5BFF;
-  --accent-cyan: #06B6D4;
-  --accent-violet: #8B5CF6;
+  --accent-cyan: #0891B2;
   --accent-emerald: #10B981;
   --border-subtle: #E7E5E0;
   --border-hover: #D5D3CC;
@@ -81,7 +79,7 @@ p {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3B5BFF;
+  background: #365CF5;
 }
 
 /* Editorial Card Utility */
@@ -106,7 +104,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #3B5BFF;
+  outline: 2px solid #365CF5;
   outline-offset: 2px;
 }
 

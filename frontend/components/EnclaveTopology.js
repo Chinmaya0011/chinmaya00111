@@ -106,7 +106,7 @@ if (!safePath.startsWith(BASE_DIR)) throw new SecurityError();`
       protocol: "CONTEXT-BOUND EMBEDDINGS",
       status: "RAG READY",
       latency: "12ms",
-      badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/30",
+      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
       description: "Combines AST findings with repository contextual embeddings to triage exploitability, eliminate false positives, and formulate concrete patch diffs directly in pull requests.",
       technicalControls: [
         "AST context injection guardrails",

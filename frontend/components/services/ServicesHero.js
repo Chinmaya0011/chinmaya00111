@@ -45,9 +45,9 @@ export default function ServicesHero({ onSelectService }) {
       title: "Application Security",
       subtitle: "Web & API Pentesting · Code Review",
       icon: ShieldCheck,
-      color: "text-[#8B5CF6]",
-      bg: "bg-[#8B5CF6]/10",
-      border: "border-[#8B5CF6]/30",
+      color: "text-emerald-700",
+      bg: "bg-emerald-500/10",
+      border: "border-emerald-600/30",
       status: "AUTHORIZED ASSESSMENTS",
       serviceTarget: "Application Security Assessment"
     }
@@ -96,7 +96,7 @@ export default function ServicesHero({ onSelectService }) {
           >
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#171717] tracking-tight font-sans leading-[1.12] mb-6">
               I Build Digital Products. <br />
-              <span className="bg-gradient-to-r from-[#3B5BFF] via-[#06B6D4] to-[#8B5CF6] bg-clip-text text-transparent">
+              <span className="text-[#2548D9]">
                 I Secure What Matters.
               </span>
             </h1>
@@ -179,7 +179,7 @@ export default function ServicesHero({ onSelectService }) {
                 </div>
 
                 <div className="flex items-start gap-2 text-zinc-300">
-                  <span className="text-[#8B5CF6] font-bold">›</span>
+                  <span className="text-emerald-400 font-bold">›</span>
                   <div>
                     <span className="text-zinc-400 text-[10px] block font-semibold">CLIENT ENGAGEMENT MODEL</span>
                     <span className="text-white">Project-based, Sprint contracts &amp; Retainers</span>

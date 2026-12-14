@@ -34,9 +34,9 @@ export default function WhyWorkWithMe() {
       id: "security-aware",
       title: "Security-Aware Development",
       icon: ShieldCheck,
-      color: "text-[#8B5CF6]",
-      border: "border-[#8B5CF6]/30",
-      bg: "bg-[#8B5CF6]/10",
+      color: "text-emerald-700",
+      border: "border-emerald-600/30",
+      bg: "bg-emerald-500/10",
       description:
         "I consider authentication, authorization, validation, access control and common attack surfaces during development, building defensive guardrails into your architecture before deployment.",
       points: [
@@ -64,9 +64,9 @@ export default function WhyWorkWithMe() {
       id: "direct-communication",
       title: "Direct Communication",
       icon: MessageSquare,
-      color: "text-emerald-600",
-      border: "border-emerald-500/30",
-      bg: "bg-emerald-500/10",
+      color: "text-amber-700",
+      border: "border-amber-600/30",
+      bg: "bg-amber-500/10",
       description:
         "Work directly with me throughout discovery, development, testing and delivery. No agency middlemen, account managers, or translation delays between you and the engineer building your product.",
       points: [

@@ -15,15 +15,15 @@ import {
 
 const marqueeItems = [
   { name: "Next.js 15 App Router", icon: Code2, color: "text-[#171717]" },
-  { name: "React 19 & Tailwind", icon: Layers, color: "text-[#3B5BFF]" },
-  { name: "Node.js & Express APIs", icon: Server, color: "text-emerald-600" },
-  { name: "AST & Semgrep Scanning", icon: ShieldCheck, color: "text-purple-600" },
-  { name: "OWASP Top 10 Mitigation", icon: Lock, color: "text-rose-600" },
+  { name: "React 19 & Tailwind", icon: Layers, color: "text-[#365CF5]" },
+  { name: "Node.js & Express APIs", icon: Server, color: "text-emerald-700" },
+  { name: "AST & Semgrep Scanning", icon: ShieldCheck, color: "text-emerald-700" },
+  { name: "OWASP Top 10 Mitigation", icon: Lock, color: "text-rose-700" },
   { name: "MongoDB & Vector Stores", icon: Database, color: "text-emerald-700" },
-  { name: "OAuth 2.0 & JWT Security", icon: Lock, color: "text-amber-600" },
-  { name: "LLM Security & RAG", icon: Cpu, color: "text-blue-600" },
-  { name: "Docker & CI/CD Pipelines", icon: Terminal, color: "text-indigo-600" },
-  { name: "Zero-Trust Architecture", icon: ShieldCheck, color: "text-teal-600" },
+  { name: "OAuth 2.0 & JWT Security", icon: Lock, color: "text-amber-700" },
+  { name: "LLM Security & RAG", icon: Cpu, color: "text-[#2548D9]" },
+  { name: "Docker & CI/CD Pipelines", icon: Terminal, color: "text-cyan-700" },
+  { name: "Zero-Trust Architecture", icon: ShieldCheck, color: "text-teal-700" },
 ];
 
 export default function InfiniteMarquee() {
@@ -43,7 +43,7 @@ export default function InfiniteMarquee() {
           return (
             <div
               key={idx}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono font-medium text-[#171717] hover:border-[#3B5BFF]/40 hover:text-[#3B5BFF] transition-all shadow-2xs whitespace-nowrap cursor-default"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono font-medium text-[#171717] hover:border-[#365CF5]/40 hover:text-[#2548D9] transition-all shadow-2xs whitespace-nowrap cursor-default"
             >
               <Icon className={`w-3.5 h-3.5 ${item.color}`} />
               <span>{item.name}</span>

@@ -270,12 +270,12 @@ export default function ServicesOverview({ onSelectService }) {
             viewport={defaultViewport}
             variants={fadeInUp}
             {...cardHoverProps}
-            className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#8B5CF6]/50 shadow-xs transition-all"
+            className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-emerald-600/45 shadow-xs transition-all"
           >
             {/* Header Block */}
             <div className="max-w-3xl mb-8">
-              <div className="flex items-center gap-2.5 text-[#8B5CF6] font-mono text-xs font-bold uppercase tracking-wider mb-3">
-                <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/10 text-[#8B5CF6] flex items-center justify-center">
+              <div className="flex items-center gap-2.5 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-3">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <span>SERVICE 03 // APPLICATION SECURITY &amp; PENETRATION TESTING</span>
@@ -369,32 +369,32 @@ export default function ServicesOverview({ onSelectService }) {
               <div className="p-6 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#171717] uppercase tracking-wider mb-3 pb-2 border-b border-[#E7E5E0]">
-                    <Code2 className="w-4 h-4 text-[#8B5CF6]" />
+                    <Code2 className="w-4 h-4 text-emerald-700" />
                     <span>Secure Code Review</span>
                   </div>
                   <ul className="space-y-2 text-xs text-[#555555] font-sans">
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Source code security review.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Authentication &amp; authorization review.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Dependency &amp; configuration review.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Deterministic SAST rules with Semgrep.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Practical remediation code snippets.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#8B5CF6] font-bold">•</span>
+                      <span className="text-emerald-700 font-bold">•</span>
                       <span>Secure coding policy recommendations.</span>
                     </li>
                   </ul>
@@ -480,7 +480,7 @@ export default function ServicesOverview({ onSelectService }) {
               <motion.button
                 {...buttonMotionProps}
                 onClick={() => handleCtaClick("Application Security Assessment")}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-mono text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-mono text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center justify-center gap-2"
               >
                 <span>Request Security Assessment</span>
                 <ArrowRight className="w-4 h-4" />

@@ -13,7 +13,7 @@ const stats = [
     label: "Years Engineering",
     sublabel: "Specializing in Full-Stack & Application Security",
     icon: Code2,
-    accent: "from-blue-500/10 to-indigo-500/10",
+    accent: "from-blue-500/10 to-sky-500/10",
     iconColor: "text-blue-600",
   },
   {
@@ -31,8 +31,8 @@ const stats = [
     label: "Vulnerability Patterns Mitigated",
     sublabel: "OWASP Top 10, AST security rules & SAST scanning",
     icon: ShieldCheck,
-    accent: "from-purple-500/10 to-indigo-500/10",
-    iconColor: "text-purple-600",
+    accent: "from-teal-500/10 to-cyan-500/10",
+    iconColor: "text-teal-700",
   },
   {
     target: "99.9",

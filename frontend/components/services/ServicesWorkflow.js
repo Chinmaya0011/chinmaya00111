@@ -51,9 +51,9 @@ export default function ServicesWorkflow() {
       title: "Development & Testing",
       subtitle: "Iterative Build & Verification",
       icon: Cpu,
-      color: "text-[#8B5CF6]",
-      border: "border-[#8B5CF6]/30",
-      bg: "bg-[#8B5CF6]/10",
+      color: "text-amber-700",
+      border: "border-amber-600/30",
+      bg: "bg-amber-500/10",
       description:
         "Build features iteratively, integrate third-party APIs, write clean maintainable code, test critical user workflows, and validate defensive security controls.",
       highlights: [
