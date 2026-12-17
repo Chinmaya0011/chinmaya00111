@@ -3,6 +3,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import CookieConsent from "@/components/CookieConsent";
+import { AmbientMotionProvider } from "@/components/AmbientMotionContext";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -10,6 +11,7 @@ const ibmPlexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
@@ -17,6 +19,7 @@ const jetBrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const siteUrl = "https://www.chinmayakumarmishra.sbs";
@@ -30,29 +33,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chinmaya Kumar Mishra | AI Application Security Engineer & Full-Stack Engineer",
+    default: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
     template: "%s | Chinmaya Kumar Mishra",
   },
   description:
-    "Chinmaya Kumar Mishra is an AI Application Security Engineer and Full-Stack Engineer based in Bhubaneswar, Odisha, India, specializing in Next.js, Node.js, OWASP API security, Semgrep AST scanning, and LLM security engineering.",
-  keywords: [
-    "Chinmaya Kumar Mishra",
-    "AI Application Security Engineer",
-    "Application Security Engineer",
-    "Full Stack Engineer",
-    "Product Security Engineer",
-    "OWASP Top 10",
-    "BOLA IDOR Mitigation",
-    "Semgrep AST",
-    "LLM Security",
-    "RAG Security",
-    "Next.js",
-    "React",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "Bhubaneswar, Odisha, India",
-  ],
+    "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, building web applications and APIs with a focus on application security and AI developer tools.",
   authors: [{ name: "Chinmaya Kumar Mishra", url: `${siteUrl}/` }],
   creator: "Chinmaya Kumar Mishra",
   publisher: "Chinmaya Kumar Mishra",
@@ -60,7 +45,7 @@ export const metadata = {
     canonical: `${siteUrl}/`,
   },
   category: "technology",
-  classification: "AI Application Security and Full-Stack Engineering Portfolio",
+  classification: "Full-Stack Development and Application Security Portfolio",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -95,9 +80,9 @@ export const metadata = {
     google: "XWfRmtiHt4gGRl2kjgSULgG3lEOqQ0kQMCd688OF3G8",
   },
   openGraph: {
-    title: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
+    title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
     description:
-      "AI Application Security Engineer and Full-Stack Engineer building secure web systems, Semgrep AST scanning workflows, and LLM-driven vulnerability tooling.",
+      "Full-Stack Developer building web applications, backend APIs, and practical application security workflows.",
     url: `${siteUrl}/`,
     siteName: "Chinmaya Kumar Mishra Portfolio",
     locale: "en_IN",
@@ -107,27 +92,27 @@ export const metadata = {
         url: `${siteUrl}/chinmaya-portrait.jpg`,
         width: 800,
         height: 800,
-        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
+        alt: "Chinmaya Kumar Mishra — Full-Stack Developer & Application Security",
       },
       {
         url: `${siteUrl}/chinmaya.png`,
         width: 824,
         height: 1024,
-        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
+        alt: "Chinmaya Kumar Mishra — Full-Stack Developer & Application Security",
       },
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineering Portfolio",
+        alt: "Chinmaya Kumar Mishra — Full-Stack Development & Application Security Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
+    title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
     description:
-      "Building resilient full-stack systems, Semgrep AST workflows, and AI-assisted vulnerability analysis.",
+      "Building web applications, backend APIs, and practical application security tools.",
     images: [`${siteUrl}/og-image.png`],
     creator: "@chinmaya00111",
   },
@@ -160,12 +145,11 @@ const structuredData = {
         caption: "Chinmaya Kumar Mishra",
       },
       jobTitle: [
-        "AI Application Security Engineer",
-        "Application Security Engineer",
-        "Full-Stack Engineer",
+        "Full-Stack Developer",
+        "Application Security",
       ],
       description:
-        "Chinmaya Kumar Mishra is an AI Application Security Engineer and Full-Stack Engineer based in Bhubaneswar, Odisha, India, specializing in Next.js, Node.js, API security, Semgrep SAST, and LLM security.",
+        "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, working with React, Next.js, Node.js, application security, and AI developer tools.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bhubaneswar",
@@ -191,30 +175,29 @@ const structuredData = {
         "https://www.linkedin.com/in/chinmaya00111/",
       ],
       knowsAbout: [
-        "Application Security",
-        "AI Security Engineering",
         "Full-Stack Web Development",
-        "Next.js",
+        "Application Security",
+        "JavaScript",
         "React",
+        "Next.js",
         "Node.js",
         "Express.js",
         "MongoDB",
         "OWASP Top 10",
-        "OAuth 2.0",
-        "Semgrep SAST",
         "Secure Code Review",
-        "RAG Security",
-        "GitHub Apps",
+        "Semgrep",
+        "Retrieval-Augmented Generation",
+        "LLM Application Security",
       ],
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Portfolio",
+      name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
       inLanguage: "en-IN",
       description:
-        "Official portfolio and engineering blog of Chinmaya Kumar Mishra: AI Application Security Engineer and Full-Stack Engineer.",
+        "Portfolio and technical writing of Chinmaya Kumar Mishra, Full-Stack Developer focusing on web applications and application security.",
       publisher: {
         "@id": `${siteUrl}/#person`,
       },
@@ -223,16 +206,18 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profilepage`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | AI Application Security & Full-Stack Engineer",
+      name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+      dateCreated: "2025-11-17T00:00:00+05:30",
+      dateModified: "2026-12-17T00:00:00+05:30",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
         "@id": `${siteUrl}/#primaryimage`,
-        url: `${siteUrl}/chinmaya.png`,
-        contentUrl: `${siteUrl}/chinmaya.png`,
-        caption: "Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer",
+        url: `${siteUrl}/chinmaya-kumar-mishra-portrait.png`,
+        contentUrl: `${siteUrl}/chinmaya-kumar-mishra-portrait.png`,
+        caption: "Chinmaya Kumar Mishra — Full-Stack Developer",
       },
       mainEntity: {
         "@id": `${siteUrl}/#person`,
@@ -243,7 +228,7 @@ const structuredData = {
       "@id": `${siteUrl}/#github-scanner`,
       name: "GitHub Security Scanner",
       description:
-        "An application security platform integrating GitHub repositories with automated security scanning workflows, AST parsing, and vulnerability remediation.",
+        "Connects GitHub repositories with automated Semgrep security scanning workflows and a Next.js vulnerability dashboard.",
       codeRepository: "https://github.com/chinmaya0011/github-scanner-platform",
       programmingLanguage: ["JavaScript", "Node.js", "Express.js", "Next.js"],
       author: {
@@ -255,7 +240,7 @@ const structuredData = {
       "@id": `${siteUrl}/#ai-github-assistant`,
       name: "AI GitHub Repository Assistant",
       description:
-        "An AI-powered repository assistant that enables developers to interact with code repositories through LLM-based workflows, RAG, and GitHub integrations.",
+        "Lets developers interact with their GitHub repositories through LLM-powered, RAG-based workflows.",
       codeRepository: "https://github.com/chinmaya0011/ai-github-chatbot",
       programmingLanguage: ["JavaScript", "Next.js", "Express.js", "OpenAI API"],
       author: {
@@ -263,13 +248,13 @@ const structuredData = {
       },
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "SoftwareSourceCode",
       "@id": `${siteUrl}/#booksaathi`,
-      name: "BookSaathi SaaS",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
+      name: "BookSaathi",
       description:
-        "A multi-tenant practice management SaaS featuring appointment management, real-time updates with Socket.IO, and integrated payment workflows.",
+        "A multi-tenant practice management web application with appointment scheduling, organization management, Socket.IO updates, and payment integration.",
+      codeRepository: "https://github.com/chinmaya0011/booksaathi-saas",
+      programmingLanguage: ["JavaScript", "Next.js", "React", "Node.js", "MongoDB"],
       author: {
         "@id": `${siteUrl}/#person`,
       },
@@ -294,14 +279,16 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative"
+        className="min-h-dvh bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative"
       >
-        <ScrollProgress />
-        <CookieConsent />
-        <SmoothScroll>
-          <AnimatedBackground />
-          <div className="relative z-10">{children}</div>
-        </SmoothScroll>
+        <AmbientMotionProvider>
+          <ScrollProgress />
+          <CookieConsent />
+          <SmoothScroll>
+            <AnimatedBackground />
+            <div className="relative z-10">{children}</div>
+          </SmoothScroll>
+        </AmbientMotionProvider>
       </body>
     </html>
   );

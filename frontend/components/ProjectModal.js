@@ -19,12 +19,12 @@ export default function ProjectModal({ project, onClose }) {
             className="absolute top-4 right-4 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-[#FAF9F6] text-[#5C5B56] hover:text-[#171717] border border-[#E7E5E0] transition-colors"
             aria-label="Close project details"
           >
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold mb-2 pr-12">
-            <Code2 className="w-4 h-4" />
-            <span>PROJECT SPECIFICATION</span>
+          <div className="flex items-center gap-2 text-[#444444] font-mono text-xs font-bold uppercase mb-2 pr-12">
+            <Code2 aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
+            <span>Project Specification</span>
           </div>
 
           <h2 id="project-modal-title" className="text-xl md:text-2xl font-bold text-[#171717] tracking-tight mb-1 font-sans pr-10">
@@ -32,7 +32,7 @@ export default function ProjectModal({ project, onClose }) {
           </h2>
 
           {project.subtitle && (
-            <p className="text-xs font-mono text-[#2548D9] font-semibold mb-4">
+            <p className="text-xs font-mono text-[#444444] font-semibold mb-4">
               {project.subtitle}
             </p>
           )}
@@ -45,7 +45,7 @@ export default function ProjectModal({ project, onClose }) {
             {project.problem && (
               <div className="py-4">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[#171717] font-bold flex items-center gap-1.5 mb-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 text-[#DC2626]" />
+                  <AlertCircle aria-hidden="true" className="w-3 h-3 text-[#DC2626]" />
                   <span>Problem Statement</span>
                 </h3>
                 <p className="text-sm text-[#555555] leading-relaxed font-sans">
@@ -57,7 +57,7 @@ export default function ProjectModal({ project, onClose }) {
             {project.implementation && (
               <div className="py-4">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[#171717] font-bold flex items-center gap-1.5 mb-1.5">
-                  <Wrench className="w-3.5 h-3.5 text-[#365CF5]" />
+                  <Wrench aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
                   <span>Technical Implementation</span>
                 </h3>
                 <p className="text-sm text-[#555555] leading-relaxed font-sans">
@@ -68,9 +68,9 @@ export default function ProjectModal({ project, onClose }) {
 
             {project.securityConsiderations && (
               <div className="py-4 bg-[#365CF5]/[0.04] -mx-2 px-2 rounded-lg">
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#2548D9] font-bold flex items-center gap-1.5 mb-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#365CF5]" />
-                  <span>Security &amp; Architecture Considerations</span>
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#171717] font-bold flex items-center gap-1.5 mb-1.5">
+                  <ShieldCheck aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
+                  <span>Security Notes</span>
                 </h3>
                 <p className="text-sm text-[#171717] font-sans leading-relaxed">
                   {project.securityConsiderations}
@@ -106,7 +106,7 @@ export default function ProjectModal({ project, onClose }) {
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-4 py-2 rounded-lg bg-[#FAF9F6] hover:bg-[#F3F2EE] border border-[#E7E5E0] text-xs font-mono text-[#171717] transition-colors flex items-center gap-1.5"
                 >
-                  <Github className="w-3.5 h-3.5 text-[#555555]" />
+                  <Github aria-hidden="true" className="w-3 h-3 text-[#555555]" />
                   <span>GitHub</span>
                 </a>
               )}
@@ -117,7 +117,7 @@ export default function ProjectModal({ project, onClose }) {
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-4 py-2 rounded-lg bg-[#171717] hover:bg-[#365CF5] text-white text-xs font-mono font-medium transition-colors flex items-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink aria-hidden="true" className="w-3 h-3" />
                   <span>Live Demo</span>
                 </a>
               )}

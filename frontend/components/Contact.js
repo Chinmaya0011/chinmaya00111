@@ -23,10 +23,10 @@ import { sendContactMessage } from "@/lib/api";
 
 const TOPICS = [
   "Full-Stack Development Project",
+  "Application Development & Fixes",
   "Application Security / Code Audit",
-  "Freelance / Part-Time Engineering",
-  "Full-Time Engineering Opportunity",
-  "Other Technical Collaboration",
+  "AI & LLM Security Review",
+  "Full-Time Role / Technical Collaboration",
 ];
 
 export default function Contact({
@@ -116,7 +116,7 @@ export default function Contact({
           variants={fadeInUp}
           className="max-w-2xl mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-3.5 font-sans">
+          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3.5 font-sans">
             {info.contactHeading}
           </h2>
 
@@ -136,15 +136,15 @@ export default function Contact({
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.09)"
               borderColor="rgba(54, 92, 245, 0.35)"
-              className="p-6 sm:p-8 bg-white/90 backdrop-blur-md border border-[#E7E5E0] rounded-2xl shadow-xs"
+              className="p-6 sm:p-8 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs"
             >
               <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E7E5E0]">
-                <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-wider">
-                  <Mail className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-[#171717] font-mono text-xs font-bold uppercase tracking-wider">
+                  <Mail aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
                   <span>Direct Inbox</span>
                 </div>
                 <span className="text-[11px] font-mono font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-emerald-700" />
+                  <Clock aria-hidden="true" className="w-3 h-3 text-emerald-700" />
                   &lt; 24h Response
                 </span>
               </div>
@@ -162,21 +162,21 @@ export default function Contact({
                   type="button"
                   onClick={handleCopyEmail}
                   strength={0.2}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] transition-all shadow-xs flex items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] transition-colors shadow-xs items-center gap-2"
                 >
                   {copyStatus === "copied" ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-700" />
+                      <Check aria-hidden="true" className="w-4 h-4 text-emerald-700" />
                       <span className="text-emerald-800">Copied to Clipboard</span>
                     </>
                   ) : copyStatus === "error" ? (
                     <>
-                      <AlertCircle className="w-4 h-4 text-rose-700" />
+                      <AlertCircle aria-hidden="true" className="w-4 h-4 text-rose-700" />
                       <span className="text-rose-700">Copy failed — use Send Mail</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-[#365CF5]" />
+                      <Copy aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -186,9 +186,9 @@ export default function Contact({
                   as="a"
                   href={info.links.email}
                   strength={0.2}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold transition-all shadow-xs flex items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold transition-colors shadow-xs items-center gap-2"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail aria-hidden="true" className="w-4 h-4" />
                   <span>Send Mail</span>
                 </MagneticButton>
 
@@ -198,9 +198,9 @@ export default function Contact({
                   target="_blank"
                   rel="noopener noreferrer"
                   strength={0.2}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] hover:bg-white text-xs font-mono font-medium text-[#171717] transition-all shadow-xs flex items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] hover:bg-white text-xs font-mono font-medium text-[#171717] transition-colors shadow-xs items-center gap-2"
                 >
-                  <Phone className="w-4 h-4 text-emerald-700" />
+                  <Phone aria-hidden="true" className="w-4 h-4 text-emerald-700" />
                   <span>WhatsApp</span>
                 </MagneticButton>
               </div>
@@ -217,14 +217,14 @@ export default function Contact({
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.08)"
               borderColor="rgba(54, 92, 245, 0.25)"
-              className="p-6 sm:p-7 bg-white/90 backdrop-blur-md border border-[#E7E5E0] rounded-2xl shadow-xs"
+              className="p-6 sm:p-7 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs"
             >
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#171717] mb-2">
-                <MapPin className="w-4 h-4 text-[#365CF5]" />
-                <span>LOCATION &amp; COLLABORATION</span>
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#171717] uppercase tracking-wider mb-2">
+                <MapPin aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
+                <span>Location &amp; Collaboration</span>
               </div>
               <p className="text-sm text-[#555555] font-sans leading-relaxed mb-4">
-                Based in <span className="font-semibold text-[#171717]">Bhubaneswar, Odisha, India (IST / UTC+5:30)</span>. Available for full-time security &amp; full-stack engineering roles, remote contracts, and authorized application security engagements.
+                Based in <span className="font-semibold text-[#171717]">Bhubaneswar, Odisha, India (IST / UTC+5:30)</span>. Open to full-time Full-Stack Developer, Application Security, and AI Security roles, freelance development projects, and technical collaborations.
               </p>
 
               <div className="flex items-center gap-4 pt-3 border-t border-[#E7E5E0]">
@@ -232,9 +232,9 @@ export default function Contact({
                   href={info.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#171717] transition-colors"
+                  className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#171717] transition-colors"
                 >
-                  <Github className="w-3.5 h-3.5" />
+                  <Github aria-hidden="true" className="w-3 h-3" />
                   <span>GitHub</span>
                 </a>
                 <span className="text-[#D5D3CC]" aria-hidden="true">•</span>
@@ -242,9 +242,9 @@ export default function Contact({
                   href={info.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors"
+                  className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors"
                 >
-                  <Linkedin className="w-3.5 h-3.5" />
+                  <Linkedin aria-hidden="true" className="w-3 h-3" />
                   <span>LinkedIn</span>
                 </a>
               </div>
@@ -260,12 +260,12 @@ export default function Contact({
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.09)"
               borderColor="rgba(54, 92, 245, 0.35)"
-              className="p-6 sm:p-8 bg-white/95 backdrop-blur-md border border-[#E7E5E0] rounded-2xl shadow-xs h-full"
+              className="p-6 sm:p-8 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs h-full"
             >
               {isSubmitted ? (
                 <div role="status" aria-live="polite" className="py-12 flex flex-col items-center justify-center text-center space-y-4">
                   <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-                    <CheckCircle2 className="w-7 h-7" />
+                    <CheckCircle2 aria-hidden="true" className="w-7 h-7" />
                   </div>
                   <h3 className="text-2xl font-bold font-sans text-[#171717]">
                     Message Received
@@ -279,7 +279,7 @@ export default function Contact({
                       setIsSubmitted(false);
                       setFormState({ name: "", email: "", topic: TOPICS[0], message: "" });
                     }}
-                    className="mt-4 min-h-[44px] px-4 py-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717] hover:bg-white transition-all shadow-xs"
+                    className="mt-4 min-h-[44px] px-4 py-2 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717] hover:bg-white transition-colors shadow-xs"
                   >
                     Send another message
                   </button>
@@ -320,12 +320,14 @@ export default function Contact({
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
+                      autoComplete="name"
                       required
                       type="text"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="Jane Doe"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#365CF5] focus:bg-white transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors"
                     />
                   </div>
 
@@ -335,12 +337,14 @@ export default function Contact({
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
+                      autoComplete="email"
                       required
                       type="email"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="jane@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#365CF5] focus:bg-white transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors"
                     />
                   </div>
 
@@ -350,9 +354,10 @@ export default function Contact({
                     </label>
                     <select
                       id="contact-topic"
+                      name="topic"
                       value={formState.topic}
                       onChange={(e) => setFormState({ ...formState, topic: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-sans text-[#171717] focus:border-[#365CF5] focus:bg-white transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] focus:border-[#2548D9] focus:bg-white transition-colors"
                     >
                       {TOPICS.map((topic) => (
                         <option key={topic} value={topic}>
@@ -368,12 +373,13 @@ export default function Contact({
                     </label>
                     <textarea
                       id="contact-message"
+                      name="message"
                       required
                       rows={4}
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                       placeholder="Describe the role, scope, or technical challenge..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#365CF5] focus:bg-white transition-all resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors resize-none"
                     />
                   </div>
 
@@ -382,13 +388,13 @@ export default function Contact({
                     type="submit"
                     disabled={isSubmitting}
                     strength={0.2}
-                    className="w-full min-h-[44px] py-3 rounded-xl bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold tracking-wide shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+                    className="w-full min-h-[44px] py-3 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold tracking-wide shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <span>Sending Inquiry...</span>
                     ) : (
                       <>
-                        <Send className="w-3.5 h-3.5" />
+                        <Send aria-hidden="true" className="w-3 h-3" />
                         <span>Send Message</span>
                       </>
                     )}

@@ -54,8 +54,8 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
   const actions = [
     {
       id: "blog",
-      name: "Read Engineering & AppSec Blog",
-      category: "Publications",
+      name: "Read Technical Blog",
+      category: "Blog",
       icon: BookOpen,
       run: () => {
         onClose();
@@ -64,8 +64,8 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
     },
     {
       id: "resume",
-      name: "Download Resume (AI AppSec & Full-Stack)",
-      category: "Recruitment",
+      name: "Download Resume PDF",
+      category: "Resume",
       icon: FileDown,
       run: () => {
         onClose();
@@ -74,35 +74,35 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
     },
     {
       id: "projects",
-      name: "Explore Selected Engineering Work",
+      name: "View Featured Projects",
       category: "Navigation",
       icon: FolderGit2,
       run: () => jumpToSection("projects"),
     },
     {
       id: "architecture",
-      name: "Inspect Security Case Studies",
-      category: "Architecture",
+      name: "Read Security Case Studies",
+      category: "Case Studies",
       icon: ShieldCheck,
       run: () => jumpToSection("architecture"),
     },
     {
       id: "terminal",
-      name: "Open Interactive Security Terminal",
+      name: "Open Interactive Portfolio Terminal",
       category: "Tools",
       icon: Terminal,
       run: () => jumpToSection("terminal"),
     },
     {
       id: "expertise",
-      name: "View Technical Expertise (3 Pillars)",
+      name: "View Technical Skills (3 Categories)",
       category: "Navigation",
       icon: Layers,
       run: () => jumpToSection("expertise"),
     },
     {
       id: "services",
-      name: "Services & Technical Consulting Page",
+      name: "View Services Page",
       category: "Services",
       icon: Briefcase,
       run: () => {
@@ -139,7 +139,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
     },
     {
       id: "about",
-      name: "About, Education & Certifications",
+      name: "About & Education",
       category: "Navigation",
       icon: User,
       run: () => jumpToSection("about"),
@@ -216,10 +216,14 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
       containerClassName="relative w-full max-w-xl bg-white border border-[#E7E5E0] rounded-2xl shadow-2xl overflow-hidden"
     >
       <div className="flex items-center px-4 py-3 border-b border-[#E7E5E0] gap-3 bg-white">
-        <Search className="w-4 h-4 text-[#365CF5] shrink-0" />
+        <Search aria-hidden="true" className="w-4 h-4 text-[#365CF5] shrink-0" />
         <input
           ref={inputRef}
           type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="command-palette-listbox"
+          aria-activedescendant={filtered[selectedIndex] ? `cmd-option-${filtered[selectedIndex].id}` : undefined}
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -228,7 +232,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
           onKeyDown={handleInputKeyDown}
           placeholder="Search sections, resumes, projects, or commands..."
           aria-label="Search commands"
-          className="w-full bg-transparent border-none text-[#171717] text-sm placeholder-[#5C5B56] font-mono focus-visible:outline-none"
+          className="w-full px-2 py-1 rounded-md bg-transparent border border-transparent focus:border-[#2548D9] text-[#171717] text-sm placeholder-[#5C5B56] font-mono"
         />
         <button
           type="button"
@@ -236,7 +240,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
           className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-[#FAF9F6] text-[#5C5B56] hover:text-[#171717] border border-[#E7E5E0] transition-colors shrink-0"
           aria-label="Close command palette"
         >
-          <X className="w-4 h-4" />
+          <X aria-hidden="true" className="w-4 h-4" />
         </button>
       </div>
 
@@ -246,7 +250,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
         </div>
       )}
 
-      <div role="listbox" aria-label="Available commands" className="max-h-72 overflow-y-auto p-2 space-y-1 bg-white">
+      <div id="command-palette-listbox" role="listbox" aria-label="Available commands" className="max-h-72 overflow-y-auto p-2 space-y-1 bg-white">
         {filtered.length === 0 ? (
           <div className="p-6 text-center space-y-3">
             <p className="text-xs font-mono text-[#555555]">
@@ -283,19 +287,20 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
             return (
               <button
                 type="button"
+                id={`cmd-option-${action.id}`}
                 role="option"
                 aria-selected={isSelected}
                 key={action.id}
                 onClick={action.run}
                 onMouseEnter={() => setSelectedIndex(idx)}
-                className={`w-full text-left flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-xl transition-colors text-xs font-mono ${
+                className={`w-full text-left flex items-center justify-between px-3 py-2.5 min-h-[44px] rounded-lg transition-colors text-xs font-mono ${
                   isSelected
                     ? "bg-[#365CF5]/10 text-[#2548D9] border border-[#365CF5]/25"
                     : "text-[#171717] hover:bg-[#FAF9F6] border border-transparent"
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#2548D9]" : "text-[#555555]"}`} />
+                  <Icon aria-hidden="true" className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#2548D9]" : "text-[#555555]"}`} />
                   <span className="font-semibold truncate">{action.name}</span>
                 </span>
 
@@ -303,7 +308,7 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
                   <span className="text-[11px] text-[#5C5B56] uppercase tracking-wider">
                     {action.category}
                   </span>
-                  <ArrowRight className={`w-3.5 h-3.5 ${isSelected ? "text-[#2548D9]" : "text-[#8E8C85]"}`} />
+                  <ArrowRight aria-hidden="true" className={`w-3 h-3 ${isSelected ? "text-[#2548D9]" : "text-[#5C5B56]"}`} />
                 </span>
               </button>
             );

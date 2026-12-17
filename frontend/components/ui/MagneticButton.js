@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useSpring, useReducedMotion } from "framer-motion";
+import { twMerge } from "tailwind-merge";
 
 export default function MagneticButton({
   children,
@@ -47,7 +48,10 @@ export default function MagneticButton({
     onMouseMove: handleMouseMove,
     onMouseLeave: handleMouseLeave,
     style: shouldReduceMotion ? {} : { x, y },
-    className: `relative inline-flex items-center justify-center transition-shadow ${className}`,
+    className: twMerge(
+      "relative inline-flex items-center justify-center transition-colors duration-200",
+      className
+    ),
     ...(as === "button" ? { type, onClick } : {}),
     ...(as === "a" ? { href, target, rel, onClick } : {}),
     ...props,

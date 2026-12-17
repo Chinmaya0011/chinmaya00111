@@ -184,12 +184,12 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
           >
             {/* Top Security Gate Badge */}
             <div className="flex items-center justify-between pb-5 mb-8 border-b border-[#E7E5E0] text-xs font-mono">
-              <div className="flex items-center gap-2 text-[#3B5BFF] font-bold">
-                <ShieldCheck className="w-4 h-4" />
-                <span>DIRECT INQUIRY GATE // ZERO-TRUST VALIDATED</span>
+              <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold">
+                <ShieldCheck aria-hidden="true" className="w-4 h-4" />
+                <span>Direct Inquiry Form // Server-Validated</span>
               </div>
-              <span className="text-[#888888] hidden sm:inline">
-                SLA: &lt; 24h Response
+              <span className="text-[#5C5B56] hidden sm:inline">
+                Reply &lt; 24h
               </span>
             </div>
 
@@ -212,7 +212,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                 </div>
 
                 <div className="max-w-lg mx-auto space-y-3">
-                  <h3 className="text-2xl font-extrabold text-[#171717] font-sans tracking-tight">
+                  <h3 className="text-2xl font-bold text-[#171717] font-sans tracking-tight">
                     Inquiry Transmitted Successfully
                   </h3>
                   <p className="text-sm text-[#555555] font-sans leading-relaxed">
@@ -228,9 +228,9 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="px-6 py-2.5 rounded-xl bg-white border border-[#E7E5E0] hover:bg-[#FAF9F6] text-[#171717] text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
+                    className="min-h-[44px] px-6 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:bg-[#FAF9F6] text-[#171717] text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2 shadow-xs"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 text-[#3B5BFF]" />
+                    <RotateCcw aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
                     <span>Send Another Inquiry</span>
                   </button>
                 </div>
@@ -267,16 +267,17 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         id="inquiry-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         required
                         maxLength={100}
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="e.g. John Doe"
-                        className={`w-full px-4 py-3 pl-10 rounded-xl bg-[#FAF9F6] border ${
-                          fieldErrors.name ? "border-rose-500 focus:border-rose-500" : "border-[#E7E5E0] focus:border-[#3B5BFF]"
-                        } focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors`}
+                        className={`w-full px-4 py-3 pl-10 rounded-lg bg-[#FAF9F6] border ${
+                          fieldErrors.name ? "border-rose-500 focus:border-rose-500" : "border-[#85837B] focus:border-[#2548D9]"
+                        } focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors`}
                       />
-                      <User className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <User aria-hidden="true" className="w-4 h-4 text-[#5C5B56] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
                     {fieldErrors.name && (
                       <p className="text-[11px] text-rose-600 font-mono mt-1">{fieldErrors.name}</p>
@@ -296,16 +297,17 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         id="inquiry-email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         required
                         maxLength={254}
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="e.g. john@company.com"
-                        className={`w-full px-4 py-3 pl-10 rounded-xl bg-[#FAF9F6] border ${
-                          fieldErrors.email ? "border-rose-500 focus:border-rose-500" : "border-[#E7E5E0] focus:border-[#3B5BFF]"
-                        } focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors`}
+                        className={`w-full px-4 py-3 pl-10 rounded-lg bg-[#FAF9F6] border ${
+                          fieldErrors.email ? "border-rose-500 focus:border-rose-500" : "border-[#85837B] focus:border-[#2548D9]"
+                        } focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors`}
                       />
-                      <Mail className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Mail aria-hidden="true" className="w-4 h-4 text-[#5C5B56] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
                     {fieldErrors.email && (
                       <p className="text-[11px] text-rose-600 font-mono mt-1">{fieldErrors.email}</p>
@@ -328,13 +330,14 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         id="inquiry-phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
                         maxLength={30}
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-3 pl-10 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] focus:border-[#3B5BFF] focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors"
+                        className="w-full px-4 py-3 pl-10 rounded-lg bg-[#FAF9F6] border border-[#85837B] focus:border-[#2548D9] focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors"
                       />
-                      <Phone className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Phone aria-hidden="true" className="w-4 h-4 text-[#5C5B56] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
                   </div>
 
@@ -351,13 +354,14 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         id="inquiry-company"
                         type="text"
                         name="company"
+                        autoComplete="organization"
                         maxLength={100}
                         value={formData.company}
                         onChange={handleChange}
                         placeholder="Acme Corp or Startup name"
-                        className="w-full px-4 py-3 pl-10 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] focus:border-[#3B5BFF] focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors"
+                        className="w-full px-4 py-3 pl-10 rounded-lg bg-[#FAF9F6] border border-[#85837B] focus:border-[#2548D9] focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors"
                       />
-                      <Building2 className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Building2 aria-hidden="true" className="w-4 h-4 text-[#5C5B56] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
                   </div>
                 </div>
@@ -376,14 +380,13 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     required
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] focus:border-[#3B5BFF] focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-lg bg-[#FAF9F6] border border-[#85837B] focus:border-[#2548D9] focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors"
                   >
-                    <option value="Web Application Development">Web Application Development</option>
-                    <option value="Android Application Development">Android Application Development</option>
-                    <option value="Application Security Assessment">Application Security Assessment</option>
-                    <option value="API Penetration Testing">API Penetration Testing</option>
-                    <option value="Secure Code Review">Secure Code Review</option>
-                    <option value="Other">Other</option>
+                    <option value="Web Application Development">Full-Stack Development</option>
+                    <option value="Other">Application Development / Maintenance</option>
+                    <option value="Application Security Assessment">Application Security</option>
+                    <option value="API Penetration Testing">API Security Testing</option>
+                    <option value="Secure Code Review">AI &amp; LLM Security / Code Review</option>
                   </select>
                 </div>
 
@@ -402,7 +405,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] focus:border-[#3B5BFF] focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-[#FAF9F6] border border-[#85837B] focus:border-[#2548D9] focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors"
                     >
                       <option value="">Select budget range...</option>
                       <option value="Below ₹10,000">Below ₹10,000</option>
@@ -427,7 +430,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                       name="timeline"
                       value={formData.timeline}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#E7E5E0] focus:border-[#3B5BFF] focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors"
+                      className="w-full px-4 py-3 rounded-lg bg-[#FAF9F6] border border-[#85837B] focus:border-[#2548D9] focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors"
                     >
                       <option value="">Select expected timeline...</option>
                       <option value="ASAP">ASAP</option>
@@ -461,9 +464,9 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     value={formData.description}
                     onChange={handleChange}
                     placeholder="Describe your project, business requirements, features or security concerns..."
-                    className={`w-full p-4 rounded-xl bg-[#FAF9F6] border ${
-                      fieldErrors.description ? "border-rose-500 focus:border-rose-500" : "border-[#E7E5E0] focus:border-[#3B5BFF]"
-                    } focus:bg-white text-xs sm:text-sm text-[#171717] outline-none transition-colors leading-relaxed`}
+                    className={`w-full p-4 rounded-lg bg-[#FAF9F6] border ${
+                      fieldErrors.description ? "border-rose-500 focus:border-rose-500" : "border-[#85837B] focus:border-[#2548D9]"
+                    } focus:bg-white text-xs sm:text-sm text-[#171717] transition-colors leading-relaxed`}
                   />
                   {fieldErrors.description && (
                     <p className="text-[11px] text-rose-600 font-mono mt-1">{fieldErrors.description}</p>
@@ -499,13 +502,13 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     {...buttonMotionProps}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 px-6 rounded-xl bg-[#3B5BFF] hover:bg-[#2A4CE8] disabled:opacity-60 text-white font-mono text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md flex items-center justify-center gap-2"
+                    className="w-full min-h-[44px] py-4 px-6 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] disabled:opacity-60 text-white font-mono text-xs sm:text-sm font-semibold tracking-wide transition-colors shadow-md flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>Validating &amp; Sending Inquiry...</span>
                     ) : (
                       <>
-                        <Send className="w-4 h-4" />
+                        <Send aria-hidden="true" className="w-4 h-4" />
                         <span>Send Project Inquiry</span>
                       </>
                     )}

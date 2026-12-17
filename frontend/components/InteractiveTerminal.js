@@ -15,7 +15,7 @@ function TerminalOutputRenderer({ output }) {
           return (
             <div key={idx} className="flex items-start gap-1.5 text-emerald-400">
               <span className="font-bold shrink-0">[✓]</span>
-              <span className="text-zinc-200">{line.slice(3)}</span>
+              <span className="text-stone-200">{line.slice(3)}</span>
             </div>
           );
         }
@@ -23,7 +23,7 @@ function TerminalOutputRenderer({ output }) {
           return (
             <div key={idx} className="flex items-start gap-1.5 text-blue-300">
               <span className="font-bold shrink-0">[+]</span>
-              <span className="text-zinc-200">{line.slice(3)}</span>
+              <span className="text-stone-200">{line.slice(3)}</span>
             </div>
           );
         }
@@ -35,7 +35,7 @@ function TerminalOutputRenderer({ output }) {
         ) {
           return (
             <div key={idx} className="flex items-start gap-1.5 text-rose-400 font-medium">
-              <span className="font-bold shrink-0">⚠</span>
+              <span aria-hidden="true" className="font-bold shrink-0">⚠</span>
               <span className="text-rose-200">{line}</span>
             </div>
           );
@@ -57,14 +57,14 @@ function TerminalOutputRenderer({ output }) {
         if (line.startsWith("[RESULT]")) {
           return (
             <div key={idx} className="p-2 sm:p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold my-1 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <ShieldCheck aria-hidden="true" className="w-4 h-4 shrink-0" />
               <span>{line.slice(8)}</span>
             </div>
           );
         }
         if (line.includes("━━━━━")) {
           return (
-            <div key={idx} className="text-zinc-600 select-none text-[11px]">
+            <div key={idx} aria-hidden="true" className="text-stone-500 select-none text-[11px]">
               {line}
             </div>
           );
@@ -83,7 +83,7 @@ function TerminalOutputRenderer({ output }) {
           );
         }
         return (
-          <div key={idx} className="text-zinc-200">
+          <div key={idx} className="text-stone-200">
             {line}
           </div>
         );
@@ -103,93 +103,104 @@ export default function InteractiveTerminal() {
   const isFirstRender = useRef(true);
 
   const commandDatabase = {
-    welcome: `Chinmaya OS v2.4 (Security & Full-Stack Workstation)
-Type 'help', press Tab to autocomplete, use ↑/↓ for history, or click a preset below.`,
+    welcome: `Portfolio Terminal (Simulated Interactive Console)
+Type 'help', press Tab to autocomplete, use ↑/↓ for command history, or select a command below.`,
 
-    profile: `PROFILE // CHINMAYA KUMAR MISHRA (@chinmaya00111)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Role:         AI Application Security Engineer | Full-Stack Engineer
-Location:     Bhubaneswar, Odisha, India
-Experience:   2+ Years
-Current:      Full-Stack Developer at Secure Code LLC (Texas, USA - Remote)
-Stack:        Next.js, React, Node.js, Express, MongoDB, Semgrep, OpenAI API
-Philosophy:   "Building software, investigating vulnerabilities, and engineering security."
-Availability: Open for AI AppSec, Product Security & Full-Stack roles.`,
+    profile: `PROFILE // Chinmaya Kumar Mishra
+───────────────────────────────────────────────────────────
+Role:     Full-Stack Developer | Application Security | Cybersecurity
+Location: Bhubaneswar, Odisha, India
+Current:  Full-Stack Developer at Secure Code LLC (Remote)
+Status:   Open to Full-Stack, AppSec, AI Security roles & freelance work`,
 
-    scan: `[+] Initializing Semgrep AST Static Analysis Engine...
-[+] Loading security rulesets: [owasp-top-10, api-security, jwt-authz, r2c-audit]
-[✓] Auditing authorization middleware..... PASSED (Strict tenant claim enforcement)
-[✓] Inspecting database write queries..... PASSED (Atomic findOneAndUpdate operations)
-[✓] Checking input sanitization boundaries PASSED (Zero SQL/NoSQL injection sinks)
-[✓] Validating CORS & Security Headers.... PASSED (CSP, HSTS, frame-ancestors: 'none')
-[✓] Reviewing LLM & Vector retrieval..... PASSED (Tenant pre-filtering in vector query)
-[RESULT] Simulation complete: all AST trust-boundary checks passed.`,
+    about: `ABOUT ME:
+───────────────────────────────────────────────────────────
+I am a Full-Stack Developer based in Bhubaneswar, India.
+I build web applications, backend APIs, and database-driven tools using
+JavaScript, React, Next.js, Node.js, Express.js, and MongoDB.
 
-    stack: `ENGINEERING STACK:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Frontend   │ React 19, Next.js 15 (App Router), Tailwind CSS, Framer Motion
-Backend    │ Node.js, Express.js, RESTful APIs, Socket.IO, OAuth 2.0, GitHub Apps
-Database   │ MongoDB, Mongoose, Atomic Transactions, Aggregations
-Security   │ OWASP Top 10, API Security (BOLA/IDOR), Secure Code Review, Semgrep SAST
-Tooling    │ Burp Suite, OWASP ZAP, Nmap, Python, Bash, Docker, Git CLI
-AI Systems │ OpenAI API, Vector Retrieval (RAG), Prompt Injection Defense`,
+Alongside development, I focus on application security—reviewing code,
+checking authentication and API access control, testing common flaws,
+and exploring how static analysis and LLMs can assist developers.`,
 
-    projects: `SELECTED ENGINEERING PLATFORMS:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    stack: `TECHNICAL SKILLS:
+───────────────────────────────────────────────────────────
+Full-Stack  │ JavaScript, React, Next.js, Node.js, Express.js,
+            │ MongoDB, REST APIs, Socket.IO, Git, Docker
+AppSec      │ OWASP Top 10, Web & API Security, Auth & Authz,
+            │ IDOR/BOLA, SQLi, XSS, Secure Code Review,
+            │ Burp Suite, OWASP ZAP, Semgrep, Nmap
+AI & LLM    │ OpenAI API, LLM Integrations, RAG,
+            │ AI-assisted Code Analysis, Prompt Injection Research`,
+
+    projects: `SELECTED PROJECTS:
+───────────────────────────────────────────────────────────
 [1] GitHub Security Scanner
-    Type:   Multi-Tenant Automated SAST & Vulnerability Triage Platform
-    Stack:  Next.js, Node.js, Express.js, MongoDB, Semgrep, GitHub Apps, OAuth
+    Connects GitHub repositories with Semgrep scanning workflows
+    and displays findings in a Next.js / Node.js dashboard.
 
 [2] AI GitHub Repository Assistant
-    Type:   RAG Codebase Intelligence & Secure GitHub Integration
-    Stack:  Next.js, Express.js, MongoDB, OpenAI API, RAG, GitHub Apps
+    Lets developers ask questions about GitHub repositories using
+    RAG-based workflows, OpenAI API, Express.js, and Next.js.
 
-[3] BookSaathi SaaS
-    Type:   Multi-Tenant Practice Management & Real-Time Scheduling Suite
-    Stack:  Next.js, React, Node.js, MongoDB, Socket.IO`,
+[3] BookSaathi
+    Multi-tenant practice management app with appointments, org
+    management, real-time Socket.IO updates, and payments.`,
 
-    ctf: `[CHALLENGE]: Identify the security flaw in this Express endpoint:
-  app.get("/api/documents/:id", verifyToken, async (req, res) => {
-    const doc = await Document.findById(req.params.id);
-    res.json(doc);
-  });
+    security: `[+] APPLICATION SECURITY NOTES (Simulated Reference)
+───────────────────────────────────────────────────────────
+Focus areas during development and authorized reviews:
+  • Checking API routes for IDOR / BOLA and missing tenant filters
+  • Reviewing authentication, session handling, and access control
+  • Testing for SQL Injection, XSS, and OWASP Top 10 issues
+  • Running Semgrep static checks and reviewing RAG/LLM permissions
 
-[VULNERABILITY]: Broken Object Level Authorization (BOLA / IDOR - OWASP API1:2023)
-[RISK]: Any authenticated client can exfiltrate other tenants' documents by tampering with :id.
-[REMEDIATION]: Enforce tenant ownership server-side from cryptographically signed session:
-  const doc = await Document.findOne({ _id: req.params.id, userId: req.user.id });`,
+Example access-control fix on a backend route:
+[!] Before: const doc = await Document.findById(req.params.id);
+[✓] After:  const doc = await Document.findOne({ _id: req.params.id, orgId: req.user.orgId });`,
 
-    hire: `RECRUITMENT & DIRECT CONTACT CHANNELS:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Candidate:    Chinmaya Kumar Mishra
-Role:         AI Application Security Engineer | Full-Stack Engineer
-Direct Email: imchinu17@gmail.com
-Location:     Bhubaneswar, Odisha, India (Available Worldwide)
-GitHub:       https://github.com/chinmaya0011
-LinkedIn:     https://www.linkedin.com/in/chinmaya00111/
-Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Stack PDFs.`,
+    experience: `EXPERIENCE:
+───────────────────────────────────────────────────────────
+• Secure Code LLC — Full-Stack Developer (Jul 2025 – Present)
+  Next.js, React, Node.js APIs, GitHub integrations, Semgrep scanning,
+  and AI-assisted vulnerability analysis workflows.
+
+• Metadee AI — Full-Stack Web Developer (Jan 2025 – Jun 2025)
+  Full-stack web development with React, Node.js, REST APIs,
+  OpenAI integrations, and RAG-based product features.
+
+• Freelance Development — Self-Employed (2021 – Present)
+  20+ client projects: web apps, backend APIs, bug fixes, deployment.`,
+
+    contact: `CONTACT & LINKS:
+───────────────────────────────────────────────────────────
+Email:    imchinu17@gmail.com
+Location: Bhubaneswar, Odisha, India
+GitHub:   https://github.com/chinmaya0011
+LinkedIn: https://www.linkedin.com/in/chinmaya00111/
+Open to:  Full-time Full-Stack / AppSec / AI Security roles,
+          freelance projects, and technical collaborations.`,
 
     help: `Available Commands:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  profile       - Display candidate overview, philosophy & current role
-  scan          - Run simulated Semgrep SAST security check walkthrough
-  stack         - List full-stack engineering stack, tools & AI capabilities
-  projects      - Display selected repositories and architectures
-  ctf           - Inspect an Express BOLA/IDOR vulnerability & remediation
-  hire          - Show direct recruitment & contact channels
-  ls / whoami   - Basic shell inspection commands
-  clear         - Clear terminal buffer
-  help          - Display this command dictionary`,
+───────────────────────────────────────────────────────────
+  profile     - Role summary and current position
+  about       - Background and approach to development & security
+  stack       - Full-Stack, AppSec, and AI skills list
+  projects    - Overview of the 3 featured projects
+  security    - Common AppSec checks and an example access-control fix
+  experience  - Work history summary
+  contact     - Email, location, and links
+  clear       - Clear terminal output
+  help        - Show this command list`,
 
-    whoami: "chinmaya (Chinmaya Kumar Mishra // AI Application Security & Full-Stack Engineer)",
-    who: "chinmaya pts/0 (security-workstation)",
-    ls: "README.md  PRODUCT.md  stack.txt  semgrep-rules/  bola-audit.md",
-    "uname -a": "Linux security-workstation 6.8.0-generic x86_64 GNU/Linux",
-    pwd: "/home/chinmaya/workspace/security-tooling",
-    "cat stack.txt": "Next.js 15, React 19, Node.js, Express, MongoDB, Semgrep SAST, OWASP Top 10, OpenAI API, RAG",
+    whoami: "chinmaya (Chinmaya Kumar Mishra — Full-Stack Developer | AppSec)",
+    ls: "about.txt  stack.txt  projects.json  experience.txt  contact.txt",
+    "cat stack.txt": "JavaScript, React, Next.js, Node.js, Express.js, MongoDB, OWASP Top 10, Semgrep, OpenAI API, RAG",
     cat: "Usage: cat stack.txt",
-    exit: "Session remains active inside browser sandbox. Type 'clear' to reset output.",
+    exit: "This is a simulated client-side terminal. Type 'clear' to reset output.",
   };
+  commandDatabase.hire = commandDatabase.contact;
+  commandDatabase.ctf = commandDatabase.security;
 
   const defaultHistory = [
     {
@@ -287,13 +298,14 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
   };
 
   const presetPills = [
+    { cmd: "help", label: "help", highlight: false },
     { cmd: "profile", label: "profile", highlight: false },
-    { cmd: "scan", label: "scan", highlight: true, dot: "bg-[#365CF5]" },
+    { cmd: "about", label: "about", highlight: false },
     { cmd: "stack", label: "stack", highlight: false },
     { cmd: "projects", label: "projects", highlight: false },
-    { cmd: "ctf", label: "ctf challenge", highlight: false, dot: "bg-amber-500" },
-    { cmd: "hire", label: "hire info", highlight: true, dot: "bg-emerald-600" },
-    { cmd: "help", label: "help", highlight: false },
+    { cmd: "security", label: "security", highlight: true, dot: "bg-[#365CF5]" },
+    { cmd: "experience", label: "experience", highlight: false },
+    { cmd: "contact", label: "contact", highlight: true, dot: "bg-emerald-600" },
     { cmd: "clear", label: "clear", highlight: false },
   ];
 
@@ -308,11 +320,11 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
           className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
           <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] font-sans tracking-tight">
-              Interactive Security Terminal
+            <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] font-sans tracking-tight">
+              Interactive Portfolio Terminal
             </h2>
             <p className="text-sm sm:text-base text-[#555555] font-sans mt-2 max-w-[68ch] leading-relaxed">
-              Simulated bash environment for inspecting Semgrep SAST flows, Express BOLA challenges, and engineering capabilities.
+              A simulated command prompt to quickly browse my background, stack, projects, and security notes.
             </p>
           </div>
 
@@ -322,9 +334,8 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
             onClick={resetTerminal}
             className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 px-4 py-2 rounded-lg shadow-xs transition-colors self-start sm:self-auto shrink-0"
             title="Reset terminal history"
-            aria-label="Reset terminal"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw aria-hidden="true" className="w-3 h-3" />
             <span>Reset Buffer</span>
           </motion.button>
         </motion.div>
@@ -337,7 +348,7 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
           className="flex flex-wrap items-center gap-2 mb-6"
         >
           <div className="flex items-center gap-1.5 text-xs font-mono text-[#5C5B56] mr-1">
-            <Play className="w-3 h-3 text-[#365CF5]" />
+            <Play aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
             <span>Presets:</span>
           </div>
 
@@ -346,55 +357,57 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
               type="button"
               key={pill.cmd}
               onClick={() => executeCommand(pill.cmd)}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg border text-xs font-mono transition-all flex items-center gap-1.5 ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors flex items-center gap-1.5 ${
                 pill.highlight
                   ? "bg-[#365CF5]/10 border-[#365CF5]/30 text-[#2548D9] hover:bg-[#365CF5]/15 shadow-xs font-semibold"
                   : "bg-white border-[#E7E5E0] text-[#171717] hover:text-[#2548D9] hover:border-[#365CF5]/40 shadow-xs"
               }`}
-              aria-label={`Run preset command ${pill.cmd}`}
             >
-              {pill.dot && <span className={`w-1.5 h-1.5 rounded-full ${pill.dot}`} />}
-              <span>$ {pill.label}</span>
+              {pill.dot && <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full ${pill.dot}`} />}
+              <span className="sr-only">Run preset command </span>
+              <span aria-hidden="true">$</span>
+              <span>{pill.label}</span>
             </button>
           ))}
         </motion.div>
 
         <motion.div
+          data-surface="dark"
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
           variants={fadeInUp}
-          className="rounded-2xl bg-[#0E0E11] border border-[#24242A] shadow-xl overflow-hidden font-mono text-xs"
+          className="rounded-2xl bg-[#111110] border border-[#2B2B27] shadow-xl overflow-hidden font-mono text-xs"
         >
-          <div className="px-4 py-3 bg-[#15151A] border-b border-[#24242A] flex items-center justify-between">
+          <div className="px-4 py-3 bg-[#181816] border-b border-[#2B2B27] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" aria-hidden="true" />
-              <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" aria-hidden="true" />
-              <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" aria-hidden="true" />
-              <span className="ml-2 text-zinc-300 text-xs flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-[#7C9BFF]" />
-                <span>chinmaya@security-workstation:~</span>
+              <span className="w-3 h-3 rounded-full bg-rose-500/80 block" aria-hidden="true" />
+              <span className="w-3 h-3 rounded-full bg-amber-500/80 block" aria-hidden="true" />
+              <span className="w-3 h-3 rounded-full bg-emerald-500/80 block" aria-hidden="true" />
+              <span className="ml-2 text-stone-300 text-xs flex items-center gap-1.5">
+                <Terminal aria-hidden="true" className="w-3 h-3 text-[#7C9BFF]" />
+                <span>chinmaya@portfolio:~</span>
               </span>
             </div>
-            <div className="hidden sm:flex items-center gap-3 text-[11px] text-zinc-300 uppercase tracking-widest">
+            <div className="hidden sm:flex items-center gap-3 text-[11px] text-stone-300 tracking-wide">
               <span className="flex items-center gap-1.5 text-emerald-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>SHELL: ONLINE</span>
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>Simulated CLI</span>
               </span>
-              <span>bash 5.2</span>
+              <span>Client-side</span>
             </div>
           </div>
 
           <div
             ref={terminalBodyRef}
             onClick={() => inputRef.current?.focus()}
-            className="p-4 sm:p-5 max-h-[420px] overflow-y-auto space-y-4 cursor-text text-zinc-200 bg-[#0A0A0C]"
+            className="p-4 sm:p-5 max-h-[420px] overflow-y-auto space-y-4 cursor-text text-stone-200 bg-[#0C0C0B]"
           >
             {history.map((item, idx) => (
               <div key={idx} className="space-y-1.5">
-                <div className="flex items-center justify-between text-zinc-200">
+                <div className="flex items-center justify-between text-stone-200">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#7C9BFF] font-bold">$</span>
+                    <span aria-hidden="true" className="text-[#7C9BFF] font-bold">$</span>
                     <span className="text-white font-semibold">{item.cmd}</span>
                   </div>
                   <button
@@ -403,14 +416,14 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
                       e.stopPropagation();
                       copyToClipboard(item.output, idx);
                     }}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-stone-300 hover:text-white hover:bg-white/5 transition-colors"
                     title="Copy command output"
                     aria-label="Copy command output"
                   >
                     {copiedIndex === idx ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check aria-hidden="true" className="w-3 h-3 text-emerald-400" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5" />
+                      <Copy aria-hidden="true" className="w-3 h-3" />
                     )}
                   </button>
                 </div>
@@ -421,7 +434,8 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
 
             <form onSubmit={handleFormSubmit} className="flex items-center gap-2 pt-2 border-t border-white/10">
               <label htmlFor="terminal-input" className="text-[#7C9BFF] font-bold">
-                $
+                <span className="sr-only">Terminal command</span>
+                <span aria-hidden="true">$</span>
               </label>
               <input
                 id="terminal-input"
@@ -430,8 +444,8 @@ Resumes:      Click "Download CV" in the header for AI AppSec, AppSec & Full-Sta
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="type 'help', 'scan', 'profile', 'stack', 'ctf'..."
-                className="flex-1 min-h-[40px] bg-transparent border-none text-white placeholder-zinc-400 text-xs font-mono focus-visible:outline-2 focus-visible:outline-[#7C9BFF]"
+                placeholder="type 'help', 'profile', 'about', 'stack', 'projects', 'security'..."
+                className="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-[#141412] border border-[#686761] text-white placeholder-stone-400 text-xs font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7C9BFF]"
                 autoComplete="off"
                 spellCheck="false"
               />

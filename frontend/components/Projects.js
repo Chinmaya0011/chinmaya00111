@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderGit2, ExternalLink, Github, ArrowRight } from "lucide-react";
 import { projects } from "@/data/portfolioData";
@@ -14,13 +14,28 @@ export default function Projects({ projects: propProjects }) {
   const projectList = propProjects || projects;
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState("all");
+  const tabRefs = useRef([]);
 
   const filterTabs = [
     { id: "all", label: "All Projects" },
-    { id: "sec", label: "AppSec & AST" },
-    { id: "ai", label: "AI Systems" },
+    { id: "sec", label: "Security Scanning" },
+    { id: "ai", label: "AI & RAG" },
     { id: "saas", label: "Full-Stack SaaS" },
   ];
+
+  const handleTabKeyDown = (e, idx) => {
+    let nextIdx = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % filterTabs.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + filterTabs.length) % filterTabs.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = filterTabs.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      setActiveFilter(filterTabs[nextIdx].id);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   const filteredProjects = projectList.filter((p) => {
     if (activeFilter === "all") return true;
@@ -49,29 +64,36 @@ export default function Projects({ projects: propProjects }) {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
           >
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight font-sans mb-2">
-                Featured Engineering Projects
+              <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-2">
+                Projects
               </h2>
               <p className="text-sm sm:text-base text-[#555555] font-sans max-w-[60ch]">
-                Selected open-source security tooling, RAG workflows, and multi-tenant full-stack systems.
+                Full-stack web applications, GitHub security scanning tools, and AI repository workflows I have built.
               </p>
             </div>
 
             <div
               role="tablist"
               aria-label="Filter projects by domain"
-              className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/95 border border-[#E7E5E0] shadow-xs self-start md:self-auto"
+              className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E7E5E0] shadow-xs self-start md:self-auto"
             >
-              {filterTabs.map((tab) => {
+              {filterTabs.map((tab, idx) => {
                 const isSelected = activeFilter === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    id={`project-tab-${tab.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    aria-controls="projects-tabpanel"
+                    tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveFilter(tab.id)}
-                    className={`min-h-[40px] px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all ${
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className={`min-h-[40px] px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-colors ${
                       isSelected
                         ? "text-[#2548D9] font-semibold bg-[#365CF5]/10 border border-[#365CF5]/25 shadow-xs"
                         : "text-[#555555] hover:text-[#171717] border border-transparent"
@@ -84,7 +106,12 @@ export default function Projects({ projects: propProjects }) {
             </div>
           </motion.div>
 
-          <div role="tabpanel" className={`grid ${gridColsClass} gap-6 sm:gap-8`}>
+          <div
+            id="projects-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`project-tab-${activeFilter}`}
+            className={`grid ${gridColsClass} gap-6 sm:gap-8`}
+          >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((proj) => (
                 <motion.div
@@ -99,12 +126,12 @@ export default function Projects({ projects: propProjects }) {
                   <SpotlightCard
                     spotlightColor="rgba(54, 92, 245, 0.09)"
                     borderColor="rgba(54, 92, 245, 0.35)"
-                    className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E5E0] hover:border-[#365CF5]/50 p-6 sm:p-7 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group"
+                    className="rounded-2xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 p-6 sm:p-7 shadow-xs flex flex-col justify-between h-full group"
                   >
                     <div>
                       <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E7E5E0]">
-                        <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold">
-                          <FolderGit2 className="w-4 h-4" />
+                        <div className="flex items-center gap-2 text-[#5C5B56] font-mono text-xs font-bold">
+                          <FolderGit2 aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
                           <span>{proj.number}</span>
                         </div>
                         <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px] font-semibold">
@@ -112,7 +139,7 @@ export default function Projects({ projects: propProjects }) {
                         </span>
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight mb-3 group-hover:text-[#2548D9] transition-colors">
+                      <h3 className="heading-optical text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight mb-3 group-hover:text-[#2548D9] transition-colors">
                         {proj.title}
                       </h3>
 
@@ -144,10 +171,10 @@ export default function Projects({ projects: propProjects }) {
                             href={proj.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] py-2 px-3.5 rounded-xl bg-[#171717] hover:bg-[#365CF5] text-white text-xs font-mono font-medium tracking-wide transition-colors flex items-center gap-1.5 shadow-xs group/btn"
+                            className="min-h-[44px] py-2 px-3.5 rounded-lg bg-[#171717] hover:bg-[#365CF5] text-white text-xs font-mono font-medium tracking-wide transition-colors flex items-center gap-1.5 shadow-xs group/btn"
                           >
                             <span>Live Demo</span>
-                            <ExternalLink className="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                            <ExternalLink aria-hidden="true" className="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                           </a>
                         )}
 
@@ -156,11 +183,11 @@ export default function Projects({ projects: propProjects }) {
                             href={proj.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-[#FAF9F6] hover:bg-white border border-[#E7E5E0] text-[#555555] hover:text-[#171717] transition-colors shadow-xs"
+                            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-[#FAF9F6] hover:bg-white border border-[#E7E5E0] text-[#555555] hover:text-[#171717] transition-colors shadow-xs"
                             title="GitHub Source Code"
                             aria-label={`GitHub Repository for ${proj.title}`}
                           >
-                            <Github className="w-4 h-4" />
+                            <Github aria-hidden="true" className="w-4 h-4" />
                           </a>
                         )}
                       </div>
@@ -171,7 +198,7 @@ export default function Projects({ projects: propProjects }) {
                         className="min-h-[44px] px-2 text-xs font-mono font-semibold text-[#2548D9] hover:underline flex items-center gap-1"
                       >
                         <span>Inspect</span>
-                        <ArrowRight className="w-3 h-3" />
+                        <ArrowRight aria-hidden="true" className="w-3 h-3" />
                       </button>
                     </div>
                   </SpotlightCard>

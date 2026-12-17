@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }) {
           "@type": "Person",
           name: "Chinmaya Kumar Mishra",
           url: `${siteUrl}/`,
-          jobTitle: "Full-Stack Developer & Application Security Engineer",
+          jobTitle: "Full-Stack Developer & Application Security",
         },
         publisher: {
           "@type": "Person",
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#171717] selection:bg-[#365CF5]/15 selection:text-[#365CF5]">
+    <div className="min-h-dvh bg-transparent text-[#171717] selection:bg-[#365CF5]/15 selection:text-[#171717]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -148,11 +148,11 @@ export default async function BlogPostPage({ params }) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs font-mono text-[#666666] mb-8">
-            <Link href="/" className="hover:text-[#365CF5] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/blogs" className="hover:text-[#365CF5] transition-colors">Blogs</Link>
-            <span>/</span>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#555555] mb-8">
+            <Link href="/" className="min-h-[44px] flex items-center hover:text-[#2548D9] transition-colors">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/blogs" className="min-h-[44px] flex items-center hover:text-[#2548D9] transition-colors">Blogs</Link>
+            <span aria-hidden="true">/</span>
             <span className="text-[#171717] font-semibold truncate max-w-xs sm:max-w-md">
               {post.category}
             </span>
@@ -161,28 +161,28 @@ export default async function BlogPostPage({ params }) {
           {/* Article Header */}
           <header className="mb-12 pb-10 border-b border-[#E7E5E0]">
 
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#666666] mb-4">
-              <span className="px-2.5 py-1 rounded-md bg-[#365CF5]/10 text-[#365CF5] font-semibold border border-[#365CF5]/20">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#5C5B56] mb-4">
+              <span className="px-2.5 py-1 rounded-md bg-[#F3F2EE] text-[#171717] font-semibold border border-[#E7E5E0]">
                 {post.category}
               </span>
               <span className="flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-[#365CF5]" />
-                {post.publishedAt}
+                <Calendar aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+                <span>{post.publishedAt}</span>
               </span>
-              <span>•</span>
+              <span aria-hidden="true">•</span>
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-[#365CF5]" />
-                {post.readTime}
+                <Clock aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+                <span>{post.readTime}</span>
               </span>
-              <span>•</span>
-              <span className="font-semibold text-emerald-600">Verified Technical Guide</span>
+              <span aria-hidden="true">•</span>
+              <span className="font-semibold text-emerald-800">Verified Technical Guide</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold text-[#171717] tracking-tight leading-[1.14] mb-5 font-sans">
+            <h1 className="heading-optical text-3xl sm:text-5xl lg:text-5xl font-bold text-[#171717] tracking-tight leading-[1.14] mb-5 font-sans">
               {post.title}
             </h1>
 
-            <p className="text-[#666666] text-lg sm:text-xl leading-relaxed font-sans max-w-4xl mb-8">
+            <p className="text-[#555555] text-lg sm:text-xl leading-relaxed font-sans max-w-[68ch] mb-8">
               {post.subtitle}
             </p>
 
@@ -191,7 +191,11 @@ export default async function BlogPostPage({ params }) {
               <div className="flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#E7E5E0] shadow-xs flex-shrink-0 bg-[#FAF9F6]">
                   <img
-                    src="/chinmaya.png"
+                    src="/chinmaya-kumar-mishra-avatar.webp"
+                    srcSet="/chinmaya-kumar-mishra-avatar-32.webp 32w, /chinmaya-kumar-mishra-avatar.webp 64w"
+                    sizes="44px"
+                    width={44}
+                    height={44}
                     alt="Chinmaya Kumar Mishra"
                     className="w-full h-full object-cover object-top"
                   />
@@ -199,10 +203,10 @@ export default async function BlogPostPage({ params }) {
                 <div>
                   <div className="text-sm font-bold text-[#171717] flex items-center gap-1.5">
                     <span>Chinmaya Kumar Mishra</span>
-                    <ShieldCheck className="w-4 h-4 text-[#365CF5]" />
+                    <ShieldCheck aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
                   </div>
-                  <div className="text-xs font-mono text-[#666666]">
-                    AI Application Security Engineer | Full-Stack Engineer
+                  <div className="text-xs font-mono text-[#5C5B56]">
+                    Full-Stack Developer | Application Security | Cybersecurity
                   </div>
                 </div>
               </div>

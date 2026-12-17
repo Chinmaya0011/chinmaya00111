@@ -14,8 +14,10 @@ module.exports = {
         "surface-muted": "#F3F2EE",
         border: "#E7E5E0",
         "border-dark": "#D5D3CC",
+        "border-control": "#85837B",
         primary: "#171717",
         secondary: "#555555",
+        muted: "#5C5B56",
         accent: {
           DEFAULT: "#365CF5",
           hover: "#2548D9",
@@ -26,6 +28,7 @@ module.exports = {
         sans: [
           "var(--font-sans)",
           "IBM Plex Sans",
+          "IBM Plex Sans Fallback",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -34,6 +37,7 @@ module.exports = {
         mono: [
           "var(--font-mono)",
           "JetBrains Mono",
+          "JetBrains Mono Fallback",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { twMerge } from "tailwind-merge";
 
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(59, 91, 255, 0.12)",
-  borderColor = "rgba(59, 91, 255, 0.4)",
+  spotlightColor = "rgba(54, 92, 245, 0.09)",
+  borderColor = "rgba(54, 92, 245, 0.35)",
   ...props
 }) {
   const cardRef = useRef(null);
@@ -30,33 +31,23 @@ export default function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative rounded-2xl overflow-hidden transition-all duration-300 ${className}`}
+      className={twMerge(
+        "relative rounded-2xl overflow-hidden transition-colors duration-200",
+        className
+      )}
       {...props}
     >
-      {/* Dynamic Border Spotlight */}
-      {!shouldReduceMotion && (
+      {isHovered && !shouldReduceMotion && (
         <div
-          className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300 z-0"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl z-10"
           style={{
-            opacity: isHovered ? 1 : 0,
-            background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, ${borderColor}, transparent 60%)`,
-          }}
-        />
-      )}
-
-      {/* Dynamic Background Spotlight Glow */}
-      {!shouldReduceMotion && (
-        <div
-          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300 z-0"
-          style={{
-            opacity: isHovered ? 1 : 0,
             background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, transparent 70%)`,
+            boxShadow: `inset 0 0 0 1px ${borderColor}`,
           }}
         />
       )}
-
-      {/* Content wrapper */}
-      <div className="relative z-10 w-full h-full">{children}</div>
+      {children}
     </div>
   );
 }

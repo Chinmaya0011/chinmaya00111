@@ -13,9 +13,9 @@ import Footer from "@/components/Footer";
 import { fetchPortfolio, fetchBlogPosts } from "@/lib/api";
 
 export const metadata = {
-  title: "Chinmaya Kumar Mishra | AI Application Security Engineer & Full-Stack Engineer",
+  title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
   description:
-    "Portfolio of Chinmaya Kumar Mishra — AI Application Security Engineer and Full-Stack Engineer building secure web systems, Semgrep AST tooling, and LLM-driven vulnerability workflows.",
+    "Portfolio of Chinmaya Kumar Mishra — Full-Stack Developer building web applications and backend APIs with a focus on application security and AI tools.",
   alternates: {
     canonical: "https://www.chinmayakumarmishra.sbs/",
   },
@@ -28,14 +28,13 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="min-h-screen bg-transparent text-[#171717]">
+    <div className="min-h-dvh bg-transparent text-[#171717]">
       <Navbar personalInfo={portfolio.personalInfo} />
       <main className="relative">
         <Hero personalInfo={portfolio.personalInfo} />
         <About
           personalInfo={portfolio.personalInfo}
           education={portfolio.education}
-          certifications={portfolio.certifications}
         />
         <Skills expertiseAreas={portfolio.expertiseAreas} />
         <InteractiveTerminal personalInfo={portfolio.personalInfo} />

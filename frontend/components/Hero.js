@@ -72,7 +72,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
   return (
     <>
-      <section className="relative min-h-[88vh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-transparent">
+      <section className="relative min-h-[88dvh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-transparent">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <motion.div
@@ -82,11 +82,11 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
               className="lg:col-span-7 flex flex-col items-start"
             >
               <motion.div variants={itemVariants} className="mb-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-[#E7E5E0] text-xs font-mono text-[#444444] shadow-xs">
-                  <span className="inline-flex rounded-full h-2 w-2 bg-emerald-600" aria-hidden="true" />
-                  <span className="font-semibold text-[#171717]">Available Worldwide</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#444444] shadow-xs">
+                  <span className="block rounded-full h-2 w-2 bg-emerald-600" aria-hidden="true" />
+                  <span className="font-semibold text-[#171717]">Open to Opportunities</span>
                   <span className="text-[#C8C6BE]" aria-hidden="true">•</span>
-                  <span className="text-[#555555]">AI AppSec &amp; Full-Stack</span>
+                  <span className="text-[#555555]">Bhubaneswar, India</span>
                 </div>
               </motion.div>
 
@@ -94,18 +94,18 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                 <span className="text-sm sm:text-base font-bold text-[#171717] tracking-tight block">
                   {info.name}
                 </span>
-                <p className="font-mono text-xs sm:text-sm font-semibold text-[#2548D9] uppercase tracking-wider mt-1">
-                  AI Application Security Engineer · Full-Stack Builder
+                <p className="font-mono text-xs sm:text-sm font-semibold text-[#444444] tracking-wide mt-1">
+                  Full-Stack Developer | Application Security | Cybersecurity
                 </p>
               </motion.div>
 
               <motion.h1
                 variants={itemVariants}
-                className="text-[2.5rem] sm:text-5xl lg:text-[3.85rem] font-extrabold text-[#171717] tracking-tight leading-[1.08] mb-5 font-sans"
+                className="heading-optical text-[2.4rem] sm:text-5xl lg:text-[3.75rem] font-bold text-[#171717] tracking-tight leading-[1.08] mb-8 font-sans"
               >
-                Building resilient web apps.{" "}
+                Building web apps and{" "}
                 <span className="relative inline-block whitespace-nowrap text-[#365CF5]">
-                  <span>Securing</span>
+                  <span>securing</span>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 220 18"
@@ -131,15 +131,8 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                     />
                   </svg>
                 </span>{" "}
-                production systems.
+                the code behind them.
               </motion.h1>
-
-              <motion.p
-                variants={itemVariants}
-                className="text-[#555555] text-base sm:text-lg lg:text-xl font-normal leading-relaxed mb-8 max-w-[60ch] font-sans"
-              >
-                {info.heroIntro}
-              </motion.p>
 
               <motion.div
                 variants={itemVariants}
@@ -149,10 +142,10 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   as="a"
                   href="/#projects"
                   strength={0.2}
-                  className="min-h-[44px] px-6 py-3 rounded-xl bg-[#365CF5] text-white font-mono text-xs sm:text-sm font-semibold tracking-wide shadow-md hover:bg-[#2548D9] transition-all flex items-center gap-2 group"
+                  className="flex min-h-[44px] px-5 py-3 rounded-lg bg-[#365CF5] text-white font-mono text-xs sm:text-sm font-semibold tracking-wide shadow-md hover:bg-[#2548D9] transition-colors items-center gap-2 group"
                 >
-                  <span>Explore Work</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span>Explore My Work</span>
+                  <ArrowRight aria-hidden="true" className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </MagneticButton>
 
                 <MagneticButton
@@ -160,42 +153,41 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   type="button"
                   onClick={() => setResumeModalOpen(true)}
                   strength={0.2}
-                  className="min-h-[44px] px-5 py-3 rounded-xl bg-white border border-[#E7E5E0] text-[#171717] font-mono text-xs sm:text-sm font-medium tracking-wide shadow-xs hover:bg-[#FAF9F6] hover:border-[#D5D3CC] transition-all flex items-center gap-2"
+                  className="flex min-h-[44px] px-5 py-3 rounded-lg bg-white border border-[#E7E5E0] text-[#171717] font-mono text-xs sm:text-sm font-medium tracking-wide shadow-xs hover:bg-[#FAF9F6] hover:border-[#D5D3CC] transition-colors items-center gap-2"
                 >
-                  <FileDown className="w-4 h-4 text-[#365CF5]" />
-                  <span>Download CV</span>
+                  <FileDown aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
+                  <span>Download Resume</span>
                 </MagneticButton>
+
+                <a
+                  href="/#contact"
+                  className="flex min-h-[44px] px-4 py-3 rounded-lg bg-white border border-[#E7E5E0] text-[#171717] font-mono text-xs sm:text-sm font-medium tracking-wide shadow-xs hover:bg-[#FAF9F6] hover:border-[#D5D3CC] hover:text-[#2548D9] transition-colors items-center gap-2"
+                >
+                  <Mail aria-hidden="true" className="w-4 h-4 text-[#555555]" />
+                  <span>Contact Me</span>
+                </a>
 
                 <div className="flex items-center gap-2 sm:pl-2 sm:border-l sm:border-[#E7E5E0]">
                   <a
                     href={info.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#555555] hover:text-[#171717] hover:border-[#D5D3CC] transition-all shadow-xs"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-white hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#555555] hover:text-[#171717] hover:border-[#D5D3CC] transition-colors shadow-xs"
                     aria-label="GitHub Profile"
                     title="GitHub: chinmaya0011"
                   >
-                    <Github className="w-4 h-4" />
+                    <Github aria-hidden="true" className="w-4 h-4" />
                   </a>
 
                   <a
                     href={info.links.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#555555] hover:text-[#2548D9] hover:border-[#365CF5]/30 transition-all shadow-xs"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-white hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#555555] hover:text-[#2548D9] hover:border-[#365CF5]/30 transition-colors shadow-xs"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn: chinmaya00111"
                   >
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-
-                  <a
-                    href={info.links.email}
-                    className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#F3F2EE] border border-[#E7E5E0] text-[#555555] hover:text-[#171717] hover:border-[#D5D3CC] transition-all shadow-xs"
-                    aria-label="Send direct email"
-                    title={info.email}
-                  >
-                    <Mail className="w-4 h-4" />
+                    <Linkedin aria-hidden="true" className="w-4 h-4" />
                   </a>
                 </div>
               </motion.div>
@@ -210,21 +202,13 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
               >
                 <motion.div
                   style={shouldReduceMotion ? {} : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  animate={shouldReduceMotion ? {} : { y: [0, -10, 0] }}
-                  transition={
-                    shouldReduceMotion
-                      ? {}
-                      : {
-                          y: { duration: 6, ease: "easeInOut", repeat: Infinity },
-                        }
-                  }
-                  className="relative will-change-transform"
+                  className="relative"
                 >
-                  <div className="relative aspect-[4/5] w-full rounded-[32px] p-3 bg-white/95 backdrop-blur-xl border border-[#E7E5E0] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12)] transition-all">
-                    <div className="relative w-full h-full rounded-[24px] overflow-hidden bg-[#EDEDF2]">
+                  <div className="relative aspect-[4/5] w-full rounded-[32px] p-3 bg-white border border-[#E7E5E0] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12)]">
+                    <div className="relative w-full h-full rounded-[19px] overflow-hidden bg-[#F3F2EE]">
                       <Image
-                        src="/chinmaya.png"
-                        alt="Chinmaya Kumar Mishra — AI Application Security & Full-Stack Engineer"
+                        src="/chinmaya-kumar-mishra-portrait.png"
+                        alt="Chinmaya Kumar Mishra — Full-Stack Developer"
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                         priority
@@ -233,67 +217,51 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
                       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
 
-                      <div className="absolute bottom-3 inset-x-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-sm flex items-center justify-between pointer-events-none">
+                      <div className="absolute bottom-3 inset-x-3 p-3 rounded-lg bg-white border border-[#E7E5E0] shadow-sm flex items-center justify-between pointer-events-none">
                         <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+                          <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
                           <span className="text-xs font-mono font-bold text-[#171717] tracking-tight">
                             Chinmaya K. Mishra
                           </span>
                         </div>
-                        <span className="text-xs font-mono font-semibold text-[#2548D9]">
-                          AI AppSec · Full-Stack
+                        <span className="text-xs font-mono font-semibold text-[#444444]">
+                          Full-Stack · AppSec
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <motion.div
-                    animate={shouldReduceMotion ? {} : { y: [-4, 4, -4] }}
-                    transition={
-                      shouldReduceMotion
-                        ? {}
-                        : { duration: 3.8, ease: "easeInOut", repeat: Infinity }
-                    }
-                    className="absolute -top-4 -right-3 sm:-right-6 z-20"
-                  >
-                    <div className="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
+                  <div className="absolute -top-4 -right-3 sm:-right-6 z-20">
+                    <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-[#365CF5]/10 text-[#2548D9] flex items-center justify-center shrink-0">
-                        <Sparkles className="w-4 h-4" />
+                        <Sparkles aria-hidden="true" className="w-4 h-4" />
                       </div>
                       <div className="flex flex-col">
                         <span className="font-mono text-xs font-bold text-[#171717] whitespace-nowrap leading-tight">
-                          2+ Yrs Experience
+                          20+ Client Projects
                         </span>
-                        <span className="text-[11px] font-mono text-[#5C5B56] uppercase tracking-wider">
+                        <span className="text-[11px] font-mono text-[#5C5B56] tracking-wide">
                           Full-Stack Builder
                         </span>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
 
-                  <motion.div
-                    animate={shouldReduceMotion ? {} : { y: [4, -4, 4] }}
-                    transition={
-                      shouldReduceMotion
-                        ? {}
-                        : { duration: 4.2, ease: "easeInOut", repeat: Infinity, delay: 0.3 }
-                    }
-                    className="absolute -bottom-4 -left-3 sm:-left-6 z-20"
-                  >
-                    <div className="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
+                  <div className="absolute -bottom-4 -left-3 sm:-left-6 z-20">
+                    <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-4 h-4" />
+                        <ShieldCheck aria-hidden="true" className="w-4 h-4" />
                       </div>
                       <div className="flex flex-col">
                         <span className="font-mono text-xs font-bold text-[#171717] whitespace-nowrap leading-tight">
                           OWASP &amp; AppSec
                         </span>
-                        <span className="text-[11px] font-mono text-[#5C5B56] uppercase tracking-wider">
+                        <span className="text-[11px] font-mono text-[#5C5B56] tracking-wide">
                           Secure Code Review
                         </span>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 </motion.div>
               </div>
             </div>

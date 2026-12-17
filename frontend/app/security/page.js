@@ -39,7 +39,7 @@ export default function SecurityPage() {
           desc: "Documents are resolved strictly through a server-side whitelist ('appsec', 'ai-appsec', 'fullstack'). Direct client-controlled filesystem paths and relative directory navigators ('../') are rejected, mitigating LFI and path traversal."
         },
         {
-          name: "Zero-Trust Project Inquiry Gate",
+          name: "Validated Project Inquiry Endpoint",
           desc: "Inquiries submitted via /api/inquiries undergo strict server-side sanitization, RFC 5322 normalization, honeypot spam trapping, and sliding-window rate-limiting."
         },
         {
@@ -127,7 +127,7 @@ export default function SecurityPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent text-[#171717] selection:bg-[#3B5BFF]/15 selection:text-[#3B5BFF]">
+    <div className="min-h-dvh bg-transparent text-[#171717] selection:bg-[#365CF5]/15 selection:text-[#171717]">
       <Navbar />
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28">
@@ -137,22 +137,22 @@ export default function SecurityPage() {
           <div className="mb-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#666666] hover:text-[#3B5BFF] transition-colors mb-4 group"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors mb-4 group"
             >
-              <ChevronLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              <ChevronLeft aria-hidden="true" className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to Portfolio</span>
             </Link>
 
-            <div className="flex items-center gap-2 text-[#3B5BFF] font-mono text-xs font-bold uppercase tracking-widest mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#3B5BFF]" />
-              <span>SECURITY POSTURE &amp; CONTROLS ARCHITECTURE</span>
+            <div className="flex items-center gap-2 text-[#444444] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
+              <span>Security Posture &amp; Controls Architecture</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#171717] tracking-tight font-sans mb-4">
+            <h1 className="heading-optical text-3xl sm:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-4">
               Application Security Architecture
             </h1>
 
-            <p className="text-[#666666] text-base sm:text-lg max-w-3xl leading-relaxed font-sans">
+            <p className="text-[#555555] text-base sm:text-lg max-w-[68ch] leading-relaxed font-sans">
               This website is engineered to embody real application security principles. Below is an authoritative technical overview of the controls, verification gates, cryptographic safeguards, and browser hardening implemented across the platform.
             </p>
           </div>
@@ -161,44 +161,44 @@ export default function SecurityPage() {
           <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs mb-12">
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E7E5E0]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#3B5BFF]/10 text-[#3B5BFF] flex items-center justify-center shrink-0">
-                  <Layers className="w-4 h-4" />
+                <div className="w-8 h-8 rounded-lg bg-[#365CF5]/10 text-[#2548D9] flex items-center justify-center shrink-0">
+                  <Layers aria-hidden="true" className="w-4 h-4" />
                 </div>
                 <span className="font-mono text-xs font-bold text-[#171717] uppercase tracking-wider">
-                  DEFENSIVE API &amp; SECURE FILE DELIVERY FLOW
+                  Defensive API &amp; Secure File Delivery Flow
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-bold">
-                VERIFIED ARCHITECTURE
+              <span className="text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-bold uppercase">
+                Verified Architecture
               </span>
             </div>
 
             {/* Architecture Node Flow */}
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-center">
               <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
-                <span className="text-[10px] font-mono text-[#888888] block mb-1">NODE 01</span>
+                <span className="text-[11px] font-mono text-[#5C5B56] block mb-1">NODE 01</span>
                 <span className="text-xs font-bold text-[#171717] block font-mono">Visitor Client</span>
-                <span className="text-[11px] text-[#666666] block mt-1">Direct Variant Selection</span>
+                <span className="text-[11px] text-[#555555] block mt-1">Direct Variant Selection</span>
               </div>
 
-              <div className="flex items-center justify-center text-[#3B5BFF] font-mono text-sm hidden md:flex">
+              <div aria-hidden="true" className="flex items-center justify-center text-[#365CF5] font-mono text-sm hidden md:flex">
                 →
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
-                <span className="text-[10px] font-mono text-[#888888] block mb-1">NODE 02</span>
+                <span className="text-[11px] font-mono text-[#5C5B56] block mb-1">NODE 02</span>
                 <span className="text-xs font-bold text-[#171717] block font-mono">Next.js API Gate</span>
-                <span className="text-[11px] text-[#666666] block mt-1">Whitelist Variant Lookup</span>
+                <span className="text-[11px] text-[#555555] block mt-1">Whitelist Variant Lookup</span>
               </div>
 
-              <div className="flex items-center justify-center text-[#3B5BFF] font-mono text-sm hidden md:flex">
+              <div aria-hidden="true" className="flex items-center justify-center text-[#365CF5] font-mono text-sm hidden md:flex">
                 →
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
-                <span className="text-[10px] font-mono text-[#888888] block mb-1">NODE 03</span>
+                <span className="text-[11px] font-mono text-[#5C5B56] block mb-1">NODE 03</span>
                 <span className="text-xs font-bold text-[#171717] block font-mono">Hardened Delivery</span>
-                <span className="text-[11px] text-[#666666] block mt-1">Content-Disposition Stream</span>
+                <span className="text-[11px] text-[#555555] block mt-1">Content-Disposition Stream</span>
               </div>
             </div>
 
@@ -223,8 +223,8 @@ export default function SecurityPage() {
                 >
                   <div>
                     <div className="flex items-center gap-3 pb-4 mb-6 border-b border-[#E7E5E0]">
-                      <div className="w-10 h-10 rounded-xl bg-[#3B5BFF]/10 text-[#3B5BFF] flex items-center justify-center shrink-0 border border-[#3B5BFF]/20">
-                        <Icon className="w-5 h-5" />
+                      <div className="w-10 h-10 rounded-lg bg-[#365CF5]/10 text-[#2548D9] flex items-center justify-center shrink-0 border border-[#365CF5]/20">
+                        <Icon aria-hidden="true" className="w-6 h-6" />
                       </div>
                       <h2 className="text-sm font-mono font-bold text-[#171717] uppercase tracking-wider">
                         {pillar.category}
@@ -235,10 +235,10 @@ export default function SecurityPage() {
                       {pillar.items.map((item, idx) => (
                         <div key={idx} className="space-y-1">
                           <h3 className="text-sm font-bold text-[#171717] font-sans flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#3B5BFF]" />
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#365CF5]" />
                             <span>{item.name}</span>
                           </h3>
-                          <p className="text-xs text-[#555555] font-sans leading-relaxed pl-3.5">
+                          <p className="text-xs text-[#555555] font-sans leading-relaxed pl-3.5 max-w-[65ch]">
                             {item.desc}
                           </p>
                         </div>
@@ -254,23 +254,23 @@ export default function SecurityPage() {
           <div className="p-7 sm:p-9 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs mb-16">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-[#E7E5E0]">
               <div>
-                <span className="text-[10px] font-mono text-[#3B5BFF] font-bold uppercase tracking-wider block mb-1">
-                  SERVER AUDIT // LIVE TELEMETRY
+                <span className="text-[11px] font-mono text-[#444444] font-bold uppercase tracking-wider block mb-1">
+                  Server Audit // Live Telemetry
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight">
                   Configured Security Headers
                 </h2>
               </div>
-              <span className="text-xs font-mono text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-auto font-bold flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>GRADE A+ COMPLIANT</span>
+              <span className="text-xs font-mono text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-auto font-bold flex items-center gap-1.5 uppercase">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-600" />
+                <span>Grade A+ Compliant</span>
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left font-mono text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E7E5E0] text-[#888888]">
+                  <tr className="border-b border-[#E7E5E0] text-[#5C5B56]">
                     <th className="pb-3 font-semibold uppercase tracking-wider">Header Name</th>
                     <th className="pb-3 font-semibold uppercase tracking-wider">Configured Value</th>
                     <th className="pb-3 font-semibold uppercase tracking-wider text-right">Status</th>
@@ -281,7 +281,7 @@ export default function SecurityPage() {
                     <tr key={h.name} className="hover:bg-[#FAF9F6] transition-colors">
                       <td className="py-3.5 font-bold text-[#171717] pr-4">{h.name}</td>
                       <td className="py-3.5 text-[#555555] break-all pr-4">{h.value}</td>
-                      <td className="py-3.5 text-right font-bold text-emerald-600 whitespace-nowrap">{h.status}</td>
+                      <td className="py-3.5 text-right font-bold text-emerald-800 whitespace-nowrap">{h.status}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -290,25 +290,25 @@ export default function SecurityPage() {
           </div>
 
           {/* Responsible Disclosure Quick Banner */}
-          <div className="p-7 sm:p-9 rounded-3xl bg-[#171717] text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div data-surface="dark" className="p-7 sm:p-9 rounded-3xl bg-[#171717] text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#06B6D4] uppercase tracking-wider block mb-1.5">
-                VULNERABILITY DISCLOSURE
+              <span className="text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-wider block mb-1.5">
+                Vulnerability Disclosure
               </span>
               <h3 className="text-xl sm:text-2xl font-bold font-sans tracking-tight mb-2 text-white">
                 Discovered a potential vulnerability?
               </h3>
-              <p className="text-xs sm:text-sm text-zinc-300 font-sans max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-stone-300 font-sans max-w-xl leading-relaxed">
                 I welcome responsible vulnerability reporting and pledge to acknowledge and investigate any security concerns promptly.
               </p>
             </div>
 
             <Link
               href="/security/disclosure"
-              className="px-6 py-3 rounded-xl bg-[#3B5BFF] hover:bg-[#2A4CE8] text-white font-mono text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md shrink-0 flex items-center gap-2"
+              className="min-h-[44px] px-6 py-3 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white font-mono text-xs sm:text-sm font-semibold tracking-wide transition-colors shadow-md shrink-0 flex items-center gap-2"
             >
               <span>Review Disclosure Policy</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight aria-hidden="true" className="w-4 h-4" />
             </Link>
           </div>
 

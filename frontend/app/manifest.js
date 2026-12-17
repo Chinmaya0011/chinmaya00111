@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: "Chinmaya Kumar Mishra | Full Stack Developer & AppSec Engineer",
+    name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
     short_name: "Chinmaya Mishra",
     description:
-      "Chinmaya Kumar Mishra is a Full Stack Developer based in Ganjam, Odisha, India, specializing in React, Next.js, Node.js, MERN Stack development, REST APIs, and Application Security.",
+      "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, building web applications and APIs with a focus on application security and AI developer tools.",
     start_url: "/",
     display: "standalone",
     background_color: "#FAF9F6",

@@ -9,57 +9,57 @@ import { fadeInUp, defaultViewport } from "@/lib/motion";
 const caseStudies = [
   {
     id: "case-01",
-    num: "CASE STUDY 01",
-    title: "Automated AST & Semgrep CI/CD Security Gates",
-    subtitle: "Catching IDOR/BOLA and injection patterns before code reaches staging",
+    num: "Case Study 01",
+    title: "Automated Security Scanning with Semgrep and GitHub Actions",
+    subtitle: "Catching potentially insecure patterns early in development workflows",
     icon: Terminal,
     accent: "text-[#2548D9] bg-[#365CF5]/10 border-[#365CF5]/20",
     challenge:
-      "Fast-moving pull requests can introduce subtle authorization flaws (IDOR/BOLA) and unsanitized data sinks that dynamic scanners miss until after deployment.",
+      "When multiple features ship through pull requests every week, subtle issues like missing authorization checks, unsafe database queries, or XSS sinks are easy to miss during manual reviews alone.",
     solution:
-      "Authored custom Abstract Syntax Tree (AST) rules in Semgrep integrated into GitHub Actions. Diffs are scanned automatically to verify tenant ownership filters on database mutations and session claims on protected routes.",
+      "Connecting GitHub repositories with automated Semgrep static analysis checks helps flag common vulnerability patterns directly against source code. Findings can then be surfaced in a dashboard or CI workflow so developers inspect potential issues before code moves forward.",
     impact: [
-      "Automated pull-request static analysis gating for authorization patterns",
-      "Enforced tenant ownership checks across Mongoose query and mutation handlers",
-      "Surfaced remediation guidance directly inside developer review workflows",
+      "Implemented: GitHub integration and Semgrep scanning workflows in GitHub Security Scanner",
+      "Implemented: Backend API and dashboard view to store and inspect vulnerability findings",
+      "Workflow practice: Running Semgrep rules inside GitHub Actions to surface static findings during development",
     ],
-    technologies: ["Semgrep AST", "GitHub Actions", "Node.js", "OWASP Top 10", "Docker"],
+    technologies: ["Semgrep", "GitHub Actions", "GitHub Integration", "Node.js", "OWASP Top 10"],
   },
   {
     id: "case-02",
-    num: "CASE STUDY 02",
-    title: "Zero-Trust Multi-Tenant Architecture in MERN Stack",
-    subtitle: "Enforcing tenant-level data isolation and preventing cross-account access",
+    num: "Case Study 02",
+    title: "Multi-Tenant Application Security",
+    subtitle: "Enforcing authentication, authorization, and tenant isolation across shared backends",
     icon: ShieldCheck,
     accent: "text-emerald-800 bg-emerald-500/10 border-emerald-600/20",
     challenge:
-      "In multi-tenant SaaS applications (such as BookSaathi), a single missing tenant filter in a backend query or real-time channel can expose records across business workspaces.",
+      "In a multi-tenant web app like BookSaathi, different organizations share the same database and real-time connections. Checking whether a user is logged in is not enough—if an API route fails to check organization ownership, a user could access another organization's records.",
     solution:
-      "Structured tenant-scoped query middleware and authenticated Socket.IO room checks so every read, write, and atomic slot update binds strictly to the verified session organization ID.",
+      "Backend routes derive the current user and organization from the authenticated session, pass tenant filters into database queries, and validate session permissions before allowing access to appointments or Socket.IO room updates.",
     impact: [
-      "Scoped database read and write operations to verified tenant identifiers",
-      "Protected against object-reference tampering on appointment and payment endpoints",
-      "Paired atomic Mongoose updates with authenticated WebSocket room subscriptions",
+      "Implemented: Authentication and organization-scoped MongoDB queries across API routes",
+      "Implemented: Authorization checks on practice endpoints and Socket.IO updates to reduce IDOR/BOLA risk",
+      "Code review habit: Checking object IDs on every route so client input never overrides tenant ownership",
     ],
-    technologies: ["MongoDB", "Express.js", "JWT / RBAC", "Socket.IO", "Next.js"],
+    technologies: ["Node.js", "Express.js", "MongoDB", "Authentication & Authorization", "Socket.IO", "IDOR / BOLA"],
   },
   {
     id: "case-03",
-    num: "CASE STUDY 03",
-    title: "LLM Security & Adversarial Prompt Defense",
-    subtitle: "Hardening AI repository chatbots against prompt injection and unauthorized retrieval",
+    num: "Case Study 03",
+    title: "LLM Application Security",
+    subtitle: "Studying prompt injection, unauthorized data retrieval, and RAG permission checks",
     icon: Cpu,
-    accent: "text-[#171717] bg-slate-900/5 border-slate-900/15",
+    accent: "text-[#171717] bg-[#F3F2EE] border-[#D5D3CC]",
     challenge:
-      "AI assistants connected to code repositories face indirect prompt injection embedded in repository files as well as cross-repository context leakage during RAG retrieval.",
+      "In an AI-powered repository assistant, retrieved repository files are untrusted text. If retrieval is not filtered by repository permissions, users could pull restricted context; and if repository content mixes with instructions, prompt injection can affect model output.",
     solution:
-      "Applied dual-phase isolation: pre-filtering vector retrieval strictly by repository permissions, separating untrusted repository text from system instructions via delimiters, and validating structured outputs.",
+      "In the AI GitHub Repository Assistant, repository access checks run on the backend before retrieving context for the OpenAI API. Beyond the app itself, I study prompt injection behavior, RAG permission models, and tool-calling authorization through hands-on experiments and research.",
     impact: [
-      "Isolated untrusted markdown and commit content from privileged system prompts",
-      "Restricted RAG context retrieval to user-authorized GitHub installations",
-      "Added output validation guardrails before surfacing AI triage findings",
+      "Implemented: Repository permission scoping on backend APIs before RAG context retrieval",
+      "Experiments & research: Testing indirect prompt injection inside code comments and markdown files",
+      "Experiments & research: Evaluating RAG access checks and AI tool-calling authorization patterns",
     ],
-    technologies: ["OpenAI API", "RAG Embeddings", "Prompt Sandboxing", "Python", "Node.js"],
+    technologies: ["OpenAI API", "Retrieval-Augmented Generation (RAG)", "Prompt Injection Research", "LLM Application Security", "Node.js"],
   },
 ];
 
@@ -80,12 +80,12 @@ export default function SecurityArchitecture() {
           variants={fadeInUp}
           className="max-w-3xl mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-3 font-sans">
-            Security Engineering Deep-Dives
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans">
+            Security Case Studies
           </h2>
 
           <p className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]">
-            Concrete architectural challenges, trust-boundary controls, and defensive patterns applied across full-stack and AI security systems.
+            Practical notes from building applications and security tools—covering what is implemented in code alongside areas I am actively testing and researching.
           </p>
         </motion.div>
 
@@ -99,10 +99,10 @@ export default function SecurityArchitecture() {
                 key={cs.id}
                 spotlightColor="rgba(54, 92, 245, 0.08)"
                 borderColor={isOpen ? "rgba(54, 92, 245, 0.45)" : "rgba(54, 92, 245, 0.2)"}
-                className={`rounded-2xl border transition-all duration-300 ${
+                className={`rounded-2xl border transition-colors duration-200 ${
                   isOpen
-                    ? "bg-white/95 border-[#365CF5]/40 shadow-md"
-                    : "bg-white/90 border-[#E7E5E0] hover:border-[#D5D3CC]"
+                    ? "bg-white border-[#365CF5]/40 shadow-md"
+                    : "bg-white border-[#E7E5E0] hover:border-[#D5D3CC]"
                 }`}
               >
                 <button
@@ -112,11 +112,11 @@ export default function SecurityArchitecture() {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-start sm:items-center gap-4">
-                    <div className={`w-10 h-10 rounded-xl ${cs.accent} flex items-center justify-center shrink-0 border`}>
-                      <Icon className="w-5 h-5" />
+                    <div className={`w-10 h-10 rounded-lg ${cs.accent} flex items-center justify-center shrink-0 border`}>
+                      <Icon aria-hidden="true" className="w-6 h-6" />
                     </div>
                     <div>
-                      <span className="font-mono text-xs font-bold text-[#2548D9] uppercase tracking-wider block mb-1">
+                      <span className="font-mono text-xs font-bold text-[#5C5B56] uppercase tracking-wider block mb-1">
                         {cs.num}
                       </span>
                       <h3 className="text-base sm:text-xl font-bold text-[#171717] font-sans tracking-tight">
@@ -136,7 +136,7 @@ export default function SecurityArchitecture() {
                           : "bg-[#FAF9F6] border-[#E7E5E0] text-[#171717]"
                       }`}
                     >
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown aria-hidden="true" className="w-4 h-4" />
                     </div>
                   </div>
                 </button>
@@ -154,18 +154,18 @@ export default function SecurityArchitecture() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-4 border-b border-[#E7E5E0]">
                           <div>
                             <span className="text-xs font-mono font-bold text-rose-700 uppercase tracking-wider block mb-1.5">
-                              The Architectural Challenge
+                              The Problem
                             </span>
-                            <p className="text-sm text-[#444444] font-sans leading-relaxed">
+                            <p className="text-sm text-[#444444] font-sans leading-relaxed max-w-[65ch]">
                               {cs.challenge}
                             </p>
                           </div>
 
                           <div>
-                            <span className="text-xs font-mono font-bold text-[#2548D9] uppercase tracking-wider block mb-1.5">
-                              Engineering Defense Strategy
+                            <span className="text-xs font-mono font-bold text-[#171717] uppercase tracking-wider block mb-1.5">
+                              Practical Approach
                             </span>
-                            <p className="text-sm text-[#444444] font-sans leading-relaxed">
+                            <p className="text-sm text-[#444444] font-sans leading-relaxed max-w-[65ch]">
                               {cs.solution}
                             </p>
                           </div>
@@ -173,12 +173,12 @@ export default function SecurityArchitecture() {
 
                         <div>
                           <span className="text-xs font-mono font-bold text-[#5C5B56] uppercase tracking-wider block mb-2.5">
-                            Defensive Controls Implemented
+                            Implementation &amp; Research Notes
                           </span>
                           <div className="space-y-2">
                             {cs.impact.map((imp, idx) => (
                               <div key={idx} className="flex items-start gap-2 text-sm text-[#333333] font-sans">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                                 <span>{imp}</span>
                               </div>
                             ))}

@@ -19,15 +19,15 @@ export default function WhyWorkWithMe() {
       id: "fullstack-ownership",
       title: "Full-Stack Ownership",
       icon: Layers,
-      color: "text-[#3B5BFF]",
-      border: "border-[#3B5BFF]/30",
-      bg: "bg-[#3B5BFF]/10",
+      color: "text-[#2548D9]",
+      border: "border-[#365CF5]/30",
+      bg: "bg-[#365CF5]/10",
       description:
-        "I understand the complete application lifecycle, from frontend interfaces to backend APIs and databases. You won't face disjointed handoffs between separate frontend, backend, or DevOps teams.",
+        "I work across the React and Next.js frontend, Node.js and Express.js APIs, and MongoDB database layer so there are fewer handoff gaps when building features.",
       points: [
-        "End-to-end component & API cohesion",
-        "Consistent typing with TypeScript & schemas",
-        "Single point of technical responsibility"
+        "End-to-end frontend, API, and database implementation",
+        "Practical experience from 20+ freelance client projects",
+        "Clear documentation and handover"
       ]
     },
     {
@@ -38,26 +38,26 @@ export default function WhyWorkWithMe() {
       border: "border-emerald-600/30",
       bg: "bg-emerald-500/10",
       description:
-        "I consider authentication, authorization, validation, access control and common attack surfaces during development, building defensive guardrails into your architecture before deployment.",
+        "Because I work on application security alongside web development, I check authentication flows, access control, and API inputs while features are being built.",
       points: [
-        "OWASP ASVS & Top 10 built into code",
-        "BOLA/IDOR prevention at data layer",
-        "Zero-trust credential & token handling"
+        "Checks for OWASP Top 10 risks during development",
+        "Organization and ownership checks to avoid IDOR/BOLA bugs",
+        "Static code checks using Semgrep"
       ]
     },
     {
       id: "practical-engineering",
-      title: "Practical Engineering",
+      title: "Practical Implementation",
       icon: Wrench,
-      color: "text-[#06B6D4]",
-      border: "border-[#06B6D4]/30",
-      bg: "bg-[#06B6D4]/10",
+      color: "text-[#171717]",
+      border: "border-[#D5D3CC]",
+      bg: "bg-[#F3F2EE]",
       description:
-        "I focus on maintainable code, reliable integrations, performance and real business requirements. No over-engineered bloatware or unnecessary dependencies that inflate your cloud bill.",
+        "I focus on readable code, reliable third-party integrations, and solving the actual requirement without over-complicating the stack.",
       points: [
-        "Clean, documented codebases",
-        "Tested integrations & idempotent flows",
-        "Cost-effective & containerized deploys"
+        "Maintainable React, Next.js, and Node.js code",
+        "Third-party and OpenAI/RAG API integrations",
+        "Bug fixing and incremental improvements"
       ]
     },
     {
@@ -68,11 +68,11 @@ export default function WhyWorkWithMe() {
       border: "border-amber-600/30",
       bg: "bg-amber-500/10",
       description:
-        "Work directly with me throughout discovery, development, testing and delivery. No agency middlemen, account managers, or translation delays between you and the engineer building your product.",
+        "You work directly with the developer writing the code and reviewing the application, with honest updates on scope, tradeoffs, and timelines.",
       points: [
-        "Direct access to your developer",
-        "Rapid feedback cycles & updates",
-        "Transparent timeline & progress tracking"
+        "Direct discussion with the developer",
+        "Regular progress check-ins",
+        "Clear and honest scoping"
       ]
     }
   ];
@@ -89,17 +89,17 @@ export default function WhyWorkWithMe() {
           variants={fadeInUp}
           className="max-w-3xl mb-14 sm:mb-18"
         >
-          <div className="flex items-center gap-2 text-[#3B5BFF] font-mono text-xs font-bold uppercase tracking-widest mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#3B5BFF]" />
-            <span>CORE PHILOSOPHY // 04 PILLARS</span>
+          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
+            <span>Working Style</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-4 font-sans">
-            Engineering With a Security-First Mindset
+          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
+            How I Approach Development &amp; Security
           </h2>
 
-          <p className="text-[#666666] text-base sm:text-lg leading-relaxed font-sans">
-            Most projects treat security as a delayed checklist item after production release. I design and build applications where security, performance, and maintainability are first-class architectural constraints.
+          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+            A straightforward, developer-first approach to shipping full-stack features and catching security issues early.
           </p>
         </motion.div>
 
@@ -116,12 +116,12 @@ export default function WhyWorkWithMe() {
                 variants={fadeInUp}
                 transition={{ delay: idx * 0.08 }}
                 {...cardHoverProps}
-                className="p-8 sm:p-9 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#3B5BFF]/50 shadow-xs transition-all flex flex-col justify-between"
+                className="p-8 sm:p-9 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3.5 mb-5 pb-4 border-b border-[#E7E5E0]">
-                    <div className={`w-11 h-11 rounded-xl ${item.bg} ${item.color} ${item.border} border flex items-center justify-center shrink-0`}>
-                      <Icon className="w-5 h-5" />
+                    <div className={`w-11 h-11 rounded-lg ${item.bg} ${item.color} ${item.border} border flex items-center justify-center shrink-0`}>
+                      <Icon aria-hidden="true" className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight">
@@ -130,7 +130,7 @@ export default function WhyWorkWithMe() {
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#666666] font-sans leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-6">
                     {item.description}
                   </p>
                 </div>
@@ -138,7 +138,7 @@ export default function WhyWorkWithMe() {
                 <div className="pt-4 border-t border-[#E7E5E0] space-y-2">
                   {item.points.map((pt, pIdx) => (
                     <div key={pIdx} className="flex items-start gap-2.5 text-xs text-[#444444] font-sans">
-                      <CheckCircle2 className="w-4 h-4 text-[#3B5BFF] shrink-0 mt-0.5" />
+                      <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#365CF5] shrink-0 mt-0.5" />
                       <span>{pt}</span>
                     </div>
                   ))}

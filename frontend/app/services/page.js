@@ -5,54 +5,40 @@ import ServicesClient from "@/components/services/ServicesClient";
 const siteUrl = "https://www.chinmayakumarmishra.sbs";
 
 export const metadata = {
-  title: "Freelance Web Development & Application Security | Chinmaya Kumar Mishra",
+  title: "Services",
   description:
-    "Professional independent software engineering services by Chinmaya Kumar Mishra: Full-Stack Web Application Development (React, Next.js, Node.js), Android Applications, and Authorized Application Security & API Penetration Testing.",
-  keywords: [
-    "Freelance Web Developer India",
-    "Freelance Full Stack Developer",
-    "Application Security Consultant",
-    "API Penetration Testing",
-    "OWASP Security Assessment",
-    "React Native Android Developer",
-    "Next.js Developer India",
-    "Node.js Backend Developer",
-    "Secure Code Review",
-    "Chinmaya Kumar Mishra Services",
-    "Web Application Development Odisha",
-    "Bhubaneswar Web Developer"
-  ],
+    "Full-stack development (React, Next.js, Node.js, MongoDB), custom application development, authorized application security reviews, and AI & LLM security reviews by Chinmaya Kumar Mishra.",
   alternates: {
     canonical: `${siteUrl}/services`,
   },
   openGraph: {
-    title: "Freelance Web Development & Application Security | Chinmaya Kumar Mishra",
+    title: "Services | Chinmaya Kumar Mishra",
     description:
-      "Modern full-stack web applications, Android development, and authorized application security testing by Chinmaya Kumar Mishra.",
+      "Full-stack development, application development, authorized application security reviews, and AI & LLM security reviews.",
     url: `${siteUrl}/services`,
     siteName: "Chinmaya Kumar Mishra Portfolio",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${siteUrl}/chinmaya.png`,
+        url: `${siteUrl}/chinmaya-kumar-mishra-portrait.png`,
         width: 824,
         height: 1024,
-        alt: "Chinmaya Kumar Mishra — Freelance Engineering & Application Security",
+        alt: "Chinmaya Kumar Mishra — Full-Stack Developer & AppSec",
       },
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Freelance Web Development & Application Security Services",
+        alt: "Full-Stack Development & Application Security Services",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Freelance Web Development & Application Security | Chinmaya Kumar Mishra",
+    title: "Services | Chinmaya Kumar Mishra",
     description:
-      "Full-Stack Web Applications, Android Development, and Authorized Application Security Testing.",
+      "Full-stack development, custom application fixes, authorized AppSec reviews, and AI & LLM security.",
     images: [`${siteUrl}/og-image.png`],
     creator: "@chinmaya00111",
   },
@@ -89,27 +75,36 @@ const servicesStructuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Full-Stack Web Application Development",
+              name: "Full-Stack Development",
               description:
-                "Modern, responsive and scalable web applications, SaaS dashboards, customer portals, and REST API microservices using Next.js 15, React 19, and Node.js."
+                "Business websites, web applications, SaaS platforms, admin dashboards, backend APIs, database integration, deployment and maintenance."
             }
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Android Application Development",
+              name: "Application Development",
               description:
-                "Cross-platform Android applications built with React Native, Expo, secure REST API integrations, and push notifications."
+                "Custom application development, frontend and backend builds, third-party API integrations, improvements, and bug fixing."
             }
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Application Security & Penetration Testing",
+              name: "Application Security",
               description:
-                "Authorized web application and API security assessments, OWASP Top 10 auditing, BOLA/IDOR vulnerability testing, and secure source code review."
+                "Authorized web application security reviews, API security testing, authentication and authorization reviews, IDOR/BOLA testing, OWASP Top 10 assessments, and secure code review."
+            }
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "AI & LLM Security",
+              description:
+                "Authorized AI application security reviews, prompt injection testing, RAG security reviews, data leakage analysis, and AI tool-calling authorization checks."
             }
           }
         ]
@@ -120,7 +115,7 @@ const servicesStructuredData = {
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-transparent text-[#171717] selection:bg-[#3B5BFF]/15 selection:text-[#3B5BFF]">
+    <div className="min-h-dvh bg-transparent text-[#171717] selection:bg-[#365CF5]/15 selection:text-[#171717]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesStructuredData) }}

@@ -1,5 +1,5 @@
 // Centralized Portfolio Data for Backend API
-// Chinmaya Kumar Mishra - AI Application Security Engineer | Full-Stack Engineer
+// Chinmaya Kumar Mishra - Full-Stack Developer | Application Security | Cybersecurity
 
 const personalInfo = {
   name: "Chinmaya Kumar Mishra",
@@ -7,12 +7,12 @@ const personalInfo = {
   brand: "Chinmaya Kumar Mishra",
   brandShort: "CM",
   brandSlug: "chinmaya00111",
-  title: "AI Application Security Engineer | Full-Stack Engineer",
-  tag: "AI APPLICATION SECURITY ENGINEER",
-  specialization: "Full-Stack Engineering · Vulnerability Analysis · AI Security",
-  headline: "Building Software. Investigating Vulnerabilities. Engineering Security.",
+  title: "Full-Stack Developer | Application Security | Cybersecurity",
+  tag: "Full-Stack Developer",
+  specialization: "Full-Stack Developer | Application Security | Cybersecurity",
+  headline: "I build web apps, APIs, and practical security tools.",
   location: "Bhubaneswar, Odisha, India",
-  heroLocation: "Bhubaneswar, India · Available Worldwide",
+  heroLocation: "Bhubaneswar, India · Open to Remote & Hybrid",
   email: "imchinu17@gmail.com",
   phone: "7077835119",
   links: {
@@ -22,63 +22,94 @@ const personalInfo = {
     email: "mailto:imchinu17@gmail.com",
     resume: "/resumes/Chinmaya_AI_AppSec_Resume.pdf"
   },
-  resumeTitle: "AI Application Security & Full-Stack Resume",
-  heroIntro:
-    "I am a Full-Stack Engineer working at the intersection of Application Security and AI. My work focuses on building security-oriented developer tools, analyzing application vulnerabilities, reviewing code, and exploring how LLM-powered systems can improve vulnerability analysis.",
-  aboutHeading: "Engineering with a Security-First Mindset.",
+  resumeTitle: "Full-Stack & Application Security Resume",
+  heroIntro: "",
+  aboutHeading: "Building applications and checking how they break.",
   aboutBio: [
-    "I am a Full-Stack Engineer with 2+ years of experience building web applications, backend systems, and AI-powered products.",
-    "My work increasingly focuses on Application Security, particularly secure code review, vulnerability analysis, API security, authentication mechanisms, and security automation.",
-    "At Secure Code LLC, I work on AI-powered application security tooling that connects code repositories, scanning workflows, and LLM-driven analysis to help developers understand potential vulnerabilities.",
-    "I approach security from an engineering perspective: understanding the application architecture, tracing data flows, identifying trust-boundary failures, validating vulnerabilities, and understanding their underlying causes.",
-    "I am particularly interested in the intersection of application security, AI security, and developer-focused security engineering."
+    "I am a Full-Stack Developer based in Bhubaneswar, India. Most of my day-to-day work involves building web applications, backend APIs, and database-driven tools using JavaScript, React, Next.js, Node.js, Express.js, and MongoDB.",
+    "Over time, working on multi-user apps, authentication flows, and third-party integrations got me interested in application security. Small mistakes in how requests are checked or how data is scoped can easily become real bugs, so I started spending more time on code reviews and testing endpoints carefully.",
+    "When I write code, I try to keep backend boundaries clean, validate inputs consistently, and write queries that are easy to reason about. Recently, I have also been working with LLM integrations and static analysis tools like Semgrep to see how AI can support developers during code review."
   ],
-  contactHeading: "Let's Build More Secure Software.",
+  contactHeading: "Get in Touch",
   contactDescription:
-    "Open to Application Security, Product Security, AI Security, and Full-Stack Engineering opportunities, as well as meaningful technical collaborations."
+    "Open to full-time Full-Stack Developer, Application Security, and AI Security roles, as well as freelance development projects and technical collaborations."
 };
 
 const expertiseAreas = [
   {
-    id: "appsec",
+    id: "fullstack",
     areaNumber: "01",
-    title: "APPLICATION SECURITY",
-    description: "Analyzing software weaknesses, auditing code, and hardening web applications and APIs against common failure modes.",
+    title: "Full-Stack Development",
+    description:
+      "Building responsive web applications, REST APIs, real-time features, and database-backed services.",
     points: [
-      "Web and API security.",
-      "Secure code review.",
-      "Authentication and authorization.",
-      "Vulnerability identification and analysis.",
-      "OWASP security principles."
+      "Frontend interfaces with React and Next.js.",
+      "Backend APIs and services with Node.js and Express.js.",
+      "Data modeling and persistence using MongoDB.",
+      "Real-time updates with Socket.IO.",
+      "Version control and containerization with Git and Docker."
     ],
-    technologies: ["OWASP Top 10", "Burp Suite", "OWASP ZAP", "Semgrep", "Nmap"]
+    technologies: [
+      "JavaScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST APIs",
+      "Socket.IO",
+      "Git",
+      "Docker"
+    ]
+  },
+  {
+    id: "appsec",
+    areaNumber: "02",
+    title: "Application Security & Cybersecurity",
+    description:
+      "Testing web applications and APIs for common flaws, reviewing code, and documenting practical fixes.",
+    points: [
+      "Web application and API security testing (OWASP Top 10).",
+      "Authentication, session, and authorization reviews.",
+      "Checking for IDOR/BOLA, SQL Injection, and Cross-Site Scripting (XSS).",
+      "Secure code review and static analysis with Semgrep.",
+      "Authorized testing using Burp Suite, OWASP ZAP, and Nmap."
+    ],
+    technologies: [
+      "OWASP Top 10",
+      "Web Application Security",
+      "API Security",
+      "Authentication & Authorization",
+      "IDOR / BOLA",
+      "SQL Injection",
+      "Cross-Site Scripting (XSS)",
+      "Secure Code Review",
+      "Burp Suite",
+      "OWASP ZAP",
+      "Semgrep",
+      "Nmap"
+    ]
   },
   {
     id: "ai-sec",
-    areaNumber: "02",
-    title: "AI & SECURITY ENGINEERING",
-    description: "Integrating LLM intelligence into security workflows while addressing adversarial threats specific to AI systems.",
-    points: [
-      "LLM-powered vulnerability analysis.",
-      "RAG application security.",
-      "AI-assisted code analysis.",
-      "Prompt injection and AI application security."
-    ],
-    technologies: ["OpenAI API", "RAG", "LLMs", "Prompt Hardening", "Guardrails"]
-  },
-  {
-    id: "software-eng",
     areaNumber: "03",
-    title: "SOFTWARE ENGINEERING",
-    description: "Designing reliable, full-stack systems with modern frameworks, RESTful services, and developer workflows.",
+    title: "AI & Security",
+    description:
+      "Integrating LLMs into developer workflows and researching security risks in RAG and AI applications.",
     points: [
-      "Next.js and React.",
-      "Node.js and Express.",
-      "Python and Bash.",
-      "MongoDB and REST APIs.",
-      "Docker and GitHub integrations."
+      "Building product features with the OpenAI API and LLMs.",
+      "Implementing Retrieval-Augmented Generation (RAG) workflows.",
+      "Exploring AI-assisted code analysis and triage.",
+      "Researching prompt injection and LLM application security."
     ],
-    technologies: ["Next.js", "React", "Node.js", "Express", "Python", "Bash", "MongoDB", "Docker"]
+    technologies: [
+      "OpenAI API",
+      "LLM Integrations",
+      "Retrieval-Augmented Generation (RAG)",
+      "AI-assisted Code Analysis",
+      "Prompt Injection Research",
+      "LLM Application Security"
+    ]
   }
 ];
 
@@ -88,17 +119,17 @@ const projects = [
     number: "PROJECT 01",
     status: "Open Source",
     title: "GitHub Security Scanner",
-    subtitle: "Multi-Tenant Automated SAST & Vulnerability Triage Platform",
+    subtitle: "Automated Repository Scanning Dashboard",
     description:
-      "An application security platform integrating GitHub repositories with automated security scanning workflows. Designed to connect repository access, scanning processes, and vulnerability findings through a developer-facing dashboard.",
+      "Connects GitHub repositories with automated Semgrep security scanning workflows so developers can track vulnerability findings from a unified dashboard.",
     problem:
-      "Development teams connecting multiple GitHub repositories to automated scanners often face fragmented triage views and cross-tenant authorization risks if scan results are queried without strict ownership checks.",
+      "Running static analysis manually across multiple repositories makes it harder to keep track of findings, and scan data needs clear ownership checks when connected to user accounts.",
     implementation:
-      "Built a Next.js developer dashboard backed by Node.js/Express and MongoDB services that integrate with GitHub Apps via OAuth and run Semgrep static analysis workflows on repository targets.",
+      "Built a Next.js security dashboard backed by Node.js, Express.js, and MongoDB APIs. It integrates with GitHub repositories to trigger Semgrep-based code scanning, store vulnerability findings, and inspect results by repository.",
     securityConsiderations:
-      "Scoped GitHub App installation tokens, verified JWT/OAuth identity claims on every scan route, and enforced tenant ownership filters on MongoDB queries to prevent cross-tenant BOLA/IDOR access.",
-    technologies: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Apps", "OAuth"],
-    stack: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Apps", "OAuth"],
+      "Scoped GitHub repository access to authorized installations and verified user ownership on backend API endpoints before returning scan results.",
+    technologies: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Integration", "REST APIs"],
+    stack: ["Next.js", "Node.js", "Express.js", "MongoDB", "Semgrep", "GitHub Integration", "REST APIs"],
     githubUrl: "https://github.com/chinmaya0011/github-scanner-platform",
     liveUrl: "https://scanner.chinmayamishra.dev"
   },
@@ -107,17 +138,17 @@ const projects = [
     number: "PROJECT 02",
     status: "Open Source",
     title: "AI GitHub Repository Assistant",
-    subtitle: "RAG Codebase Intelligence & Secure GitHub Integration",
+    subtitle: "LLM & RAG Codebase Assistant",
     description:
-      "An AI-powered repository assistant that enables developers to interact with code repositories through LLM-based workflows and GitHub integrations.",
+      "Lets developers connect GitHub repositories and ask questions about code structure and behavior through LLM-powered, RAG-based workflows.",
     problem:
-      "Reviewing unfamiliar repositories and tracing architectural flows manually is slow, while naive LLM repository chat tools risk leaking unauthorized files or falling prey to indirect prompt injection.",
+      "Reading through unfamiliar repositories to understand how routes, helpers, and models connect takes time when searching file by file.",
     implementation:
-      "Engineered a Next.js and Express.js pipeline that indexes repository context for retrieval-augmented generation (RAG) using OpenAI APIs, MongoDB storage, and GitHub Apps repository permissions.",
+      "Developed a Next.js frontend and Express.js backend that connects to GitHub repositories, prepares code context for RAG-based retrieval, and uses LLM integrations to answer developer questions about the repository.",
     securityConsiderations:
-      "Pre-filtered vector retrieval context by authorized user/repository permissions and separated untrusted repository content from system instructions to reduce indirect prompt injection risk.",
-    technologies: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Apps"],
-    stack: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Apps"],
+      "Scoped repository context retrieval to authorized repositories on the backend and explored how untrusted repository files should be separated from system instructions.",
+    technologies: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Integration"],
+    stack: ["Next.js", "Express.js", "MongoDB", "OpenAI API", "RAG", "GitHub Integration"],
     githubUrl: "https://github.com/chinmaya0011/ai-github-chatbot",
     liveUrl: "https://aichat.chinmayamishra.dev"
   },
@@ -126,17 +157,17 @@ const projects = [
     number: "PROJECT 03",
     status: "Open Source",
     title: "BookSaathi",
-    subtitle: "Multi-Tenant Practice Management & Real-Time Scheduling SaaS",
+    subtitle: "Multi-Tenant Practice Management Application",
     description:
-      "A multi-tenant practice management SaaS featuring appointment management, real-time updates, and integrated payment workflows.",
+      "A multi-tenant practice management application with appointment scheduling, user and organization management, real-time Socket.IO updates, and payment integration.",
     problem:
-      "Independent practices managing appointments, real-time schedule updates, and payments across multiple tenants risk double-booking races and cross-workspace data exposure.",
+      "Independent practices need a clean way to manage bookings, keep staff and organization accounts separated, and sync schedule changes across active sessions.",
     implementation:
-      "Developed a multi-tenant Next.js and Node.js SaaS using MongoDB atomic updates for slot integrity and Socket.IO channels for real-time schedule synchronization.",
+      "Built with Next.js, React, Node.js, and MongoDB. Features backend APIs for user and organization management, appointment tracking, real-time schedule updates via Socket.IO, and payment integration.",
     securityConsiderations:
-      "Enforced organization-scoped tenant identifiers across database read/write operations and authenticated Socket.IO room subscriptions to isolate workspace data.",
-    technologies: ["Next.js", "React", "Node.js", "MongoDB", "Socket.IO"],
-    stack: ["Next.js", "React", "Node.js", "MongoDB", "Socket.IO"],
+      "Filtered database reads and writes by organization ID on backend API routes and checked user session permissions before allowing Socket.IO room subscriptions or appointment changes.",
+    technologies: ["Next.js", "React", "Node.js", "MongoDB", "REST APIs", "Socket.IO", "Payment Integration"],
+    stack: ["Next.js", "React", "Node.js", "MongoDB", "REST APIs", "Socket.IO", "Payment Integration"],
     githubUrl: "https://github.com/chinmaya0011/booksaathi-saas",
     liveUrl: "https://booksaathi.com"
   }
@@ -151,8 +182,8 @@ const experiences = [
     period: "July 2025 – Present",
     isCurrent: true,
     description:
-      "Building AI-powered application security tools, integrating LLM-driven vulnerability analysis with security scanning workflows, and developing backend APIs and GitHub integrations.",
-    tags: ["Next.js", "React", "Node.js", "MongoDB", "LLMs", "OAuth", "GitHub Apps"]
+      "Building full-stack application security workflows with Next.js, React, and Node.js backend APIs, including GitHub integrations, Semgrep security scanning, and AI-assisted vulnerability analysis.",
+    tags: ["Next.js", "React", "Node.js", "GitHub Integration", "Semgrep", "AppSec Workflows"]
   },
   {
     id: "metadee-ai",
@@ -162,8 +193,8 @@ const experiences = [
     period: "January 2025 – June 2025",
     isCurrent: false,
     description:
-      "Developed AI-powered product features using OpenAI and RAG, alongside REST API development and full-stack application engineering.",
-    tags: ["OpenAI API", "RAG", "REST APIs", "Node.js", "Express.js", "React"]
+      "Worked on full-stack web application development using React and Node.js, building REST APIs and integrating OpenAI and RAG-based product features.",
+    tags: ["React", "Node.js", "REST APIs", "OpenAI API", "RAG"]
   },
   {
     id: "freelance",
@@ -173,7 +204,7 @@ const experiences = [
     period: "2021 – Present",
     isCurrent: true,
     description:
-      "Delivered 20+ client solutions with end-to-end ownership across requirements, development, deployment, and support.",
+      "Worked on 20+ client projects, building websites and web applications, developing backend APIs, fixing bugs, and handling deployment and maintenance.",
     tags: ["React", "Next.js", "Node.js", "MongoDB", "REST APIs"]
   }
 ];
@@ -181,85 +212,73 @@ const experiences = [
 const servicesData = [
   {
     number: "01",
-    id: "web-app-dev",
-    title: "Web Application Development",
+    id: "fullstack-dev",
+    title: "Full-Stack Development",
     contactTopic: "Full-Stack Development Project",
-    description: "Build modern, scalable, responsive web applications for businesses and startups.",
+    description: "Building web applications, SaaS platforms, dashboards, and backend APIs.",
     services: [
-      "Business websites and landing pages.",
-      "Full-stack web applications.",
-      "SaaS platforms and dashboards.",
-      "Admin panels and management systems.",
-      "API and backend development.",
-      "Database integration.",
-      "Deployment and maintenance."
+      "Business websites and web applications.",
+      "SaaS platforms and admin dashboards.",
+      "Backend APIs and database integration.",
+      "Deployment and ongoing maintenance."
     ],
     technologies: ["Next.js", "React", "Node.js", "Express.js", "MongoDB"]
   },
   {
     number: "02",
-    id: "ai-llm-sec",
-    title: "AI & LLM Application Security",
-    contactTopic: "Application Security / Code Audit",
-    description: "Evaluate and harden LLM-powered features, RAG pipelines, and AI integrations against prompt injection and data leakage.",
+    id: "app-dev",
+    title: "Application Development",
+    contactTopic: "Application Development & Fixes",
+    description: "Custom feature development, third-party API integrations, and debugging.",
     services: [
-      "RAG permission and tenant-isolation review.",
-      "Prompt injection and context boundary hardening.",
-      "AI tool-calling & API authorization review.",
-      "LLM-assisted SAST workflow integration.",
-      "Output validation and guardrail design."
+      "Custom frontend and backend development.",
+      "Third-party API integrations.",
+      "Improvements to existing applications.",
+      "Bug fixing and debugging."
     ],
-    technologies: ["OpenAI API", "RAG", "Prompt Hardening", "Guardrails", "Node.js"],
-    disclaimer: "All security reviews are conducted strictly with explicit authorization and an agreed scope."
+    technologies: ["JavaScript", "React", "Node.js", "REST APIs", "Socket.IO"]
   },
   {
     number: "03",
     id: "app-security",
-    title: "Application Security & Vulnerability Assessment",
+    title: "Application Security",
     contactTopic: "Application Security / Code Audit",
-    description: "Help businesses identify and understand security weaknesses in their web applications and APIs.",
+    description: "Reviewing web applications, APIs, and codebases to help identify and document security weaknesses.",
     services: [
-      "Authorized web application security testing.",
-      "API security assessments.",
-      "Authentication and authorization testing.",
-      "IDOR/BOLA assessment.",
-      "OWASP Top 10 vulnerability testing.",
-      "Basic secure code review.",
-      "Security configuration reviews.",
-      "Vulnerability documentation and remediation guidance."
+      "Web application security reviews and OWASP Top 10 assessments.",
+      "API security testing and IDOR/BOLA checks.",
+      "Authentication and authorization reviews.",
+      "Secure code review and clear vulnerability documentation."
     ],
     technologies: ["OWASP Top 10", "Burp Suite", "OWASP ZAP", "Semgrep", "API Security"],
-    disclaimer: "All security testing must be performed strictly with explicit authorization and an agreed scope."
+    disclaimer: "Security testing is performed only with proper authorization and an agreed scope."
   },
   {
     number: "04",
-    id: "freelance-engineering",
-    title: "Part-Time & Freelance Engineering",
-    contactTopic: "Freelance / Part-Time Engineering",
-    description: "Provide flexible technical support for startups, small businesses, and development teams.",
+    id: "ai-llm-sec",
+    title: "AI & LLM Security",
+    contactTopic: "AI & LLM Security Review",
+    description: "Evaluating AI-powered features, RAG pipelines, and tool-calling integrations for prompt injection and data leakage.",
     services: [
-      "Part-time development.",
-      "Freelance projects.",
-      "Remote development support.",
-      "Existing application improvements.",
-      "Bug fixing and debugging.",
-      "API integrations.",
-      "Security-focused code reviews.",
-      "Ongoing technical maintenance."
+      "AI application security reviews.",
+      "Prompt injection testing.",
+      "RAG security and permission reviews.",
+      "Data leakage analysis and AI tool-calling authorization checks."
     ],
-    technologies: ["Full-Stack", "Code Review", "Bug Fixing", "Maintenance", "Consulting"]
+    technologies: ["OpenAI API", "RAG", "Prompt Injection", "LLM Security", "Access Control"],
+    disclaimer: "Security testing is performed only with proper authorization and an agreed scope."
   }
 ];
 
 const clientExperience = {
-  headline: "20+ Client Projects Delivered",
+  headline: "20+ Client Projects Completed",
   description:
-    "I have worked on more than 20 client projects, handling different stages of development, from understanding requirements to implementation, deployment, and support."
+    "I have worked on more than 20 client projects across different stages—understanding requirements, building websites and APIs, fixing bugs, and handling deployment and maintenance."
 };
 
 const servicesCta = {
-  heading: "Have a Project or Security Challenge?",
-  description: "Let's discuss your requirements and find the right technical solution.",
+  heading: "Want to Work Together?",
+  description: "Reach out to discuss full-time roles, freelance builds, or authorized security reviews.",
   email: "imchinu17@gmail.com",
   phone: "+91 7077835119",
   whatsappNumber: "917077835119",
@@ -275,26 +294,7 @@ const education = {
   period: "July 2018 – July 2021"
 };
 
-const certifications = [
-  {
-    title: "freeCodeCamp",
-    name: "JavaScript Algorithms and Data Structures",
-    status: "Verified",
-    link: "https://www.freecodecamp.org/certification/fcc-chinmaya/javascript-algorithms-and-data-structures"
-  },
-  {
-    title: "Cutshort",
-    name: "Cutshort Certified JavaScript — Advanced",
-    status: "Verified",
-    link: "https://cutshort.io"
-  },
-  {
-    title: "HackerRank",
-    name: "Frontend Developer (React)",
-    status: "Verified",
-    link: "https://www.hackerrank.com"
-  }
-];
+const certifications = [];
 
 module.exports = {
   personalInfo,
