@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import { 
   ArrowRight, 
@@ -14,9 +15,11 @@ import {
   Lock,
   Cpu
 } from "lucide-react";
-import { fadeInUp, defaultViewport, buttonMotionProps } from "@/lib/motion";
+import { buttonMotionProps } from "@/lib/motion";
+import { gsap, useGSAP, EASE_CINEMATIC } from "@/lib/gsap";
 
 export default function ServicesHero({ onSelectService }) {
+  const sectionRef = useRef(null);
   const capabilities = [
     {
       id: "fullstack",
@@ -70,30 +73,100 @@ export default function ServicesHero({ onSelectService }) {
     }
   };
 
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.from("[data-hero-reveal]", {
+          opacity: 0,
+          duration: 0.25,
+          ease: "power1.out",
+        });
+      });
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-hero-reveal]", {
+          y: 18,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.08,
+          ease: EASE_CINEMATIC,
+          clearProps: "transform",
+        });
+
+        gsap.fromTo(
+          "[data-hero-left]",
+          { y: 0, opacity: 1 },
+          {
+            y: -30,
+            opacity: 0.45,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.35,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          "[data-hero-right]",
+          { y: 0, scale: 1, opacity: 1 },
+          {
+            y: -16,
+            scale: 0.965,
+            opacity: 0.5,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.35,
+            },
+          }
+        );
+      });
+
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-hero-reveal]", {
+          y: 12,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform",
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
+    <section ref={sectionRef} className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Eyebrow Badge */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={fadeInUp}
+        <div
+          data-hero-reveal
           className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-4"
         >
           <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
           <span>Services // Full-Stack &amp; AppSec</span>
-        </motion.div>
+        </div>
 
         {/* Main Headline & Supporting Text */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14 sm:mb-18">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeInUp}
-            transition={{ delay: 0.1 }}
-            className="lg:col-span-7"
-          >
+          <div data-hero-left className="lg:col-span-7">
+            <div data-hero-reveal>
             <h1 className="heading-optical text-3xl sm:text-5xl lg:text-6xl font-bold text-[#171717] tracking-tight font-sans leading-[1.12] mb-6">
               I Build Web Applications. <br />
               <span className="text-[#2548D9]">
@@ -126,17 +199,12 @@ export default function ServicesHero({ onSelectService }) {
                 <span>View Services</span>
               </motion.button>
             </div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Column: Summary Card */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeInUp}
-            transition={{ delay: 0.2 }}
-            className="lg:col-span-5"
-          >
-            <div data-surface="dark" className="rounded-3xl bg-[#171717] text-white p-5 sm:p-6 shadow-2xl border border-zinc-800 font-mono relative overflow-hidden">
+          <div data-hero-right className="lg:col-span-5">
+            <div data-hero-reveal data-surface="dark" className="rounded-3xl bg-[#171717] text-white p-5 sm:p-6 shadow-2xl border border-zinc-800 font-mono relative overflow-hidden">
               {/* Terminal Window Header */}
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-zinc-800 text-[11px] text-zinc-400">
                 <div className="flex items-center gap-2">
@@ -197,17 +265,11 @@ export default function ServicesHero({ onSelectService }) {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* 3 Compact Capability Indicators */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
-        >
+        <div data-hero-reveal className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {capabilities.map((item) => {
             const Icon = item.icon;
             return (
@@ -236,7 +298,7 @@ export default function ServicesHero({ onSelectService }) {
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
       </div>
     </section>

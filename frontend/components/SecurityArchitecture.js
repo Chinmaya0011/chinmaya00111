@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, ChevronDown, Terminal, Cpu, CheckCircle2 } from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition, refreshScrollTriggers } from "@/lib/gsap";
 
 const caseStudies = [
   {
@@ -65,29 +66,49 @@ const caseStudies = [
 
 export default function SecurityArchitecture() {
   const [activeAccordion, setActiveAccordion] = useState("case-01");
+  const sectionRef = useRef(null);
+  const isInitialAccordion = useRef(true);
+
+  useSectionTransition(sectionRef);
+
+  useEffect(() => {
+    if (isInitialAccordion.current) {
+      isInitialAccordion.current = false;
+      return;
+    }
+    const timer = refreshScrollTriggers(280);
+    return () => {
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [activeAccordion]);
 
   const toggleAccordion = (id) => {
     setActiveAccordion((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section id="architecture" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-12"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans">
+    <section
+      ref={sectionRef}
+      id="architecture"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mb-12">
+          <h2
+            data-gsap-header
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans"
+          >
             Security Case Studies
           </h2>
 
-          <p className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]">
+          <p
+            data-gsap-header
+            className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]"
+          >
             Practical notes from building applications and security tools—covering what is implemented in code alongside areas I am actively testing and researching.
           </p>
-        </motion.div>
+        </div>
 
         <div className="space-y-4">
           {caseStudies.map((cs) => {
@@ -95,16 +116,16 @@ export default function SecurityArchitecture() {
             const Icon = cs.icon;
 
             return (
-              <SpotlightCard
-                key={cs.id}
-                spotlightColor="rgba(54, 92, 245, 0.08)"
-                borderColor={isOpen ? "rgba(54, 92, 245, 0.45)" : "rgba(54, 92, 245, 0.2)"}
-                className={`rounded-2xl border transition-colors duration-200 ${
-                  isOpen
-                    ? "bg-white border-[#365CF5]/40 shadow-md"
-                    : "bg-white border-[#E7E5E0] hover:border-[#D5D3CC]"
-                }`}
-              >
+              <div key={cs.id} data-gsap-card>
+                <SpotlightCard
+                  spotlightColor="rgba(54, 92, 245, 0.08)"
+                  borderColor={isOpen ? "rgba(54, 92, 245, 0.45)" : "rgba(54, 92, 245, 0.2)"}
+                  className={`rounded-2xl border transition-colors duration-200 ${
+                    isOpen
+                      ? "bg-white border-[#365CF5]/40 shadow-md"
+                      : "bg-white border-[#E7E5E0] hover:border-[#D5D3CC]"
+                  }`}
+                >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(cs.id)}
@@ -199,7 +220,8 @@ export default function SecurityArchitecture() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </SpotlightCard>
+                </SpotlightCard>
+              </div>
             );
           })}
         </div>

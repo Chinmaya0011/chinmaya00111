@@ -2,9 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { useAmbientMotion } from "./AmbientMotionContext";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function AnimatedBackground() {
+  const containerRef = useRef(null);
   const canvasRef = useRef(null);
+  const glowBlueRef = useRef(null);
+  const glowCyanRef = useRef(null);
+  const glowEmeraldRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000, targetX: -1000, targetY: -1000, active: false });
   const { isPaused } = useAmbientMotion();
   const isPausedRef = useRef(isPaused);
@@ -12,6 +17,89 @@ export default function AnimatedBackground() {
   useEffect(() => {
     isPausedRef.current = isPaused;
   }, [isPaused]);
+
+  useGSAP(
+    () => {
+      if (isPaused) return;
+      const blue = glowBlueRef.current;
+      const cyan = glowCyanRef.current;
+      const emerald = glowEmeraldRef.current;
+      if (!blue || !cyan || !emerald) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+          },
+        });
+
+        // Subtle atmospheric shift across sections using GPU transform & opacity only
+        tl.to(
+          blue,
+          {
+            xPercent: -28,
+            yPercent: 18,
+            scale: 1.08,
+            opacity: 0.72,
+            ease: "none",
+          },
+          0
+        )
+          .to(
+            blue,
+            {
+              xPercent: -10,
+              yPercent: 34,
+              scale: 0.96,
+              opacity: 0.85,
+              ease: "none",
+            },
+            0.55
+          )
+          .to(
+            cyan,
+            {
+              xPercent: 24,
+              yPercent: -14,
+              scale: 1.15,
+              opacity: 0.95,
+              ease: "none",
+            },
+            0
+          )
+          .to(
+            cyan,
+            {
+              xPercent: 10,
+              yPercent: 10,
+              scale: 0.9,
+              opacity: 0.55,
+              ease: "none",
+            },
+            0.6
+          )
+          .to(
+            emerald,
+            {
+              xPercent: 18,
+              yPercent: -24,
+              scale: 1.16,
+              opacity: 0.95,
+              ease: "none",
+            },
+            0.25
+          );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef, dependencies: [isPaused] }
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -199,19 +287,39 @@ export default function AnimatedBackground() {
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
     >
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: [
-            "radial-gradient(620px circle at 88% 8%, rgba(54, 92, 245, 0.08), transparent 70%)",
-            "radial-gradient(540px circle at 8% 48%, rgba(8, 145, 178, 0.06), transparent 70%)",
-            "radial-gradient(460px circle at 45% 84%, rgba(16, 185, 129, 0.05), transparent 70%)",
-            "radial-gradient(#C4C2B8 1px, transparent 1px)",
-          ].join(", "),
-          backgroundSize: "100% 100%, 100% 100%, 100% 100%, 36px 36px",
+          backgroundImage: "radial-gradient(#C4C2B8 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+        }}
+      />
+
+      <div
+        ref={glowBlueRef}
+        className="absolute -top-24 right-[-10%] w-[640px] h-[640px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(54, 92, 245, 0.085) 0%, transparent 70%)",
+        }}
+      />
+
+      <div
+        ref={glowCyanRef}
+        className="absolute top-[32%] -left-24 w-[560px] h-[560px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(8, 145, 178, 0.065) 0%, transparent 70%)",
+        }}
+      />
+
+      <div
+        ref={glowEmeraldRef}
+        className="absolute bottom-[-12%] left-[36%] w-[520px] h-[520px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%)",
         }}
       />
 

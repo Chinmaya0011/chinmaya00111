@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
@@ -15,6 +15,7 @@ import {
 import { personalInfo } from "@/data/portfolioData";
 import dynamic from "next/dynamic";
 import MagneticButton from "./ui/MagneticButton";
+import { gsap, useGSAP, EASE_CINEMATIC } from "@/lib/gsap";
 
 const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
@@ -22,6 +23,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
   const info = propPersonalInfo || personalInfo;
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = useRef(null);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -47,60 +49,125 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
     mouseY.set(0);
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.05,
-      },
-    },
-  };
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: [0.16, 1, 0.3, 1],
-      },
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.from("[data-hero-reveal]", {
+          opacity: 0,
+          duration: 0.25,
+          ease: "power1.out",
+        });
+      });
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-hero-reveal]", {
+          y: 18,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.075,
+          ease: EASE_CINEMATIC,
+          clearProps: "transform",
+        });
+
+        gsap.from("[data-hero-portrait]", {
+          y: 22,
+          opacity: 0,
+          scale: 0.975,
+          duration: 0.75,
+          delay: 0.1,
+          ease: EASE_CINEMATIC,
+          clearProps: "transform",
+        });
+
+        gsap.fromTo(
+          "[data-hero-left]",
+          { y: 0, opacity: 1 },
+          {
+            y: -36,
+            opacity: 0.42,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.35,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          "[data-hero-right]",
+          { y: 0, scale: 1, opacity: 1 },
+          {
+            y: -18,
+            scale: 0.96,
+            opacity: 0.48,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.35,
+            },
+          }
+        );
+      });
+
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-hero-reveal]", {
+          y: 12,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform",
+        });
+      });
+
+      return () => mm.revert();
     },
-  };
+    { scope: sectionRef }
+  );
 
   return (
     <>
-      <section className="relative min-h-[88dvh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-transparent">
+      <section
+        ref={sectionRef}
+        className="relative min-h-[88dvh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-transparent"
+      >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
+            <div
+              data-hero-left
               className="lg:col-span-7 flex flex-col items-start"
             >
-              <motion.div variants={itemVariants} className="mb-5">
+              <div data-hero-reveal className="mb-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#444444] shadow-xs">
                   <span className="block rounded-full h-2 w-2 bg-emerald-600" aria-hidden="true" />
                   <span className="font-semibold text-[#171717]">Open to Opportunities</span>
                   <span className="text-[#C8C6BE]" aria-hidden="true">•</span>
                   <span className="text-[#555555]">Bhubaneswar, India</span>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div variants={itemVariants} className="mb-3">
+              <div data-hero-reveal className="mb-3">
                 <span className="text-sm sm:text-base font-bold text-[#171717] tracking-tight block">
                   {info.name}
                 </span>
                 <p className="font-mono text-xs sm:text-sm font-semibold text-[#444444] tracking-wide mt-1">
                   Full-Stack Developer | Application Security | Cybersecurity
                 </p>
-              </motion.div>
+              </div>
 
-              <motion.h1
-                variants={itemVariants}
+              <h1
+                data-hero-reveal
                 className="heading-optical text-[2.4rem] sm:text-5xl lg:text-[3.75rem] font-bold text-[#171717] tracking-tight leading-[1.08] mb-8 font-sans"
               >
                 Building web apps and{" "}
@@ -132,10 +199,10 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   </svg>
                 </span>{" "}
                 the code behind them.
-              </motion.h1>
+              </h1>
 
-              <motion.div
-                variants={itemVariants}
+              <div
+                data-hero-reveal
                 className="flex flex-wrap items-center gap-3 w-full sm:w-auto"
               >
                 <MagneticButton
@@ -190,11 +257,12 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                     <Linkedin aria-hidden="true" className="w-4 h-4" />
                   </a>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div data-hero-right className="lg:col-span-5 flex justify-center lg:justify-end">
               <div
+                data-hero-portrait
                 className="relative w-full max-w-[340px] sm:max-w-[380px]"
                 style={{ perspective: 1000 }}
                 onMouseMove={handleMouseMove}

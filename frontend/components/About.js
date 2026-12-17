@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { personalInfo, education } from "@/data/portfolioData";
 import { Shield, Lock, Cpu, GraduationCap } from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 const principles = [
   {
@@ -30,34 +31,36 @@ export default function About({
 }) {
   const info = propPersonalInfo || personalInfo;
   const edu = propEducation || education;
+  const sectionRef = useRef(null);
+
+  useSectionTransition(sectionRef);
 
   return (
-    <section id="about" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-2xl mb-12 sm:mb-16"
-        >
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <h2
+            data-gsap-header
+            className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3"
+          >
             {info.aboutHeading}
           </h2>
 
-          <p className="text-sm sm:text-base text-[#555555] font-sans max-w-[68ch] leading-relaxed">
+          <p
+            data-gsap-header
+            className="text-sm sm:text-base text-[#555555] font-sans max-w-[68ch] leading-relaxed"
+          >
             Full-Stack Developer building web applications and backend APIs, with a practical focus on application security and AI-assisted developer tools.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            className="lg:col-span-8"
-          >
+          <div data-gsap-item className="lg:col-span-8">
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.08)"
               borderColor="rgba(54, 92, 245, 0.3)"
@@ -86,15 +89,9 @@ export default function About({
                 })}
               </div>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            className="lg:col-span-4 space-y-6"
-          >
+          <div data-gsap-item className="lg:col-span-4 space-y-6">
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.08)"
               borderColor="rgba(54, 92, 245, 0.3)"
@@ -116,7 +113,7 @@ export default function About({
                 </p>
               </div>
             </SpotlightCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

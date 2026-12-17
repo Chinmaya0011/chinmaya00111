@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { 
   Compass, 
   Layers, 
@@ -10,9 +10,12 @@ import {
   ShieldCheck,
   CheckCircle2
 } from "lucide-react";
-import { fadeInUp, defaultViewport, cardHoverProps } from "@/lib/motion";
+import SectionDivider from "../SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function ServicesWorkflow() {
+  const sectionRef = useRef(null);
+  useSectionTransition(sectionRef);
   const steps = [
     {
       number: "01",
@@ -81,44 +84,38 @@ export default function ServicesWorkflow() {
   ];
 
   return (
-    <section id="workflow" className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="workflow"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="cyan" />
+      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-14 sm:mb-18"
-        >
-          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+        <div className="max-w-3xl mb-14 sm:mb-18">
+          <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
             <span>How I Work // Process</span>
           </div>
 
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
+          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
             Clear Steps From Start to Handover
           </h2>
 
-          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+          <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
             A straightforward four-step workflow so scope, progress, and code quality stay clear throughout the project.
           </p>
-        </motion.div>
+        </div>
 
         {/* 4-Step Process Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, idx) => {
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <motion.div
+              <div
                 key={step.number}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={fadeInUp}
-                transition={{ delay: idx * 0.08 }}
-                {...cardHoverProps}
+                data-gsap-card
                 className="p-7 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors flex flex-col justify-between"
               >
                 <div>
@@ -152,7 +149,7 @@ export default function ServicesWorkflow() {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

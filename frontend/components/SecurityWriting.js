@@ -1,10 +1,11 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { BookOpen, ArrowRight, Calendar, Clock, ShieldCheck } from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 const fallbackFeaturedPost = {
   slug: "broken-object-level-authorization-bola-mitigation-nodejs-nextjs",
@@ -18,30 +19,39 @@ const fallbackFeaturedPost = {
 };
 
 export default function SecurityWriting({ posts = [] }) {
+  const sectionRef = useRef(null);
+  useSectionTransition(sectionRef);
+
   const featured =
     (Array.isArray(posts) && (posts.find((p) => p.featured) || posts[0])) ||
     fallbackFeaturedPost;
 
   return (
-    <section id="writing" className="py-20 md:py-24 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
-        >
+    <section
+      ref={sectionRef}
+      id="writing"
+      className="py-20 md:py-24 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="emerald" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3">
+            <h2
+              data-gsap-header
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3"
+            >
               Technical Writing &amp; Blog
             </h2>
-            <p className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]">
+            <p
+              data-gsap-header
+              className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]"
+            >
               Practical notes on application security, API authorization bugs, secure coding, and full-stack development.
             </p>
           </div>
 
           <Link
+            data-gsap-header
             href="/blogs"
             className="min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] hover:text-[#2548D9] transition-colors flex items-center gap-2 self-start md:self-auto shadow-xs"
           >
@@ -49,14 +59,9 @@ export default function SecurityWriting({ posts = [] }) {
             <span>View All Articles</span>
             <ArrowRight aria-hidden="true" className="w-3 h-3" />
           </Link>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-        >
+        <div data-gsap-item>
           <SpotlightCard
             spotlightColor="rgba(54, 92, 245, 0.08)"
             borderColor="rgba(54, 92, 245, 0.35)"
@@ -112,7 +117,7 @@ export default function SecurityWriting({ posts = [] }) {
               </Link>
             </div>
           </SpotlightCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,12 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, HelpCircle, ShieldCheck } from "lucide-react";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "../SectionDivider";
+import { useSectionTransition, refreshScrollTriggers } from "@/lib/gsap";
 
 export default function ServicesFAQ() {
   const [openIndex, setOpenIndex] = useState(0);
+  const sectionRef = useRef(null);
+  const isInitialOpen = useRef(true);
+
+  useSectionTransition(sectionRef);
+
+  useEffect(() => {
+    if (isInitialOpen.current) {
+      isInitialOpen.current = false;
+      return;
+    }
+    const timer = refreshScrollTriggers(280);
+    return () => {
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [openIndex]);
 
   const faqs = [
     {
@@ -48,43 +64,38 @@ export default function ServicesFAQ() {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="faq"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-12 sm:mb-16"
-        >
-          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
             <span>FAQ</span>
           </div>
 
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
+          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
             Common Questions
           </h2>
 
-          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+          <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
             Straightforward answers about development projects, timelines, and authorized security reviews.
           </p>
-        </motion.div>
+        </div>
 
         {/* FAQ Accordion List */}
         <div className="max-w-3xl mx-auto space-y-3.5">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <motion.div
+              <div
                 key={idx}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={fadeInUp}
-                transition={{ delay: idx * 0.04 }}
+                data-gsap-card
                 className="rounded-2xl bg-white border border-[#E7E5E0] overflow-hidden shadow-xs transition-colors"
               >
                 <button
@@ -116,7 +127,7 @@ export default function ServicesFAQ() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             );
           })}
         </div>

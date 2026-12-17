@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 import {
   Mail,
   Github,
@@ -18,7 +17,8 @@ import {
 import { personalInfo, servicesCta } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import MagneticButton from "./ui/MagneticButton";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
 
 const TOPICS = [
@@ -35,6 +35,9 @@ export default function Contact({
 }) {
   const info = propPersonalInfo || personalInfo;
   const cta = propServicesCta || servicesCta;
+  const sectionRef = useRef(null);
+
+  useSectionTransition(sectionRef, { isLast: true });
 
   const [copyStatus, setCopyStatus] = useState("idle"); // "idle" | "copied" | "error"
   const [formState, setFormState] = useState({
@@ -107,32 +110,31 @@ export default function Contact({
   )}&body=${encodeURIComponent(formState.message || "")}`;
 
   return (
-    <section id="contact" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-2xl mb-12 sm:mb-16"
-        >
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3.5 font-sans">
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <h2
+            data-gsap-header
+            className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3.5 font-sans"
+          >
             {info.contactHeading}
           </h2>
 
-          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+          <p
+            data-gsap-header
+            className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]"
+          >
             {info.contactDescription}
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            className="flex flex-col justify-between space-y-6"
-          >
+          <div data-gsap-item className="flex flex-col justify-between space-y-6">
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.09)"
               borderColor="rgba(54, 92, 245, 0.35)"
@@ -249,14 +251,9 @@ export default function Contact({
                 </a>
               </div>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-          >
+          <div data-gsap-item>
             <SpotlightCard
               spotlightColor="rgba(54, 92, 245, 0.09)"
               borderColor="rgba(54, 92, 245, 0.35)"
@@ -402,7 +399,7 @@ export default function Contact({
                 </form>
               )}
             </SpotlightCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

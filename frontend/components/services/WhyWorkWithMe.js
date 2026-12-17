@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { 
   Layers, 
   ShieldCheck, 
@@ -11,9 +11,12 @@ import {
   Zap,
   Code2
 } from "lucide-react";
-import { fadeInUp, defaultViewport, cardHoverProps } from "@/lib/motion";
+import SectionDivider from "../SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function WhyWorkWithMe() {
+  const sectionRef = useRef(null);
+  useSectionTransition(sectionRef);
   const pillars = [
     {
       id: "fullstack-ownership",
@@ -78,44 +81,38 @@ export default function WhyWorkWithMe() {
   ];
 
   return (
-    <section id="why-me" className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="why-me"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="emerald" />
+      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-14 sm:mb-18"
-        >
-          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+        <div className="max-w-3xl mb-14 sm:mb-18">
+          <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
             <span>Working Style</span>
           </div>
 
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
+          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
             How I Approach Development &amp; Security
           </h2>
 
-          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+          <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
             A straightforward, developer-first approach to shipping full-stack features and catching security issues early.
           </p>
-        </motion.div>
+        </div>
 
         {/* 4 Feature Blocks Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {pillars.map((item, idx) => {
+          {pillars.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <div
                 key={item.id}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={fadeInUp}
-                transition={{ delay: idx * 0.08 }}
-                {...cardHoverProps}
+                data-gsap-card
                 className="p-8 sm:p-9 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors flex flex-col justify-between"
               >
                 <div>
@@ -143,7 +140,7 @@ export default function WhyWorkWithMe() {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

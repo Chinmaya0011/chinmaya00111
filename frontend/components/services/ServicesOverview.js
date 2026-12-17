@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Globe,
@@ -12,9 +13,13 @@ import {
   Server,
   Check
 } from "lucide-react";
-import { fadeInUp, defaultViewport, cardHoverProps, buttonMotionProps } from "@/lib/motion";
+import { buttonMotionProps } from "@/lib/motion";
+import SectionDivider from "../SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function ServicesOverview({ onSelectService }) {
+  const sectionRef = useRef(null);
+  useSectionTransition(sectionRef);
   const handleCtaClick = (serviceName) => {
     if (onSelectService) {
       onSelectService(serviceName);
@@ -26,40 +31,35 @@ export default function ServicesOverview({ onSelectService }) {
   };
 
   return (
-    <section id="services-overview" className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="services-overview"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-14 sm:mb-18"
-        >
-          <div className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+        <div className="max-w-3xl mb-14 sm:mb-18">
+          <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
             <span>Services // 04 Core Areas</span>
           </div>
 
-          <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
+          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
             Development &amp; Application Security Services
           </h2>
 
-          <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
+          <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
             Practical help building web applications, improving existing software, and reviewing web, API, and LLM-based features for security weaknesses.
           </p>
-        </motion.div>
+        </div>
 
         <div className="space-y-12 sm:space-y-16">
 
           {/* SERVICE 01: Full-Stack Development */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            {...cardHoverProps}
+          <div
+            data-gsap-card
             className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -134,15 +134,11 @@ export default function ServicesOverview({ onSelectService }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* SERVICE 02: Application Development */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            {...cardHoverProps}
+          <div
+            data-gsap-card
             className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-amber-600/45 shadow-xs transition-colors"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -214,15 +210,11 @@ export default function ServicesOverview({ onSelectService }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* SERVICE 03: Application Security */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            {...cardHoverProps}
+          <div
+            data-gsap-card
             className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-emerald-600/45 shadow-xs transition-colors"
           >
             <div className="max-w-3xl mb-8">
@@ -379,15 +371,11 @@ export default function ServicesOverview({ onSelectService }) {
                 <ArrowRight aria-hidden="true" className="w-4 h-4" />
               </motion.button>
             </div>
-          </motion.div>
+          </div>
 
           {/* SERVICE 04: AI & LLM Security */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            {...cardHoverProps}
+          <div
+            data-gsap-card
             className="p-8 sm:p-10 lg:p-12 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -446,7 +434,7 @@ export default function ServicesOverview({ onSelectService }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
         </div>
 

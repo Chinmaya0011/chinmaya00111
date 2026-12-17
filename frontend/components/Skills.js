@@ -1,13 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { ShieldCheck, Cpu, Code2, CheckCircle2 } from "lucide-react";
 import { expertiseAreas } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function Skills({ expertiseAreas: propExpertiseAreas }) {
   const areas = propExpertiseAreas || expertiseAreas;
+  const sectionRef = useRef(null);
+
+  useSectionTransition(sectionRef);
+
   const areaIcons = {
     fullstack: Code2,
     "software-eng": Code2,
@@ -23,38 +28,39 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
   };
 
   return (
-    <section id="expertise" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div id="skills" className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-2xl mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3">
+    <section
+      ref={sectionRef}
+      id="expertise"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="cyan" />
+      <div
+        id="skills"
+        data-gsap-stage
+        className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20"
+      >
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <h2
+            data-gsap-header
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3"
+          >
             Technical Skills
           </h2>
-          <p className="text-sm sm:text-base text-[#555555] font-sans max-w-[68ch] leading-relaxed">
+          <p
+            data-gsap-header
+            className="text-sm sm:text-base text-[#555555] font-sans max-w-[68ch] leading-relaxed"
+          >
             Technologies and security topics I work with across full-stack web development, application security, and AI tooling.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {areas.map((area, idx) => {
+          {areas.map((area) => {
             const Icon = areaIcons[area.id] || ShieldCheck;
             const iconStyle = accentStyles[area.id] || accentStyles.appsec;
 
             return (
-              <motion.div
-                key={area.id}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={fadeInUp}
-                transition={{ delay: idx * 0.08 }}
-                className="h-full"
-              >
+              <div key={area.id} data-gsap-card className="h-full">
                 <SpotlightCard
                   spotlightColor="rgba(54, 92, 245, 0.08)"
                   borderColor="rgba(54, 92, 245, 0.35)"
@@ -106,7 +112,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
                     </div>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>

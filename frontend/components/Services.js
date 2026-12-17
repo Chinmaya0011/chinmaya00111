@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import {
   Globe,
   Cpu,
@@ -16,7 +16,8 @@ import {
 import { servicesData, clientExperience, servicesCta } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import MagneticButton from "./ui/MagneticButton";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function Services({
   servicesData: propServicesData,
@@ -26,6 +27,9 @@ export default function Services({
   const services = propServicesData || servicesData;
   const clientExp = propClientExperience || clientExperience;
   const cta = propServicesCta || servicesCta;
+  const sectionRef = useRef(null);
+
+  useSectionTransition(sectionRef);
 
   const serviceIcons = {
     "fullstack-dev": Globe,
@@ -59,43 +63,43 @@ export default function Services({
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans">
+    <section
+      ref={sectionRef}
+      id="services"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="cyan" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <h2
+            data-gsap-header
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans"
+          >
             Services
           </h2>
 
-          <p className="text-xs sm:text-sm font-semibold text-[#444444] font-mono tracking-wide mb-3">
+          <p
+            data-gsap-header
+            className="text-xs sm:text-sm font-semibold text-[#444444] font-mono tracking-wide mb-3"
+          >
             Full-Stack Development · Application Development · Application Security · AI &amp; LLM Security
           </p>
 
-          <p className="text-[#555555] text-base leading-relaxed font-sans max-w-[58ch]">
+          <p
+            data-gsap-header
+            className="text-[#555555] text-base leading-relaxed font-sans max-w-[58ch]"
+          >
             Available for web and application development, bug fixing, API integrations, and authorized application and AI security reviews.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12 sm:mb-16">
-          {services.map((item, idx) => {
+          {services.map((item) => {
             const Icon = serviceIcons[item.id] || Globe;
             const badgeStyle = serviceBadgeStyles[item.id] || serviceBadgeStyles["fullstack-dev"];
 
             return (
-              <motion.div
-                key={item.id}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                variants={fadeInUp}
-                transition={{ delay: idx * 0.08 }}
-                className="h-full"
-              >
+              <div key={item.id} data-gsap-card className="h-full">
                 <SpotlightCard
                   spotlightColor="rgba(54, 92, 245, 0.08)"
                   borderColor="rgba(54, 92, 245, 0.35)"
@@ -163,17 +167,12 @@ export default function Services({
                     </a>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-        >
+        <div data-gsap-card>
           <SpotlightCard
             spotlightColor="rgba(54, 92, 245, 0.09)"
             borderColor="rgba(54, 92, 245, 0.35)"
@@ -216,7 +215,7 @@ export default function Services({
               </div>
             </div>
           </SpotlightCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -3,7 +3,9 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Terminal, Copy, Check, RotateCcw, ShieldCheck, Play } from "lucide-react";
-import { fadeInUp, defaultViewport, buttonMotionProps } from "@/lib/motion";
+import { buttonMotionProps } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 function TerminalOutputRenderer({ output }) {
   const lines = output.split("\n");
@@ -100,7 +102,10 @@ export default function InteractiveTerminal() {
   const [historyCursor, setHistoryCursor] = useState(-1);
   const terminalBodyRef = useRef(null);
   const inputRef = useRef(null);
+  const sectionRef = useRef(null);
   const isFirstRender = useRef(true);
+
+  useSectionTransition(sectionRef);
 
   const commandDatabase = {
     welcome: `Portfolio Terminal (Simulated Interactive Console)
@@ -310,26 +315,32 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
   ];
 
   return (
-    <section id="terminal" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
-        >
+    <section
+      ref={sectionRef}
+      id="terminal"
+      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="cyan" />
+      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] font-sans tracking-tight">
+            <h2
+              data-gsap-header
+              className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] font-sans tracking-tight"
+            >
               Interactive Portfolio Terminal
             </h2>
-            <p className="text-sm sm:text-base text-[#555555] font-sans mt-2 max-w-[68ch] leading-relaxed">
+            <p
+              data-gsap-header
+              className="text-sm sm:text-base text-[#555555] font-sans mt-2 max-w-[68ch] leading-relaxed"
+            >
               A simulated command prompt to quickly browse my background, stack, projects, and security notes.
             </p>
           </div>
 
           <motion.button
             type="button"
+            data-gsap-header
             {...buttonMotionProps}
             onClick={resetTerminal}
             className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 px-4 py-2 rounded-lg shadow-xs transition-colors self-start sm:self-auto shrink-0"
@@ -338,15 +349,9 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
             <RotateCcw aria-hidden="true" className="w-3 h-3" />
             <span>Reset Buffer</span>
           </motion.button>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="flex flex-wrap items-center gap-2 mb-6"
-        >
+        <div data-gsap-item className="flex flex-wrap items-center gap-2 mb-6">
           <div className="flex items-center gap-1.5 text-xs font-mono text-[#5C5B56] mr-1">
             <Play aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
             <span>Presets:</span>
@@ -369,14 +374,12 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
               <span>{pill.label}</span>
             </button>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.div
+        <div
+          data-gsap-item
+          data-gsap-focal
           data-surface="dark"
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
           className="rounded-2xl bg-[#111110] border border-[#2B2B27] shadow-xl overflow-hidden font-mono text-xs"
         >
           <div className="px-4 py-3 bg-[#181816] border-b border-[#2B2B27] flex items-center justify-between">
@@ -455,7 +458,7 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
           <div className="sr-only" role="status" aria-live="polite">
             {copyAnnouncement}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

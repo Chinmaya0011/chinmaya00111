@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FolderGit2, ExternalLink, Github, ArrowRight } from "lucide-react";
 import { projects } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import dynamic from "next/dynamic";
-import { fadeInUp, defaultViewport } from "@/lib/motion";
+import SectionDivider from "./SectionDivider";
+import { useSectionTransition, refreshScrollTriggers } from "@/lib/gsap";
 
 const ProjectModal = dynamic(() => import("./ProjectModal"), { ssr: false });
 
@@ -15,6 +16,21 @@ export default function Projects({ projects: propProjects }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState("all");
   const tabRefs = useRef([]);
+  const sectionRef = useRef(null);
+  const isInitialFilter = useRef(true);
+
+  useSectionTransition(sectionRef);
+
+  useEffect(() => {
+    if (isInitialFilter.current) {
+      isInitialFilter.current = false;
+      return;
+    }
+    const timer = refreshScrollTriggers(300);
+    return () => {
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [activeFilter]);
 
   const filterTabs = [
     { id: "all", label: "All Projects" },
@@ -54,25 +70,31 @@ export default function Projects({ projects: propProjects }) {
 
   return (
     <>
-      <section id="projects" className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
-          >
+      <section
+        ref={sectionRef}
+        id="projects"
+        className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+      >
+        <SectionDivider tone="emerald" />
+        <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <h2 className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-2">
+              <h2
+                data-gsap-header
+                className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-2"
+              >
                 Projects
               </h2>
-              <p className="text-sm sm:text-base text-[#555555] font-sans max-w-[60ch]">
+              <p
+                data-gsap-header
+                className="text-sm sm:text-base text-[#555555] font-sans max-w-[60ch]"
+              >
                 Full-stack web applications, GitHub security scanning tools, and AI repository workflows I have built.
               </p>
             </div>
 
             <div
+              data-gsap-header
               role="tablist"
               aria-label="Filter projects by domain"
               className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white border border-[#E7E5E0] shadow-xs self-start md:self-auto"
@@ -104,9 +126,10 @@ export default function Projects({ projects: propProjects }) {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           <div
+            data-gsap-item
             id="projects-tabpanel"
             role="tabpanel"
             aria-labelledby={`project-tab-${activeFilter}`}

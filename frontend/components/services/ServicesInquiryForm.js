@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { 
@@ -18,9 +18,13 @@ import {
   FileText,
   RotateCcw
 } from "lucide-react";
-import { fadeInUp, defaultViewport, buttonMotionProps } from "@/lib/motion";
+import { buttonMotionProps } from "@/lib/motion";
+import SectionDivider from "../SectionDivider";
+import { useSectionTransition } from "@/lib/gsap";
 
 export default function ServicesInquiryForm({ selectedService, onServiceChange }) {
+  const sectionRef = useRef(null);
+  useSectionTransition(sectionRef, { isLast: true });
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -148,38 +152,34 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
   };
 
   return (
-    <section id="inquiry" className="py-20 md:py-32 relative border-t border-[#E7E5E0] scroll-mt-20">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      ref={sectionRef}
+      id="inquiry"
+      className="py-20 md:py-32 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+    >
+      <SectionDivider tone="blue" />
+      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={fadeInUp}
-          className="max-w-3xl mb-12 sm:mb-16"
-        >
-          <div className="flex items-center gap-2 text-[#3B5BFF] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <div data-gsap-header className="flex items-center gap-2 text-[#3B5BFF] font-mono text-xs font-bold uppercase tracking-widest mb-3">
             <span className="w-2 h-2 rounded-full bg-[#3B5BFF]" />
             <span>START A PROJECT // SECURE INQUIRY FORM</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-4 font-sans">
+          <h2 data-gsap-header className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-4 font-sans">
             Have a Project in Mind? Let&apos;s Talk.
           </h2>
 
-          <p className="text-[#666666] text-base sm:text-lg leading-relaxed font-sans">
+          <p data-gsap-header className="text-[#666666] text-base sm:text-lg leading-relaxed font-sans">
             Tell me what you&apos;re planning to build or secure. Share your requirements, and I&apos;ll review your inquiry and get back to you with an architectural scope and next steps.
           </p>
-        </motion.div>
+        </div>
 
         {/* Form Container */}
         <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            variants={fadeInUp}
+          <div
+            data-gsap-item
             className="rounded-3xl bg-white border border-[#E7E5E0] shadow-xs p-7 sm:p-10 lg:p-12 relative overflow-hidden"
           >
             {/* Top Security Gate Badge */}
@@ -522,7 +522,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
               </form>
             )}
 
-          </motion.div>
+          </div>
         </div>
 
       </div>
