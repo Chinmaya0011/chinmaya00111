@@ -35,8 +35,8 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
   };
 
   return (
-    <footer className="bg-[#FAF9F6] border-t border-[#E7E5E0] py-14 text-[#555555] relative">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#FAF9F6] border-t border-[#E7E5E0] py-14 text-[#555555] relative z-30">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-[#E7E5E0]">
           <div className="max-w-md">
             <div className="flex items-center gap-3 mb-2.5">

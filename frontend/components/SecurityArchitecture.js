@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ShieldCheck, ChevronDown, Terminal, Cpu, CheckCircle2 } from "lucide-react";
+import { useRef } from "react";
+import { ShieldCheck, Terminal, Cpu, CheckCircle2 } from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
 import SectionDivider from "./SectionDivider";
-import { useSectionTransition, refreshScrollTriggers } from "@/lib/gsap";
+import EditorialHeading from "./EditorialHeading";
+import DeckIndexNav from "./DeckIndexNav";
+import { usePinnedDeck, jumpToDeckCard } from "@/lib/gsap";
 
 const caseStudies = [
   {
     id: "case-01",
-    num: "Case Study 01",
+    num: "01",
+    label: "Case Study 01",
     title: "Automated Security Scanning with Semgrep and GitHub Actions",
     subtitle: "Catching potentially insecure patterns early in development workflows",
     icon: Terminal,
@@ -28,7 +30,8 @@ const caseStudies = [
   },
   {
     id: "case-02",
-    num: "Case Study 02",
+    num: "02",
+    label: "Case Study 02",
     title: "Multi-Tenant Application Security",
     subtitle: "Enforcing authentication, authorization, and tenant isolation across shared backends",
     icon: ShieldCheck,
@@ -46,7 +49,8 @@ const caseStudies = [
   },
   {
     id: "case-03",
-    num: "Case Study 03",
+    num: "03",
+    label: "Case Study 03",
     title: "LLM Application Security",
     subtitle: "Studying prompt injection, unauthorized data retrieval, and RAG permission checks",
     icon: Cpu,
@@ -65,165 +69,139 @@ const caseStudies = [
 ];
 
 export default function SecurityArchitecture() {
-  const [activeAccordion, setActiveAccordion] = useState("case-01");
   const sectionRef = useRef(null);
-  const isInitialAccordion = useRef(true);
+  const pinTriggerRef = useRef(null);
 
-  useSectionTransition(sectionRef);
+  usePinnedDeck(sectionRef, pinTriggerRef);
 
-  useEffect(() => {
-    if (isInitialAccordion.current) {
-      isInitialAccordion.current = false;
-      return;
-    }
-    const timer = refreshScrollTriggers(280);
-    return () => {
-      if (timer) window.clearTimeout(timer);
-    };
-  }, [activeAccordion]);
-
-  const toggleAccordion = (id) => {
-    setActiveAccordion((prev) => (prev === id ? null : id));
-  };
+  const indexItems = caseStudies.map((cs) => ({
+    key: cs.id,
+    num: cs.num,
+    title: cs.title,
+  }));
 
   return (
     <section
       ref={sectionRef}
       id="architecture"
-      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+      className="relative z-30 border-t border-[#E7E5E0] bg-[#FAF9F6] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="blue" />
-      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mb-12">
-          <h2
-            data-gsap-header
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3 font-sans"
-          >
-            Security Case Studies
-          </h2>
+      <div
+        data-deck-pin
+        className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 lg:py-28 relative z-10"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Pinned Editorial Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <EditorialHeading
+                as="h2"
+                text="Security Case Studies"
+                highlightWord="Security"
+                className="heading-optical text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.06] mb-4 font-sans"
+              />
+              <p
+                data-gsap-header
+                className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[44ch]"
+              >
+                Practical notes from building applications and security tools—covering what is implemented in code alongside areas I am actively testing and researching.
+              </p>
+            </div>
 
-          <p
-            data-gsap-header
-            className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]"
-          >
-            Practical notes from building applications and security tools—covering what is implemented in code alongside areas I am actively testing and researching.
-          </p>
-        </div>
+            <DeckIndexNav
+              label="Case Studies"
+              items={indexItems}
+              onSelect={(idx) => jumpToDeckCard(sectionRef, pinTriggerRef, idx, caseStudies.length)}
+            />
+          </div>
 
-        <div className="space-y-4">
-          {caseStudies.map((cs) => {
-            const isOpen = activeAccordion === cs.id;
-            const Icon = cs.icon;
+          {/* Right Overlapping Case Study Deck */}
+          <div className="lg:col-span-7">
+            <div data-deck-stage className="space-y-6">
+              {caseStudies.map((cs) => {
+                const Icon = cs.icon;
 
-            return (
-              <div key={cs.id} data-gsap-card>
-                <SpotlightCard
-                  spotlightColor="rgba(54, 92, 245, 0.08)"
-                  borderColor={isOpen ? "rgba(54, 92, 245, 0.45)" : "rgba(54, 92, 245, 0.2)"}
-                  className={`rounded-2xl border transition-colors duration-200 ${
-                    isOpen
-                      ? "bg-white border-[#365CF5]/40 shadow-md"
-                      : "bg-white border-[#E7E5E0] hover:border-[#D5D3CC]"
-                  }`}
-                >
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion(cs.id)}
-                  className="w-full p-5 sm:p-7 flex items-center justify-between text-left"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-start sm:items-center gap-4">
-                    <div className={`w-10 h-10 rounded-lg ${cs.accent} flex items-center justify-center shrink-0 border`}>
-                      <Icon aria-hidden="true" className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-[#5C5B56] uppercase tracking-wider block mb-1">
-                        {cs.num}
-                      </span>
-                      <h3 className="text-base sm:text-xl font-bold text-[#171717] font-sans tracking-tight">
-                        {cs.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#555555] font-sans mt-0.5">
-                        {cs.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="ml-4 shrink-0">
-                    <div
-                      className={`w-9 h-9 rounded-full border flex items-center justify-center transition-transform duration-300 ${
-                        isOpen
-                          ? "rotate-180 bg-[#365CF5] text-white border-transparent"
-                          : "bg-[#FAF9F6] border-[#E7E5E0] text-[#171717]"
-                      }`}
+                return (
+                  <div key={cs.id} data-deck-card>
+                    <SpotlightCard
+                      spotlightColor="rgba(54, 92, 245, 0.08)"
+                      borderColor="rgba(54, 92, 245, 0.35)"
+                      className="rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/45 p-6 sm:p-8 shadow-sm flex flex-col justify-between h-full"
                     >
-                      <ChevronDown aria-hidden="true" className="w-4 h-4" />
-                    </div>
-                  </div>
-                </button>
+                      <div>
+                        <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E7E5E0]">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg ${cs.accent} flex items-center justify-center shrink-0 border`}>
+                              <Icon aria-hidden="true" className="w-5 h-5" />
+                            </div>
+                            <span className="font-mono text-xs font-bold text-[#5C5B56] uppercase tracking-wider">
+                              {cs.label}
+                            </span>
+                          </div>
+                          <span className="text-2xl font-mono font-bold text-[#E7E5E0] select-none" aria-hidden="true">
+                            {cs.num}
+                          </span>
+                        </div>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 sm:px-7 pb-6 pt-4 border-t border-[#E7E5E0] space-y-5">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-4 border-b border-[#E7E5E0]">
-                          <div>
-                            <span className="text-xs font-mono font-bold text-rose-700 uppercase tracking-wider block mb-1.5">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#171717] font-sans tracking-tight mb-1.5">
+                          {cs.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#555555] font-sans mb-5">
+                          {cs.subtitle}
+                        </p>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-5 mb-5 border-b border-[#E7E5E0]">
+                          <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
+                            <span className="text-[11px] font-mono font-bold text-rose-700 uppercase tracking-wider block mb-1.5">
                               The Problem
                             </span>
-                            <p className="text-sm text-[#444444] font-sans leading-relaxed max-w-[65ch]">
+                            <p className="text-xs sm:text-sm text-[#444444] font-sans leading-relaxed">
                               {cs.challenge}
                             </p>
                           </div>
 
-                          <div>
-                            <span className="text-xs font-mono font-bold text-[#171717] uppercase tracking-wider block mb-1.5">
+                          <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
+                            <span className="text-[11px] font-mono font-bold text-[#171717] uppercase tracking-wider block mb-1.5">
                               Practical Approach
                             </span>
-                            <p className="text-sm text-[#444444] font-sans leading-relaxed max-w-[65ch]">
+                            <p className="text-xs sm:text-sm text-[#444444] font-sans leading-relaxed">
                               {cs.solution}
                             </p>
                           </div>
                         </div>
 
-                        <div>
-                          <span className="text-xs font-mono font-bold text-[#5C5B56] uppercase tracking-wider block mb-2.5">
+                        <div className="mb-5">
+                          <span className="text-[11px] font-mono font-bold text-[#5C5B56] uppercase tracking-wider block mb-2.5">
                             Implementation &amp; Research Notes
                           </span>
                           <div className="space-y-2">
                             {cs.impact.map((imp, idx) => (
-                              <div key={idx} className="flex items-start gap-2 text-sm text-[#333333] font-sans">
+                              <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-[#333333] font-sans">
                                 <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                                 <span>{imp}</span>
                               </div>
                             ))}
                           </div>
                         </div>
-
-                        <div className="pt-2 flex flex-wrap items-center gap-1.5">
-                          {cs.technologies.map((t) => (
-                            <span
-                              key={t}
-                              className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717]"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                </SpotlightCard>
-              </div>
-            );
-          })}
+
+                      <div className="pt-4 border-t border-[#E7E5E0] flex flex-wrap items-center gap-1.5">
+                        {cs.technologies.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </SpotlightCard>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

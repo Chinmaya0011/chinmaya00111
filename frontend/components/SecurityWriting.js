@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, ArrowRight, Calendar, Clock, ShieldCheck } from "lucide-react";
 import SpotlightCard from "./ui/SpotlightCard";
 import SectionDivider from "./SectionDivider";
+import EditorialHeading from "./EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
 
 const fallbackFeaturedPost = {
@@ -30,21 +31,21 @@ export default function SecurityWriting({ posts = [] }) {
     <section
       ref={sectionRef}
       id="writing"
-      className="py-20 md:py-24 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+      className="py-24 md:py-32 relative z-30 -mt-4 md:-mt-8 bg-[#F3F2EE] md:rounded-t-[2.25rem] border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="emerald" />
-      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <h2
-              data-gsap-header
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-3"
-            >
-              Technical Writing &amp; Blog
-            </h2>
+            <EditorialHeading
+              as="h2"
+              text="Technical Writing & Blog"
+              highlightWord="Writing"
+              className="heading-optical text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.06] font-sans mb-4"
+            />
             <p
               data-gsap-header
-              className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[68ch]"
+              className="text-sm sm:text-base text-[#555555] font-sans leading-relaxed max-w-[64ch]"
             >
               Practical notes on application security, API authorization bugs, secure coding, and full-stack development.
             </p>
@@ -53,7 +54,7 @@ export default function SecurityWriting({ posts = [] }) {
           <Link
             data-gsap-header
             href="/blogs"
-            className="min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] hover:text-[#2548D9] transition-colors flex items-center gap-2 self-start md:self-auto shadow-xs"
+            className="min-h-[44px] px-5 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] hover:text-[#2548D9] transition-colors flex items-center gap-2 self-start md:self-auto shadow-xs"
           >
             <BookOpen aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
             <span>View All Articles</span>
@@ -65,7 +66,7 @@ export default function SecurityWriting({ posts = [] }) {
           <SpotlightCard
             spotlightColor="rgba(54, 92, 245, 0.08)"
             borderColor="rgba(54, 92, 245, 0.35)"
-            className="p-6 sm:p-8 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs hover:border-[#365CF5]/45 transition-colors"
+            className="p-7 sm:p-10 bg-white border border-[#E7E5E0] rounded-3xl shadow-xs hover:border-[#365CF5]/45 transition-colors"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#5C5B56] mb-4">
               <span className="px-2.5 py-1 rounded-md bg-[#F3F2EE] text-[#171717] font-semibold border border-[#E7E5E0]">

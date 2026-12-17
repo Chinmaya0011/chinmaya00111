@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  ArrowDown,
   FileDown,
   Mail,
   Github,
@@ -15,7 +16,7 @@ import {
 import { personalInfo } from "@/data/portfolioData";
 import dynamic from "next/dynamic";
 import MagneticButton from "./ui/MagneticButton";
-import { gsap, useGSAP, EASE_CINEMATIC } from "@/lib/gsap";
+import { gsap, useGSAP, EASE_CINEMATIC, EASE_EDITORIAL } from "@/lib/gsap";
 
 const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
@@ -32,8 +33,8 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], ["7deg", "-7deg"]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], ["-7deg", "7deg"]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], ["6deg", "-6deg"]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], ["-6deg", "6deg"]);
 
   const handleMouseMove = (e) => {
     if (shouldReduceMotion) return;
@@ -66,30 +67,58 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.from("[data-hero-reveal]", {
-          y: 18,
+          y: 22,
           opacity: 0,
-          duration: 0.62,
-          stagger: 0.075,
-          ease: EASE_CINEMATIC,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: EASE_EDITORIAL,
           clearProps: "transform",
         });
 
-        gsap.from("[data-hero-portrait]", {
-          y: 22,
+        gsap.fromTo(
+          "[data-hero-portrait-mask]",
+          { clipPath: "inset(100% 0% 0% 0% round 22px)" },
+          {
+            clipPath: "inset(0% 0% 0% 0% round 22px)",
+            duration: 1.0,
+            delay: 0.12,
+            ease: EASE_EDITORIAL,
+            clearProps: "clipPath",
+          }
+        );
+
+        gsap.from("[data-hero-badge]", {
+          y: 16,
           opacity: 0,
-          scale: 0.975,
-          duration: 0.75,
-          delay: 0.1,
+          duration: 0.65,
+          stagger: 0.1,
+          delay: 0.45,
           ease: EASE_CINEMATIC,
           clearProps: "transform",
         });
 
         gsap.fromTo(
+          "[data-hero-portrait-img]",
+          { scale: 1.08, yPercent: -3 },
+          {
+            scale: 1.02,
+            yPercent: 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.4,
+            },
+          }
+        );
+
+        gsap.fromTo(
           "[data-hero-left]",
           { y: 0, opacity: 1 },
           {
-            y: -36,
-            opacity: 0.42,
+            y: -46,
+            opacity: 0.34,
             ease: "none",
             immediateRender: false,
             scrollTrigger: {
@@ -105,9 +134,9 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
           "[data-hero-right]",
           { y: 0, scale: 1, opacity: 1 },
           {
-            y: -18,
-            scale: 0.96,
-            opacity: 0.48,
+            y: -22,
+            scale: 0.945,
+            opacity: 0.38,
             ease: "none",
             immediateRender: false,
             scrollTrigger: {
@@ -122,9 +151,9 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
       mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
         gsap.from("[data-hero-reveal]", {
-          y: 12,
+          y: 14,
           opacity: 0,
-          duration: 0.45,
+          duration: 0.48,
           stagger: 0.05,
           ease: "power2.out",
           clearProps: "transform",
@@ -140,16 +169,16 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
     <>
       <section
         ref={sectionRef}
-        className="relative min-h-[88dvh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-transparent"
+        className="relative min-h-[92dvh] flex flex-col justify-center pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-transparent z-10"
       >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <div
               data-hero-left
               className="lg:col-span-7 flex flex-col items-start"
             >
-              <div data-hero-reveal className="mb-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#444444] shadow-xs">
+              <div data-hero-reveal className="mb-6">
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#444444] shadow-xs">
                   <span className="block rounded-full h-2 w-2 bg-emerald-600" aria-hidden="true" />
                   <span className="font-semibold text-[#171717]">Open to Opportunities</span>
                   <span className="text-[#C8C6BE]" aria-hidden="true">•</span>
@@ -157,7 +186,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                 </div>
               </div>
 
-              <div data-hero-reveal className="mb-3">
+              <div data-hero-reveal className="mb-4">
                 <span className="text-sm sm:text-base font-bold text-[#171717] tracking-tight block">
                   {info.name}
                 </span>
@@ -168,7 +197,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <h1
                 data-hero-reveal
-                className="heading-optical text-[2.4rem] sm:text-5xl lg:text-[3.75rem] font-bold text-[#171717] tracking-tight leading-[1.08] mb-8 font-sans"
+                className="heading-optical text-[2.55rem] sm:text-5xl lg:text-[4.25rem] font-bold text-[#171717] tracking-[-0.03em] leading-[1.03] mb-9 font-sans max-w-[15ch]"
               >
                 Building web apps and{" "}
                 <span className="relative inline-block whitespace-nowrap text-[#365CF5]">
@@ -258,12 +287,21 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   </a>
                 </div>
               </div>
+
+              <div data-hero-reveal className="hidden lg:flex items-center gap-3 mt-12 text-xs font-mono text-[#5C5B56]">
+                <a
+                  href="/#about"
+                  className="inline-flex items-center gap-2 hover:text-[#2548D9] transition-colors"
+                >
+                  <ArrowDown aria-hidden="true" className="w-3.5 h-3.5 text-[#365CF5]" />
+                  <span>Scroll to explore</span>
+                </a>
+              </div>
             </div>
 
             <div data-hero-right className="lg:col-span-5 flex justify-center lg:justify-end">
               <div
-                data-hero-portrait
-                className="relative w-full max-w-[340px] sm:max-w-[380px]"
+                className="relative w-full max-w-[360px] sm:max-w-[410px]"
                 style={{ perspective: 1000 }}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
@@ -272,16 +310,21 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   style={shouldReduceMotion ? {} : { rotateX, rotateY, transformStyle: "preserve-3d" }}
                   className="relative"
                 >
-                  <div className="relative aspect-[4/5] w-full rounded-[32px] p-3 bg-white border border-[#E7E5E0] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12)]">
-                    <div className="relative w-full h-full rounded-[19px] overflow-hidden bg-[#F3F2EE]">
-                      <Image
-                        src="/chinmaya-kumar-mishra-portrait.png"
-                        alt="Chinmaya Kumar Mishra — Full-Stack Developer"
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                        priority
-                        className="object-cover object-top filter contrast-[1.03] saturate-[1.02]"
-                      />
+                  <div className="relative aspect-[4/5] w-full rounded-[32px] p-3 bg-white border border-[#E7E5E0] shadow-[0_30px_70px_-18px_rgba(23,23,23,0.14)]">
+                    <div
+                      data-hero-portrait-mask
+                      className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#F3F2EE]"
+                    >
+                      <div data-hero-portrait-img className="relative w-full h-full">
+                        <Image
+                          src="/chinmaya-kumar-mishra-portrait.png"
+                          alt="Chinmaya Kumar Mishra — Full-Stack Developer"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 410px"
+                          priority
+                          className="object-cover object-top filter contrast-[1.03] saturate-[1.02]"
+                        />
+                      </div>
 
                       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
 
@@ -299,7 +342,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                     </div>
                   </div>
 
-                  <div className="absolute -top-4 -right-3 sm:-right-6 z-20">
+                  <div data-hero-badge className="absolute -top-4 -right-3 sm:-right-6 z-20">
                     <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-[#365CF5]/10 text-[#2548D9] flex items-center justify-center shrink-0">
                         <Sparkles aria-hidden="true" className="w-4 h-4" />
@@ -315,7 +358,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                     </div>
                   </div>
 
-                  <div className="absolute -bottom-4 -left-3 sm:-left-6 z-20">
+                  <div data-hero-badge className="absolute -bottom-4 -left-3 sm:-left-6 z-20">
                     <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E7E5E0] shadow-md flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
                         <ShieldCheck aria-hidden="true" className="w-4 h-4" />

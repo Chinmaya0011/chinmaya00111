@@ -6,16 +6,20 @@ import {
   Layers, 
   Cpu, 
   Rocket, 
-  ArrowRight,
-  ShieldCheck,
   CheckCircle2
 } from "lucide-react";
 import SectionDivider from "../SectionDivider";
-import { useSectionTransition } from "@/lib/gsap";
+import EditorialHeading from "../EditorialHeading";
+import DeckIndexNav from "../DeckIndexNav";
+import SpotlightCard from "../ui/SpotlightCard";
+import { usePinnedDeck, jumpToDeckCard } from "@/lib/gsap";
 
 export default function ServicesWorkflow() {
   const sectionRef = useRef(null);
-  useSectionTransition(sectionRef);
+  const pinTriggerRef = useRef(null);
+
+  usePinnedDeck(sectionRef, pinTriggerRef, { scrollPerTransitionPct: 52 });
+
   const steps = [
     {
       number: "01",
@@ -83,77 +87,103 @@ export default function ServicesWorkflow() {
     }
   ];
 
+  const indexItems = steps.map((step) => ({
+    key: step.number,
+    num: step.number,
+    title: step.title,
+    meta: step.subtitle,
+  }));
+
   return (
     <section
       ref={sectionRef}
       id="workflow"
-      className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
+      className="relative z-20 border-t border-[#E7E5E0] bg-[#FAF9F6] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="cyan" />
-      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div
+        data-deck-pin
+        className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 lg:py-28 relative z-10"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Pinned Editorial Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
+                <span>How I Work // Process</span>
+              </div>
 
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14 sm:mb-18">
-          <div data-gsap-header className="flex items-center gap-2 text-[#2548D9] font-mono text-xs font-bold uppercase tracking-widest mb-3">
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
-            <span>How I Work // Process</span>
+              <EditorialHeading
+                as="h2"
+                text="Clear Steps From Start to Handover"
+                highlightWord="Handover"
+                className="heading-optical text-3xl sm:text-4xl lg:text-[3rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.06] mb-4 font-sans"
+              />
+
+              <p data-gsap-header className="text-[#555555] text-sm sm:text-base leading-relaxed font-sans max-w-[44ch]">
+                A straightforward four-step workflow so scope, progress, and code quality stay clear throughout the project.
+              </p>
+            </div>
+
+            <DeckIndexNav
+              label="Workflow Steps"
+              items={indexItems}
+              onSelect={(idx) => jumpToDeckCard(sectionRef, pinTriggerRef, idx, steps.length)}
+            />
           </div>
 
-          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
-            Clear Steps From Start to Handover
-          </h2>
+          {/* Right Overlapping Workflow Deck */}
+          <div className="lg:col-span-7">
+            <div data-deck-stage className="space-y-6">
+              {steps.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div key={step.number} data-deck-card>
+                    <SpotlightCard
+                      spotlightColor="rgba(54, 92, 245, 0.08)"
+                      borderColor="rgba(54, 92, 245, 0.35)"
+                      className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-sm transition-colors flex flex-col justify-between h-full"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E7E5E0]">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg ${step.bg} ${step.color} ${step.border} border flex items-center justify-center shrink-0`}>
+                              <Icon aria-hidden="true" className="w-5 h-5" />
+                            </div>
+                            <span className="text-xs font-mono text-[#2548D9] font-semibold uppercase tracking-wider">
+                              {step.subtitle}
+                            </span>
+                          </div>
+                          <span className="font-mono text-2xl font-bold text-[#E7E5E0] select-none" aria-hidden="true">
+                            {step.number}
+                          </span>
+                        </div>
 
-          <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
-            A straightforward four-step workflow so scope, progress, and code quality stay clear throughout the project.
-          </p>
-        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#171717] font-sans tracking-tight mb-2.5">
+                          {step.title}
+                        </h3>
 
-        {/* 4-Step Process Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div
-                key={step.number}
-                data-gsap-card
-                className="p-7 rounded-3xl bg-white border border-[#E7E5E0] hover:border-[#365CF5]/50 shadow-xs transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  {/* Step Number & Icon */}
-                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E7E5E0]">
-                    <span className="font-mono text-2xl font-bold text-[#171717] tracking-tighter">
-                      {step.number}
-                    </span>
-                    <div className={`w-10 h-10 rounded-lg ${step.bg} ${step.color} ${step.border} border flex items-center justify-center shrink-0`}>
-                      <Icon aria-hidden="true" className="w-5 h-5" />
-                    </div>
+                        <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-6 max-w-[56ch]">
+                          {step.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-[#E7E5E0] space-y-2.5">
+                        {step.highlights.map((item, hIdx) => (
+                          <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#333333] font-sans">
+                            <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </SpotlightCard>
                   </div>
-
-                  <h3 className="text-xl font-bold text-[#171717] font-sans tracking-tight mb-1">
-                    {step.title}
-                  </h3>
-                  <span className="text-[11px] font-mono text-[#2548D9] font-semibold block mb-3 uppercase tracking-wider">
-                    {step.subtitle}
-                  </span>
-
-                  <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-6">
-                    {step.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#E7E5E0] space-y-2">
-                  {step.highlights.map((item, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2 text-[11px] sm:text-xs text-[#555555] font-sans">
-                      <CheckCircle2 aria-hidden="true" className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
-
       </div>
     </section>
   );

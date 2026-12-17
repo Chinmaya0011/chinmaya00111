@@ -18,6 +18,7 @@ import { personalInfo, servicesCta } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import MagneticButton from "./ui/MagneticButton";
 import SectionDivider from "./SectionDivider";
+import EditorialHeading from "./EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
 
@@ -113,21 +114,21 @@ export default function Contact({
     <section
       ref={sectionRef}
       id="contact"
-      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+      className="py-24 md:py-32 relative z-30 border-t border-[#E7E5E0] bg-[#FAF9F6] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="blue" />
-      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-12 sm:mb-16">
-          <h2
-            data-gsap-header
-            className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-3.5 font-sans"
-          >
-            {info.contactHeading}
-          </h2>
+          <EditorialHeading
+            as="h2"
+            text={info.contactHeading}
+            highlightWord="Touch"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[3.5rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.05] mb-4 font-sans"
+          />
 
           <p
             data-gsap-header
-            className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]"
+            className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[64ch]"
           >
             {info.contactDescription}
           </p>

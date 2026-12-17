@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { buttonMotionProps } from "@/lib/motion";
 import SectionDivider from "../SectionDivider";
+import EditorialHeading from "../EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
 
 export default function ServicesInquiryForm({ selectedService, onServiceChange }) {
@@ -158,7 +159,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
       className="py-20 md:py-32 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="blue" />
-      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
@@ -167,9 +168,12 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
             <span>START A PROJECT // SECURE INQUIRY FORM</span>
           </div>
 
-          <h2 data-gsap-header className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171717] tracking-tight mb-4 font-sans">
-            Have a Project in Mind? Let&apos;s Talk.
-          </h2>
+          <EditorialHeading
+            as="h2"
+            text="Have a Project in Mind? Let's Talk."
+            highlightWord="Talk"
+            className="text-3xl sm:text-4xl lg:text-[3.1rem] font-extrabold text-[#171717] tracking-[-0.025em] leading-[1.06] mb-4 font-sans"
+          />
 
           <p data-gsap-header className="text-[#666666] text-base sm:text-lg leading-relaxed font-sans">
             Tell me what you&apos;re planning to build or secure. Share your requirements, and I&apos;ll review your inquiry and get back to you with an architectural scope and next steps.

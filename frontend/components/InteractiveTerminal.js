@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Terminal, Copy, Check, RotateCcw, ShieldCheck, Play } from "lucide-react";
 import { buttonMotionProps } from "@/lib/motion";
-import SectionDivider from "./SectionDivider";
+import EditorialHeading from "./EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
 
 function TerminalOutputRenderer({ output }) {
@@ -308,9 +308,9 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
     { cmd: "about", label: "about", highlight: false },
     { cmd: "stack", label: "stack", highlight: false },
     { cmd: "projects", label: "projects", highlight: false },
-    { cmd: "security", label: "security", highlight: true, dot: "bg-[#365CF5]" },
+    { cmd: "security", label: "security", highlight: true, dot: "bg-[#7C9BFF]" },
     { cmd: "experience", label: "experience", highlight: false },
-    { cmd: "contact", label: "contact", highlight: true, dot: "bg-emerald-600" },
+    { cmd: "contact", label: "contact", highlight: true, dot: "bg-emerald-400" },
     { cmd: "clear", label: "clear", highlight: false },
   ];
 
@@ -318,21 +318,30 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
     <section
       ref={sectionRef}
       id="terminal"
-      className="py-20 md:py-28 relative border-t border-[#E7E5E0] bg-transparent scroll-mt-20 overflow-x-clip"
+      data-surface="dark"
+      className="py-24 md:py-32 relative z-20 bg-[#111110] text-[#FAF9F6] md:rounded-t-[2.5rem] shadow-[0_-24px_60px_-20px_rgba(0,0,0,0.3)] scroll-mt-20 overflow-x-clip"
     >
-      <SectionDivider tone="cyan" />
-      <div data-gsap-stage className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          background:
+            "radial-gradient(640px circle at 80% 15%, rgba(54, 92, 245, 0.14), transparent 70%), radial-gradient(520px circle at 15% 85%, rgba(16, 185, 129, 0.08), transparent 70%)",
+        }}
+      />
+      <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2
-              data-gsap-header
-              className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] font-sans tracking-tight"
-            >
-              Interactive Portfolio Terminal
-            </h2>
+            <EditorialHeading
+              as="h2"
+              text="Interactive Portfolio Terminal"
+              highlightWord="Terminal"
+              highlightClassName="text-[#7C9BFF]"
+              className="heading-optical text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-white font-sans tracking-[-0.025em] leading-[1.06]"
+            />
             <p
               data-gsap-header
-              className="text-sm sm:text-base text-[#555555] font-sans mt-2 max-w-[68ch] leading-relaxed"
+              className="text-sm sm:text-base text-stone-300 font-sans mt-3 max-w-[64ch] leading-relaxed"
             >
               A simulated command prompt to quickly browse my background, stack, projects, and security notes.
             </p>
@@ -343,7 +352,7 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
             data-gsap-header
             {...buttonMotionProps}
             onClick={resetTerminal}
-            className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 px-4 py-2 rounded-lg shadow-xs transition-colors self-start sm:self-auto shrink-0"
+            className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-stone-200 hover:text-white bg-[#1A1A17] border border-[#2F2F2A] hover:border-[#7C9BFF]/60 px-4 py-2 rounded-lg shadow-xs transition-colors self-start sm:self-auto shrink-0"
             title="Reset terminal history"
           >
             <RotateCcw aria-hidden="true" className="w-3 h-3" />
@@ -352,8 +361,8 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
         </div>
 
         <div data-gsap-item className="flex flex-wrap items-center gap-2 mb-6">
-          <div className="flex items-center gap-1.5 text-xs font-mono text-[#5C5B56] mr-1">
-            <Play aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+          <div className="flex items-center gap-1.5 text-xs font-mono text-stone-400 mr-1">
+            <Play aria-hidden="true" className="w-3 h-3 text-[#7C9BFF]" />
             <span>Presets:</span>
           </div>
 
@@ -364,13 +373,13 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
               onClick={() => executeCommand(pill.cmd)}
               className={`min-h-[40px] px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors flex items-center gap-1.5 ${
                 pill.highlight
-                  ? "bg-[#365CF5]/10 border-[#365CF5]/30 text-[#2548D9] hover:bg-[#365CF5]/15 shadow-xs font-semibold"
-                  : "bg-white border-[#E7E5E0] text-[#171717] hover:text-[#2548D9] hover:border-[#365CF5]/40 shadow-xs"
+                  ? "bg-[#365CF5]/20 border-[#7C9BFF]/40 text-white hover:bg-[#365CF5]/30 font-semibold"
+                  : "bg-[#1A1A17] border-[#2F2F2A] text-stone-200 hover:text-white hover:border-[#7C9BFF]/50"
               }`}
             >
               {pill.dot && <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full ${pill.dot}`} />}
               <span className="sr-only">Run preset command </span>
-              <span aria-hidden="true">$</span>
+              <span aria-hidden="true" className="text-stone-400">$</span>
               <span>{pill.label}</span>
             </button>
           ))}
@@ -379,10 +388,9 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
         <div
           data-gsap-item
           data-gsap-focal
-          data-surface="dark"
-          className="rounded-2xl bg-[#111110] border border-[#2B2B27] shadow-xl overflow-hidden font-mono text-xs"
+          className="rounded-3xl bg-[#0A0A09] border border-[#2B2B27] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.65)] overflow-hidden font-mono text-xs"
         >
-          <div className="px-4 py-3 bg-[#181816] border-b border-[#2B2B27] flex items-center justify-between">
+          <div className="px-5 py-3.5 bg-[#151513] border-b border-[#2B2B27] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-500/80 block" aria-hidden="true" />
               <span className="w-3 h-3 rounded-full bg-amber-500/80 block" aria-hidden="true" />
@@ -404,7 +412,7 @@ Open to:  Full-time Full-Stack / AppSec / AI Security roles,
           <div
             ref={terminalBodyRef}
             onClick={() => inputRef.current?.focus()}
-            className="p-4 sm:p-5 max-h-[420px] overflow-y-auto space-y-4 cursor-text text-stone-200 bg-[#0C0C0B]"
+            className="p-4 sm:p-6 max-h-[420px] overflow-y-auto space-y-4 cursor-text text-stone-200 bg-[#0A0A09]"
           >
             {history.map((item, idx) => (
               <div key={idx} className="space-y-1.5">

@@ -100,7 +100,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-3">
           <a
             href="/"
             className="flex items-center gap-3 group min-h-[44px]"

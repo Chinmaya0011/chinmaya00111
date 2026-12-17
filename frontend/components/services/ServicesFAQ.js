@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, HelpCircle, ShieldCheck } from "lucide-react";
 import SectionDivider from "../SectionDivider";
+import EditorialHeading from "../EditorialHeading";
 import { useSectionTransition, refreshScrollTriggers } from "@/lib/gsap";
 
 export default function ServicesFAQ() {
@@ -70,7 +71,7 @@ export default function ServicesFAQ() {
       className="py-20 md:py-28 relative border-t border-[#E7E5E0] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider tone="blue" />
-      <div data-gsap-stage className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
@@ -79,9 +80,11 @@ export default function ServicesFAQ() {
             <span>FAQ</span>
           </div>
 
-          <h2 data-gsap-header className="heading-optical text-3xl sm:text-4xl lg:text-5xl font-bold text-[#171717] tracking-tight mb-4 font-sans">
-            Common Questions
-          </h2>
+          <EditorialHeading
+            as="h2"
+            text="Common Questions"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[3.1rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.06] mb-4 font-sans"
+          />
 
           <p data-gsap-header className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
             Straightforward answers about development projects, timelines, and authorized security reviews.

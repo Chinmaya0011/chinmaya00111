@@ -152,7 +152,7 @@ export default function ServicesHero({ onSelectService }) {
 
   return (
     <section ref={sectionRef} className="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Eyebrow Badge */}
         <div
