@@ -1,4 +1,3 @@
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -6,26 +5,10 @@ import CookieConsent from "@/components/CookieConsent";
 import { AmbientMotionProvider } from "@/components/AmbientMotionContext";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
 const siteUrl = "https://www.chinmayakumarmishra.sbs";
 
 export const viewport = {
-  themeColor: "#FAF9F6",
+  themeColor: "#050505",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,11 +16,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+    default: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
     template: "%s | Chinmaya Kumar Mishra",
   },
   description:
-    "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, building web applications and APIs with a focus on application security and AI developer tools.",
+    "Chinmaya Kumar Mishra is an Application Security Engineer and Security Researcher in Bhubaneswar, India, focused on vulnerability analysis, API security, SAST tooling, and LLM application security.",
   authors: [{ name: "Chinmaya Kumar Mishra", url: `${siteUrl}/` }],
   creator: "Chinmaya Kumar Mishra",
   publisher: "Chinmaya Kumar Mishra",
@@ -45,7 +28,7 @@ export const metadata = {
     canonical: `${siteUrl}/`,
   },
   category: "technology",
-  classification: "Full-Stack Development and Application Security Portfolio",
+  classification: "Application Security & Security Research Portfolio",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -80,11 +63,11 @@ export const metadata = {
     google: "XWfRmtiHt4gGRl2kjgSULgG3lEOqQ0kQMCd688OF3G8",
   },
   openGraph: {
-    title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+    title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
     description:
-      "Full-Stack Developer building web applications, backend APIs, and practical application security workflows.",
+      "Application Security Engineer & Security Researcher focused on vulnerability analysis, API authorization security, SAST tooling, and LLM security.",
     url: `${siteUrl}/`,
-    siteName: "Chinmaya Kumar Mishra Portfolio",
+    siteName: "Chinmaya Kumar Mishra — Security Research & AppSec",
     locale: "en_IN",
     type: "profile",
     images: [
@@ -92,27 +75,27 @@ export const metadata = {
         url: `${siteUrl}/chinmaya-portrait.jpg`,
         width: 800,
         height: 800,
-        alt: "Chinmaya Kumar Mishra — Full-Stack Developer & Application Security",
+        alt: "Chinmaya Kumar Mishra — Application Security Engineer & Security Researcher",
       },
       {
         url: `${siteUrl}/chinmaya.png`,
         width: 824,
         height: 1024,
-        alt: "Chinmaya Kumar Mishra — Full-Stack Developer & Application Security",
+        alt: "Chinmaya Kumar Mishra — Application Security Engineer & Security Researcher",
       },
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Chinmaya Kumar Mishra — Full-Stack Development & Application Security Portfolio",
+        alt: "Chinmaya Kumar Mishra — Application Security & Security Research Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+    title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
     description:
-      "Building web applications, backend APIs, and practical application security tools.",
+      "Vulnerability research, API security, SAST workflows, and resilient full-stack engineering.",
     images: [`${siteUrl}/og-image.png`],
     creator: "@chinmaya00111",
   },
@@ -145,11 +128,12 @@ const structuredData = {
         caption: "Chinmaya Kumar Mishra",
       },
       jobTitle: [
+        "Application Security Engineer",
+        "Security Researcher",
         "Full-Stack Developer",
-        "Application Security",
       ],
       description:
-        "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, working with React, Next.js, Node.js, application security, and AI developer tools.",
+        "Chinmaya Kumar Mishra is an Application Security Engineer and Security Researcher based in Bhubaneswar, Odisha, India, specializing in web and API security, Semgrep SAST workflows, LLM security, and Node.js/Next.js systems.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bhubaneswar",
@@ -175,29 +159,30 @@ const structuredData = {
         "https://www.linkedin.com/in/chinmaya00111/",
       ],
       knowsAbout: [
-        "Full-Stack Web Development",
         "Application Security",
-        "JavaScript",
-        "React",
-        "Next.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
+        "Security Research",
+        "Penetration Testing",
+        "Vulnerability Analysis",
         "OWASP Top 10",
+        "API Security",
         "Secure Code Review",
         "Semgrep",
-        "Retrieval-Augmented Generation",
+        "Burp Suite",
+        "OWASP ZAP",
         "LLM Application Security",
+        "Retrieval-Augmented Generation",
+        "Next.js",
+        "Node.js",
       ],
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+      name: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
       inLanguage: "en-IN",
       description:
-        "Portfolio and technical writing of Chinmaya Kumar Mishra, Full-Stack Developer focusing on web applications and application security.",
+        "Portfolio and security research of Chinmaya Kumar Mishra, Application Security Engineer and Security Researcher.",
       publisher: {
         "@id": `${siteUrl}/#person`,
       },
@@ -206,9 +191,9 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profilepage`,
       url: `${siteUrl}/`,
-      name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+      name: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
       dateCreated: "2025-11-17T00:00:00+05:30",
-      dateModified: "2026-12-17T00:00:00+05:30",
+      dateModified: "2026-12-20T00:00:00+05:30",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
@@ -217,7 +202,7 @@ const structuredData = {
         "@id": `${siteUrl}/#primaryimage`,
         url: `${siteUrl}/chinmaya-kumar-mishra-portrait.png`,
         contentUrl: `${siteUrl}/chinmaya-kumar-mishra-portrait.png`,
-        caption: "Chinmaya Kumar Mishra — Full-Stack Developer",
+        caption: "Chinmaya Kumar Mishra — Application Security Engineer",
       },
       mainEntity: {
         "@id": `${siteUrl}/#person`,
@@ -266,10 +251,22 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${jetBrainsMono.variable} font-sans`}
+      className="font-sans"
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Edu+VIC+WA+NT+Hand:wght@400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Playwrite+NZ+Guides&family=Syne:wght@600;700;800&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=comico@400&display=swap"
+        />
         <link rel="image_src" href={`${siteUrl}/chinmaya-portrait.jpg`} />
         <meta name="thumbnail" content={`${siteUrl}/chinmaya-portrait.jpg`} />
         <script
@@ -279,7 +276,7 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-dvh bg-[#FAF9F6] text-[#171717] font-sans antialiased selection:bg-[#365CF5]/15 selection:text-[#171717] relative"
+        className="min-h-dvh bg-[#050505] text-white font-sans antialiased selection:bg-white selection:text-[#050505] relative"
       >
         <AmbientMotionProvider>
           <ScrollProgress />

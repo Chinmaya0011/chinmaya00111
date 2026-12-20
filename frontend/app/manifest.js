@@ -1,13 +1,13 @@
 export default function manifest() {
   return {
-    name: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+    name: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
     short_name: "Chinmaya Mishra",
     description:
-      "Chinmaya Kumar Mishra is a Full-Stack Developer based in Bhubaneswar, Odisha, India, building web applications and APIs with a focus on application security and AI developer tools.",
+      "Application Security Engineer and Security Researcher in Bhubaneswar, India, focused on vulnerability analysis, API security, SAST tooling, and LLM security.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAF9F6",
-    theme_color: "#FAF9F6",
+    background_color: "#050505",
+    theme_color: "#050505",
     icons: [
       {
         src: "/favicon-16x16.png",

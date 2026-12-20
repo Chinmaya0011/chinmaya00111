@@ -45,8 +45,8 @@ const nextConfig = {
             value: [
               "default-src 'self';",
               "script-src 'self' 'unsafe-eval' 'unsafe-inline';",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;",
-              "font-src 'self' https://fonts.gstatic.com data:;",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com;",
+              "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com https://api.fontshare.com data:;",
               "img-src 'self' data: blob: https:;",
               "connect-src 'self' https:;",
               "frame-ancestors 'none';",

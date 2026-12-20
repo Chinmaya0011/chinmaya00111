@@ -10,7 +10,6 @@ import {
   Send,
   CheckCircle2,
   MapPin,
-  Clock,
   Phone,
   AlertCircle,
 } from "lucide-react";
@@ -23,10 +22,10 @@ import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
 
 const TOPICS = [
-  "Full-Stack Development Project",
-  "Application Development & Fixes",
   "Application Security / Code Audit",
   "AI & LLM Security Review",
+  "Full-Stack Development Project",
+  "Application Development & Fixes",
   "Full-Time Role / Technical Collaboration",
 ];
 
@@ -40,7 +39,7 @@ export default function Contact({
 
   useSectionTransition(sectionRef, { isLast: true });
 
-  const [copyStatus, setCopyStatus] = useState("idle"); // "idle" | "copied" | "error"
+  const [copyStatus, setCopyStatus] = useState("idle");
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -93,14 +92,11 @@ export default function Contact({
         setIsSubmitted(true);
       } else {
         setFormError(
-          res.error ||
-            "Unable to deliver your message through the web form right now. Use direct email or WhatsApp below."
+          res.error || "Unable to submit via web form. Use direct email or WhatsApp."
         );
       }
     } catch {
-      setFormError(
-        "Network error while sending your message. Your draft is preserved—please try again or email directly."
-      );
+      setFormError("Network error. Please retry or email directly.");
     } finally {
       setIsSubmitting(false);
     }
@@ -114,248 +110,201 @@ export default function Contact({
     <section
       ref={sectionRef}
       id="contact"
-      className="py-24 md:py-32 relative z-30 border-t border-[#E7E5E0] bg-[#FAF9F6] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative z-20 border-t border-zinc-800 bg-[#050505] scroll-mt-20 overflow-x-clip"
     >
-      <SectionDivider tone="blue" />
+      <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-2xl mb-12 sm:mb-16">
+        <div className="mb-7 sm:mb-8">
           <EditorialHeading
             as="h2"
-            text={info.contactHeading}
+            text="Get in Touch"
             highlightWord="Touch"
-            className="heading-optical text-3xl sm:text-4xl lg:text-[3.5rem] font-bold text-[#171717] tracking-[-0.025em] leading-[1.05] mb-4 font-sans"
+            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
           />
-
-          <p
-            data-gsap-header
-            className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[64ch]"
-          >
-            {info.contactDescription}
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-          <div data-gsap-item className="flex flex-col justify-between space-y-6">
-            <SpotlightCard
-              spotlightColor="rgba(54, 92, 245, 0.09)"
-              borderColor="rgba(54, 92, 245, 0.35)"
-              className="p-6 sm:p-8 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs"
-            >
-              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E7E5E0]">
-                <div className="flex items-center gap-2 text-[#171717] font-mono text-xs font-bold uppercase tracking-wider">
-                  <Mail aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                  <span>Direct Inbox</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <div data-gsap-item className="lg:col-span-5 flex flex-col justify-between">
+            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D] border border-zinc-800 h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-3.5 mb-5 border-b border-zinc-800">
+                  <span className="font-terminal text-[11px] text-white uppercase tracking-[0.1em]">
+                    Direct Contact
+                  </span>
+                  <span className="text-[11px] font-terminal text-zinc-400">
+                    Replies within 24h
+                  </span>
                 </div>
-                <span className="text-[11px] font-mono font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                  <Clock aria-hidden="true" className="w-3 h-3 text-emerald-700" />
-                  &lt; 24h Response
-                </span>
+
+                <div className="mb-5">
+                  <span className="text-base sm:text-lg font-bold font-mono text-white break-all select-all block">
+                    {info.email}
+                  </span>
+                  <span className="text-xs font-terminal text-zinc-400 flex items-center gap-1.5 mt-2">
+                    <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-white shrink-0" />
+                    <span>Bhubaneswar, Odisha, India</span>
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 mb-6">
+                  <MagneticButton
+                    as="button"
+                    type="button"
+                    onClick={handleCopyEmail}
+                    strength={0.15}
+                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 hover:bg-white hover:text-[#050505] hover:border-white text-[11px] font-mono uppercase tracking-wider font-semibold text-white transition-colors items-center gap-2"
+                  >
+                    {copyStatus === "copied" ? (
+                      <>
+                        <Check aria-hidden="true" className="w-3.5 h-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : copyStatus === "error" ? (
+                      <>
+                        <AlertCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                        <span>Failed</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy aria-hidden="true" className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </MagneticButton>
+
+                  <MagneticButton
+                    as="a"
+                    href={info.links.email}
+                    strength={0.15}
+                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-[11px] font-mono uppercase tracking-wider font-bold transition-colors items-center gap-2"
+                  >
+                    <Mail aria-hidden="true" className="w-3.5 h-3.5" />
+                    <span>Email</span>
+                  </MagneticButton>
+
+                  <MagneticButton
+                    as="a"
+                    href={cta.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    strength={0.15}
+                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 hover:border-white text-[11px] font-mono uppercase tracking-wider font-medium text-zinc-300 hover:text-white transition-colors items-center gap-2"
+                  >
+                    <Phone aria-hidden="true" className="w-3.5 h-3.5 text-white" />
+                    <span>WhatsApp</span>
+                  </MagneticButton>
+                </div>
               </div>
 
-              <div className="mb-6">
-                <span className="text-xs font-mono text-[#5C5B56] block mb-1">Email Address</span>
-                <span className="text-lg sm:text-xl font-bold font-mono text-[#171717] break-all select-all">
-                  {info.email}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <MagneticButton
-                  as="button"
-                  type="button"
-                  onClick={handleCopyEmail}
-                  strength={0.2}
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-xs font-mono font-semibold text-[#171717] transition-colors shadow-xs items-center gap-2"
-                >
-                  {copyStatus === "copied" ? (
-                    <>
-                      <Check aria-hidden="true" className="w-4 h-4 text-emerald-700" />
-                      <span className="text-emerald-800">Copied to Clipboard</span>
-                    </>
-                  ) : copyStatus === "error" ? (
-                    <>
-                      <AlertCircle aria-hidden="true" className="w-4 h-4 text-rose-700" />
-                      <span className="text-rose-700">Copy failed — use Send Mail</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </MagneticButton>
-
-                <MagneticButton
-                  as="a"
-                  href={info.links.email}
-                  strength={0.2}
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold transition-colors shadow-xs items-center gap-2"
-                >
-                  <Mail aria-hidden="true" className="w-4 h-4" />
-                  <span>Send Mail</span>
-                </MagneticButton>
-
-                <MagneticButton
-                  as="a"
-                  href={cta.whatsappUrl}
+              <div className="flex items-center gap-4 pt-4 border-t border-zinc-800">
+                <a
+                  href={info.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  strength={0.2}
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] hover:bg-white text-xs font-mono font-medium text-[#171717] transition-colors shadow-xs items-center gap-2"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
                 >
-                  <Phone aria-hidden="true" className="w-4 h-4 text-emerald-700" />
-                  <span>WhatsApp</span>
-                </MagneticButton>
+                  <Github aria-hidden="true" className="w-4 h-4" />
+                  <span>GitHub</span>
+                </a>
+                <span className="text-zinc-700" aria-hidden="true">/</span>
+                <a
+                  href={info.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+                >
+                  <Linkedin aria-hidden="true" className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
               </div>
 
               <div className="sr-only" role="status" aria-live="polite">
                 {copyStatus === "copied"
                   ? `Email ${info.email} copied to clipboard.`
                   : copyStatus === "error"
-                    ? "Clipboard access failed. Use the Send Mail link instead."
+                    ? "Clipboard access failed."
                     : ""}
-              </div>
-            </SpotlightCard>
-
-            <SpotlightCard
-              spotlightColor="rgba(54, 92, 245, 0.08)"
-              borderColor="rgba(54, 92, 245, 0.25)"
-              className="p-6 sm:p-7 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs"
-            >
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#171717] uppercase tracking-wider mb-2">
-                <MapPin aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                <span>Location &amp; Collaboration</span>
-              </div>
-              <p className="text-sm text-[#555555] font-sans leading-relaxed mb-4">
-                Based in <span className="font-semibold text-[#171717]">Bhubaneswar, Odisha, India (IST / UTC+5:30)</span>. Open to full-time Full-Stack Developer, Application Security, and AI Security roles, freelance development projects, and technical collaborations.
-              </p>
-
-              <div className="flex items-center gap-4 pt-3 border-t border-[#E7E5E0]">
-                <a
-                  href={info.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#171717] transition-colors"
-                >
-                  <Github aria-hidden="true" className="w-3 h-3" />
-                  <span>GitHub</span>
-                </a>
-                <span className="text-[#D5D3CC]" aria-hidden="true">•</span>
-                <a
-                  href={info.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors"
-                >
-                  <Linkedin aria-hidden="true" className="w-3 h-3" />
-                  <span>LinkedIn</span>
-                </a>
               </div>
             </SpotlightCard>
           </div>
 
-          <div data-gsap-item>
-            <SpotlightCard
-              spotlightColor="rgba(54, 92, 245, 0.09)"
-              borderColor="rgba(54, 92, 245, 0.35)"
-              className="p-6 sm:p-8 bg-white border border-[#E7E5E0] rounded-2xl shadow-xs h-full"
-            >
+          <div data-gsap-item className="lg:col-span-7">
+            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D] border border-zinc-800 h-full">
               {isSubmitted ? (
-                <div role="status" aria-live="polite" className="py-12 flex flex-col items-center justify-center text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-                    <CheckCircle2 aria-hidden="true" className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-2xl font-bold font-sans text-[#171717]">
+                <div role="status" aria-live="polite" className="py-10 flex flex-col items-center justify-center text-center space-y-3">
+                  <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-white" />
+                  <h3 className="text-xl font-normal font-comico tracking-wide text-white">
                     Message Received
                   </h3>
-                  <p className="text-sm text-[#555555] font-sans max-w-sm">
-                    Thank you, {formState.name || "friend"}. Your inquiry has been delivered. Expect a response within 24 hours.
-                  </p>
                   <button
                     type="button"
                     onClick={() => {
                       setIsSubmitted(false);
                       setFormState({ name: "", email: "", topic: TOPICS[0], message: "" });
                     }}
-                    className="mt-4 min-h-[44px] px-4 py-2 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono text-[#171717] hover:bg-white transition-colors shadow-xs"
+                    className="mt-2 min-h-[40px] px-4 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 text-xs font-mono uppercase tracking-wider text-white hover:bg-white hover:text-[#050505] transition-colors"
                   >
-                    Send another message
+                    New Message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E7E5E0]">
-                    <h3 className="text-xs font-mono font-bold text-[#171717] uppercase tracking-wider">
-                      Send a Direct Inquiry
-                    </h3>
-                    <span className="text-xs font-mono text-[#5C5B56]">
-                      Direct Inquiry · &lt; 24h Response
-                    </span>
-                  </div>
-
+                <form onSubmit={handleSubmit} className="space-y-3.5">
                   {formError && (
-                    <div role="alert" className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-sans space-y-2">
-                      <p className="font-medium">{formError}</p>
-                      <div className="flex flex-wrap items-center gap-3 font-mono">
-                        <a href={fallbackMailto} className="underline font-semibold text-rose-900 hover:text-[#2548D9]">
-                          Open in Email App
-                        </a>
-                        <a
-                          href={cta.whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline font-semibold text-rose-900 hover:text-[#2548D9]"
-                        >
-                          Message on WhatsApp
-                        </a>
+                    <div role="alert" className="p-3 bg-[#050505] border border-zinc-700 text-xs text-white font-sans space-y-1.5">
+                      <p>{formError}</p>
+                      <div className="flex items-center gap-3 font-mono">
+                        <a href={fallbackMailto} className="underline text-white">Email App</a>
+                        <a href={cta.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline text-white">WhatsApp</a>
                       </div>
                     </div>
                   )}
 
-                  <div>
-                    <label htmlFor="contact-name" className="text-xs font-mono font-medium text-[#333333] block mb-1.5">
-                      Your Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      autoComplete="name"
-                      required
-                      type="text"
-                      value={formState.name}
-                      onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      placeholder="Jane Doe"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label htmlFor="contact-name" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        autoComplete="name"
+                        required
+                        type="text"
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        placeholder="Your name"
+                        className="w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        autoComplete="email"
+                        required
+                        type="email"
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        placeholder="you@company.com"
+                        className="w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors"
+                      />
+                    </div>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="text-xs font-mono font-medium text-[#333333] block mb-1.5">
-                      Your Email Address
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      autoComplete="email"
-                      required
-                      type="email"
-                      value={formState.email}
-                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      placeholder="jane@company.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-topic" className="text-xs font-mono font-medium text-[#333333] block mb-1.5">
-                      Inquiry Topic
+                    <label htmlFor="contact-topic" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
+                      Topic
                     </label>
                     <select
                       id="contact-topic"
                       name="topic"
                       value={formState.topic}
                       onChange={(e) => setFormState({ ...formState, topic: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] focus:border-[#2548D9] focus:bg-white transition-colors"
+                      className="w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white focus:border-white transition-colors"
                     >
                       {TOPICS.map((topic) => (
                         <option key={topic} value={topic}>
@@ -366,18 +315,18 @@ export default function Contact({
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="text-xs font-mono font-medium text-[#333333] block mb-1.5">
-                      Project Details or Message
+                    <label htmlFor="contact-message" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
+                      Message
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
                       required
-                      rows={4}
+                      rows={3}
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      placeholder="Describe the role, scope, or technical challenge..."
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#85837B] text-sm font-sans text-[#171717] placeholder-[#6B6A64] focus:border-[#2548D9] focus:bg-white transition-colors resize-none"
+                      placeholder="How can I help?"
+                      className="w-full px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors resize-none"
                     />
                   </div>
 
@@ -385,14 +334,14 @@ export default function Contact({
                     as="button"
                     type="submit"
                     disabled={isSubmitting}
-                    strength={0.2}
-                    className="w-full min-h-[44px] py-3 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold tracking-wide shadow-md transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
+                    strength={0.15}
+                    className="w-full min-h-[44px] py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-sm font-comico uppercase tracking-wider font-normal transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
                   >
                     {isSubmitting ? (
-                      <span>Sending Inquiry...</span>
+                      <span>Sending...</span>
                     ) : (
                       <>
-                        <Send aria-hidden="true" className="w-3 h-3" />
+                        <Send aria-hidden="true" className="w-3.5 h-3.5" />
                         <span>Send Message</span>
                       </>
                     )}

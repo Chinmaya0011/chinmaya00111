@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShieldCheck, Cookie, Settings2, Check, X, Lock } from "lucide-react";
+import { ShieldCheck, Cookie, Settings2, X, Lock } from "lucide-react";
 import Link from "next/link";
 
 const CONSENT_STORAGE_KEY = "chinmaya_cookie_consent_v1";
@@ -13,15 +13,13 @@ export default function CookieConsent() {
   const [preferences, setPreferences] = useState({
     essential: true,
     analytics: false,
-    marketing: false
+    marketing: false,
   });
 
   useEffect(() => {
-    // Check if consent has already been granted or customized
     try {
       const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
       if (!stored) {
-        // Show after slight delay for smooth page entrance
         const timer = setTimeout(() => setIsOpen(true), 1200);
         return () => clearTimeout(timer);
       } else {
@@ -29,14 +27,13 @@ export default function CookieConsent() {
         setPreferences({
           essential: true,
           analytics: Boolean(parsed.analytics),
-          marketing: Boolean(parsed.marketing)
+          marketing: Boolean(parsed.marketing),
         });
       }
-    } catch (err) {
+    } catch {
       // LocalStorage unavailable
     }
 
-    // Global listener to re-open settings from Footer or Privacy Center
     const handleReopen = () => {
       setShowPreferences(true);
       setIsOpen(true);
@@ -52,19 +49,19 @@ export default function CookieConsent() {
       timestamp: new Date().toISOString(),
       essential: true,
       analytics: analyticsState,
-      marketing: marketingState
+      marketing: marketingState,
     };
 
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload));
-    } catch (err) {
+    } catch {
       // Non-blocking
     }
 
     setPreferences({
       essential: true,
       analytics: analyticsState,
-      marketing: marketingState
+      marketing: marketingState,
     });
 
     setIsOpen(false);
@@ -81,26 +78,25 @@ export default function CookieConsent() {
     <div className="fixed inset-0 z-50 pointer-events-none flex items-end justify-center p-4 sm:p-6 md:p-8">
       <AnimatePresence>
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.98 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-auto w-full max-w-xl bg-white border border-[#E7E5E0] rounded-3xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.12)] p-6 sm:p-7 overflow-hidden"
+          exit={{ opacity: 0, y: 20, scale: 0.98 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-auto w-full max-w-xl bg-[#0B0B0D] border border-zinc-700 rounded-[2px] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] p-5 sm:p-6 overflow-hidden"
         >
           {!showPreferences ? (
-            /* Main Banner View */
             <div>
-              <div className="flex items-start justify-between gap-4 mb-4">
+              <div className="flex items-start justify-between gap-4 mb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-lg bg-[#365CF5]/10 text-[#2548D9] flex items-center justify-center shrink-0 border border-[#365CF5]/20">
-                    <ShieldCheck aria-hidden="true" className="w-5 h-5" />
+                  <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0 border border-zinc-700">
+                    <ShieldCheck aria-hidden="true" className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#444444] uppercase tracking-wider block">
-                      Privacy &amp; Security
+                    <span className="text-[11px] font-terminal text-zinc-400 uppercase tracking-wider block">
+                      PRIVACY
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#171717] font-sans tracking-tight">
-                      Your Privacy Matters
+                    <h3 className="text-base font-normal text-white font-comico tracking-wide">
+                      Consent &amp; Session Controls
                     </h3>
                   </div>
                 </div>
@@ -108,25 +104,24 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={handleRejectOptional}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-[#5C5B56] hover:text-[#171717] hover:bg-[#FAF9F6] transition-colors"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
                   aria-label="Dismiss banner"
                 >
                   <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-5">
-                This website uses essential cookies to provide secure functionality and protected file delivery. Optional analytics are disabled by default and only loaded with your explicit permission.
+              <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed mb-5">
+                Essential cookies are used strictly for session security. Optional telemetry remains off by default.
               </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4 border-t border-[#E7E5E0]">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-4 border-t border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setShowPreferences(true)}
-                  className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] hover:bg-[#F3F2EE] text-xs font-mono font-semibold text-[#171717] transition-colors flex items-center justify-center gap-1.5"
+                  className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#09090B] border border-zinc-800 hover:border-zinc-600 text-xs font-mono font-semibold text-zinc-300 hover:text-white transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <Settings2 aria-hidden="true" className="w-3 h-3 text-[#555555]" />
+                  <Settings2 aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>Customize</span>
                 </button>
 
@@ -134,14 +129,14 @@ export default function CookieConsent() {
                   <button
                     type="button"
                     onClick={handleRejectOptional}
-                    className="min-h-[44px] flex-1 sm:flex-initial px-4 py-2.5 rounded-lg bg-white border border-[#E7E5E0] hover:bg-[#FAF9F6] text-xs font-mono font-semibold text-[#171717] transition-colors"
+                    className="min-h-[40px] flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-white text-xs font-mono font-semibold text-white transition-colors"
                   >
-                    Reject Optional
+                    Essential Only
                   </button>
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="min-h-[44px] flex-1 sm:flex-initial px-5 py-2.5 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold transition-colors shadow-xs"
+                    className="min-h-[40px] flex-1 sm:flex-initial px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors"
                   >
                     Accept All
                   </button>
@@ -149,46 +144,43 @@ export default function CookieConsent() {
               </div>
             </div>
           ) : (
-            /* Detailed Preferences Panel */
             <div>
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E7E5E0]">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#444444] uppercase">
-                  <Cookie aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                  <span>Cookie Preference Center</span>
+              <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-zinc-800">
+                <div className="flex items-center gap-2 text-xs font-terminal font-semibold text-white uppercase">
+                  <Cookie aria-hidden="true" className="w-4 h-4" />
+                  <span>Cookie Preferences</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPreferences(false)}
-                  className="min-h-[44px] px-2 text-xs font-mono text-[#5C5B56] hover:text-[#171717]"
+                  className="min-h-[38px] px-2 text-xs font-terminal text-zinc-400 hover:text-white"
                 >
                   ← Back
                 </button>
               </div>
 
-              <div className="space-y-3.5 max-h-[320px] overflow-y-auto pr-1 mb-5">
-                {/* Essential Cookies Category */}
-                <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-[#E7E5E0]">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-bold text-[#171717] font-mono flex items-center gap-1.5">
-                      <Lock aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+              <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1 mb-5">
+                <div className="p-3.5 rounded-lg bg-[#09090B] border border-zinc-800">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-semibold text-white font-mono flex items-center gap-1.5">
+                      <Lock aria-hidden="true" className="w-3.5 h-3.5" />
                       <span>Essential &amp; Security Cookies</span>
                     </span>
-                    <span className="text-[11px] font-mono font-bold uppercase text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-[11px] font-terminal uppercase text-white bg-zinc-900 px-2 py-0.5 rounded border border-zinc-700">
                       Always Active
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#555555] font-sans leading-relaxed">
-                    Strictly required for resume OTP verification sessions, CSRF mitigation, and essential site navigation. Cannot be disabled.
+                  <p className="text-[11px] text-zinc-400 font-sans">
+                    Required for session integrity and security controls.
                   </p>
                 </div>
 
-                {/* Optional Analytics Cookies */}
-                <div className="p-3.5 rounded-2xl bg-white border border-[#E7E5E0]">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="cookie-analytics" className="text-xs font-bold text-[#171717] font-mono cursor-pointer">
-                      Telemetry &amp; Performance Analytics
+                <div className="p-3.5 rounded-lg bg-[#09090B] border border-zinc-800">
+                  <div className="flex items-center justify-between mb-1">
+                    <label htmlFor="cookie-analytics" className="text-xs font-semibold text-white font-mono cursor-pointer">
+                      Performance Telemetry
                     </label>
-                    <label className="relative inline-flex items-center cursor-pointer min-h-[44px] min-w-[44px] justify-center">
+                    <label className="relative inline-flex items-center cursor-pointer min-h-[36px] min-w-[44px] justify-center">
                       <input
                         id="cookie-analytics"
                         type="checkbox"
@@ -196,21 +188,20 @@ export default function CookieConsent() {
                         onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-[#D5D3CC] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#2548D9] peer-focus-visible:ring-offset-2 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[6px] after:bg-white after:border-[#85837B] after:border after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#365CF5]" />
+                      <div className="w-9 h-5 bg-zinc-800 rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-white peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[6px] after:bg-[#09090B] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-white" />
                     </label>
                   </div>
-                  <p className="text-[11px] text-[#555555] font-sans leading-relaxed">
-                    Helps understand anonymous page engagement and device responsiveness. Disabled by default.
+                  <p className="text-[11px] text-zinc-400 font-sans">
+                    Anonymous responsiveness diagnostics.
                   </p>
                 </div>
 
-                {/* Optional Marketing Cookies */}
-                <div className="p-3.5 rounded-2xl bg-white border border-[#E7E5E0]">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="cookie-marketing" className="text-xs font-bold text-[#171717] font-mono cursor-pointer">
-                      Marketing &amp; Personalization
+                <div className="p-3.5 rounded-lg bg-[#09090B] border border-zinc-800">
+                  <div className="flex items-center justify-between mb-1">
+                    <label htmlFor="cookie-marketing" className="text-xs font-semibold text-white font-mono cursor-pointer">
+                      Referral Context
                     </label>
-                    <label className="relative inline-flex items-center cursor-pointer min-h-[44px] min-w-[44px] justify-center">
+                    <label className="relative inline-flex items-center cursor-pointer min-h-[36px] min-w-[44px] justify-center">
                       <input
                         id="cookie-marketing"
                         type="checkbox"
@@ -218,19 +209,19 @@ export default function CookieConsent() {
                         onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-[#D5D3CC] rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-[#2548D9] peer-focus-visible:ring-offset-2 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[6px] after:bg-white after:border-[#85837B] after:border after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-[#365CF5]" />
+                      <div className="w-9 h-5 bg-zinc-800 rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-white peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[6px] after:bg-[#09090B] after:rounded-full after:h-4 after:w-4 after:transition-transform peer-checked:bg-white" />
                     </label>
                   </div>
-                  <p className="text-[11px] text-[#555555] font-sans leading-relaxed">
-                    External referral tracking and audience insights. Disabled by default.
+                  <p className="text-[11px] text-zinc-400 font-sans">
+                    External referral attribution. Disabled by default.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-[#E7E5E0]">
+              <div className="flex items-center justify-between pt-4 border-t border-zinc-800">
                 <Link
                   href="/cookies"
-                  className="min-h-[44px] flex items-center text-xs font-mono text-[#2548D9] hover:underline"
+                  className="min-h-[40px] flex items-center text-xs font-mono text-white hover:underline"
                 >
                   Read Cookie Policy →
                 </Link>
@@ -238,9 +229,9 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="min-h-[44px] px-5 py-2 rounded-lg bg-[#171717] hover:bg-[#365CF5] text-white text-xs font-mono font-semibold transition-colors"
+                  className="min-h-[40px] px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors"
                 >
-                  Save Preferences
+                  Save
                 </button>
               </div>
             </div>

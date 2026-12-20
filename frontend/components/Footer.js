@@ -35,12 +35,12 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
   };
 
   return (
-    <footer className="bg-[#FAF9F6] border-t border-[#E7E5E0] py-14 text-[#555555] relative z-30">
+    <footer className="bg-[#020203] border-t border-zinc-800 py-10 sm:py-12 text-zinc-400 relative z-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-10 border-b border-[#E7E5E0]">
-          <div className="max-w-md">
-            <div className="flex items-center gap-3 mb-2.5">
-              <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#E7E5E0] shadow-xs flex-shrink-0 bg-white p-0.5">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-zinc-800">
+          <div>
+            <div className="flex items-center gap-2.5 mb-1.5">
+              <div className="w-8 h-8 rounded-[2px] overflow-hidden border border-zinc-700 flex-shrink-0 bg-[#0B0B0D] p-0.5">
                 <img
                   src="/chinmaya-kumar-mishra-avatar.webp"
                   srcSet="/chinmaya-kumar-mishra-avatar-32.webp 32w, /chinmaya-kumar-mishra-avatar.webp 64w"
@@ -48,31 +48,26 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                   width={28}
                   height={28}
                   alt="Chinmaya Kumar Mishra"
-                  className="w-full h-full object-cover object-top rounded-md"
+                  className="w-full h-full object-cover object-top grayscale contrast-125"
                 />
               </div>
-              <span className="font-sans font-bold text-base text-[#171717] tracking-tight">
+              <span className="font-comico font-normal text-base text-white tracking-wide">
                 {info.name}
               </span>
-              <span className="text-[#D5D3CC] font-mono" aria-hidden="true">/</span>
-              <span className="text-[#444444] text-xs font-mono font-semibold">
-                Full-Stack Developer &amp; AppSec
-              </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed">
-              Full-Stack Developer building web applications, backend APIs, and practical application security tools. Based in Bhubaneswar, Odisha, India.
+            <p className="text-sm font-hand text-zinc-300">
+              Application Security Engineer
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
-            <a href="/#about" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">About</a>
-            <a href="/#projects" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Work</a>
-            <a href="/#architecture" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Architecture</a>
-            <a href="/#experience" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Experience</a>
-            <a href="/services" className="min-h-[44px] flex items-center px-1 text-[#2548D9] font-semibold hover:underline transition-colors">Services</a>
-            <a href="/blogs" className="min-h-[44px] flex items-center px-1 text-[#2548D9] font-semibold hover:underline transition-colors">Blog</a>
-            <a href="/security" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Security</a>
-            <a href="/privacy" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Privacy</a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono uppercase tracking-wider">
+            <a href="/#projects" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Projects</a>
+            <a href="/#expertise" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Expertise</a>
+            <a href="/#experience" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Experience</a>
+            <a href="/services" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Services</a>
+            <a href="/blogs" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Writing</a>
+            <a href="/security" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Security</a>
+            <a href="/privacy" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Privacy</a>
             <button
               type="button"
               onClick={() => {
@@ -80,13 +75,10 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                   window.dispatchEvent(new CustomEvent("openCookieConsent"));
                 }
               }}
-              className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors"
+              className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors uppercase"
             >
               Cookies
             </button>
-            <a href="/#contact" className="min-h-[44px] flex items-center px-1 text-[#444444] hover:text-[#2548D9] transition-colors">Contact</a>
-
-            <div className="h-4 w-px bg-[#E7E5E0] hidden sm:block" aria-hidden="true" />
 
             <div className="flex items-center gap-2">
               <MagneticButton
@@ -94,8 +86,8 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                 href={info.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                strength={0.25}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#555555] hover:text-[#171717] rounded-lg bg-white border border-[#E7E5E0] shadow-xs"
+                strength={0.15}
+                className="flex min-h-[40px] min-w-[40px] items-center justify-center text-zinc-400 hover:text-[#050505] hover:bg-white rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white"
                 title="GitHub"
                 aria-label="GitHub Profile"
               >
@@ -106,8 +98,8 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                 href={info.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                strength={0.25}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#555555] hover:text-[#2548D9] rounded-lg bg-white border border-[#E7E5E0] shadow-xs"
+                strength={0.15}
+                className="flex min-h-[40px] min-w-[40px] items-center justify-center text-zinc-400 hover:text-[#050505] hover:bg-white rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white"
                 title="LinkedIn"
                 aria-label="LinkedIn Profile"
               >
@@ -116,8 +108,8 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
               <MagneticButton
                 as="a"
                 href={info.links.email}
-                strength={0.25}
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#555555] hover:text-[#2548D9] rounded-lg bg-white border border-[#E7E5E0] shadow-xs"
+                strength={0.15}
+                className="flex min-h-[40px] min-w-[40px] items-center justify-center text-zinc-400 hover:text-[#050505] hover:bg-white rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white"
                 title="Email"
                 aria-label="Email Chinmaya"
               >
@@ -130,40 +122,39 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
               onClick={togglePause}
               aria-pressed={isPaused}
               aria-label={isPaused ? "Play ambient background motion" : "Pause ambient background motion"}
-              title={isPaused ? "Play ambient background motion" : "Pause ambient background motion"}
-              className="min-h-[44px] px-3 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-[#555555] hover:text-[#2548D9] transition-colors flex items-center gap-1.5 text-xs font-mono shadow-xs"
+              className="min-h-[40px] px-3 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 text-[11px] font-terminal uppercase"
             >
               {isPaused ? (
-                <Play aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+                <Play aria-hidden="true" className="w-3 h-3 text-white" />
               ) : (
-                <Pause aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+                <Pause aria-hidden="true" className="w-3 h-3 text-white" />
               )}
-              <span>{isPaused ? "Play Motion" : "Pause Motion"}</span>
+              <span>{isPaused ? "Play" : "Pause"}</span>
             </button>
 
             <MagneticButton
               as="button"
               type="button"
               onClick={scrollToTop}
-              strength={0.25}
-              className="flex min-h-[44px] px-3 rounded-lg bg-white border border-[#E7E5E0] hover:border-[#365CF5]/40 text-[#555555] hover:text-[#2548D9] transition-colors items-center gap-1.5 text-xs font-mono uppercase shadow-xs"
+              strength={0.15}
+              className="flex min-h-[40px] px-3 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white text-zinc-300 hover:text-white transition-colors items-center gap-1.5 text-[11px] font-terminal uppercase"
               aria-label="Back to top"
             >
               <span>Top</span>
-              <ArrowUp aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
+              <ArrowUp aria-hidden="true" className="w-3 h-3 text-white" />
             </MagneticButton>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#5C5B56]">
-          <div className="flex items-center gap-3">
-            <span className="text-[#333333] font-medium">Bhubaneswar, IN</span>
-            <span aria-hidden="true">•</span>
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-terminal uppercase tracking-wider text-zinc-500">
+          <div className="flex items-center gap-2.5">
+            <span className="text-zinc-300">Bhubaneswar, IN</span>
+            <span aria-hidden="true">/</span>
             <span>IST: {time || "UTC+5:30"}</span>
           </div>
 
           <div>
-            &copy; {new Date().getFullYear()} Chinmaya Kumar Mishra.
+            &copy; {new Date().getFullYear()} Chinmaya Kumar Mishra
           </div>
         </div>
       </div>

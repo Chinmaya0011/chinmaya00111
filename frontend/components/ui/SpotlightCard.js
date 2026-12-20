@@ -7,8 +7,8 @@ import { twMerge } from "tailwind-merge";
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(54, 92, 245, 0.09)",
-  borderColor = "rgba(54, 92, 245, 0.35)",
+  spotlightColor = "rgba(255, 255, 255, 0.05)",
+  borderColor = "rgba(255, 255, 255, 0.35)",
   ...props
 }) {
   const cardRef = useRef(null);
@@ -32,7 +32,7 @@ export default function SpotlightCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={twMerge(
-        "relative rounded-2xl overflow-hidden transition-colors duration-200",
+        "relative rounded-[2px] overflow-hidden transition-colors duration-200",
         className
       )}
       {...props}
@@ -40,9 +40,9 @@ export default function SpotlightCard({
       {isHovered && !shouldReduceMotion && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl z-10"
+          className="pointer-events-none absolute inset-0 rounded-[2px] z-10"
           style={{
-            background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, transparent 70%)`,
+            background: `radial-gradient(280px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, transparent 70%)`,
             boxShadow: `inset 0 0 0 1px ${borderColor}`,
           }}
         />

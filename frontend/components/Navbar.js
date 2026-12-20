@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, FileDown, Search, ArrowRight } from "lucide-react";
+import { Menu, X, FileDown, Search, ArrowRight, Shield } from "lucide-react";
 import dynamic from "next/dynamic";
 import { personalInfo } from "@/data/portfolioData";
 import MagneticButton from "./ui/MagneticButton";
@@ -36,8 +36,8 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 25);
-          if (window.scrollY < 200) setActiveSection("home");
+          setScrolled(window.scrollY > 16);
+          if (window.scrollY < 180) setActiveSection("home");
           ticking = false;
         });
         ticking = true;
@@ -45,13 +45,12 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     const sections = [
-      "about",
-      "expertise",
-      "terminal",
       "projects",
-      "architecture",
+      "expertise",
+      "about",
       "writing",
       "experience",
       "services",
@@ -83,30 +82,29 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
   }, []);
 
   const navLinks = [
-    { label: "About", href: "/#about", id: "about" },
-    { label: "Work", href: "/#projects", id: "projects" },
-    { label: "Architecture", href: "/#architecture", id: "architecture" },
-    { label: "Services", href: "/services", id: "services" },
+    { label: "Projects", href: "/#projects", id: "projects" },
+    { label: "Expertise", href: "/#expertise", id: "expertise" },
     { label: "Experience", href: "/#experience", id: "experience" },
-    { label: "Blog", href: "/blogs", id: "blogs" },
+    { label: "Services", href: "/services", id: "services" },
+    { label: "Writing", href: "/blogs", id: "blogs" },
+    { label: "Security", href: "/security", id: "security" },
   ];
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 py-3 px-4 sm:px-6 ${
-          scrolled
-            ? "bg-[#FAF9F6] border-b border-[#E7E5E0] shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
-            : "bg-transparent border-b border-transparent"
+        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 bg-[#050505]/95 backdrop-blur-md border-b ${
+          scrolled ? "border-zinc-700" : "border-zinc-800/80"
         }`}
       >
-        <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-3">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Brand Lockup */}
           <a
             href="/"
-            className="flex items-center gap-3 group min-h-[44px]"
-            title="Chinmaya Kumar Mishra — Portfolio Homepage"
+            className="flex items-center gap-2.5 sm:gap-3 group min-h-[44px] min-w-0 shrink-0"
+            title="Chinmaya Kumar Mishra — Application Security"
           >
-            <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#E7E5E0] shadow-xs group-hover:border-[#365CF5]/60 transition-colors flex-shrink-0 bg-white p-0.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[2px] overflow-hidden border border-zinc-700 group-hover:border-white transition-colors flex-shrink-0 bg-zinc-950 p-0.5">
               <img
                 src="/chinmaya-kumar-mishra-avatar.webp"
                 srcSet="/chinmaya-kumar-mishra-avatar-32.webp 32w, /chinmaya-kumar-mishra-avatar.webp 64w"
@@ -114,50 +112,44 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
                 width={32}
                 height={32}
                 alt="Chinmaya Kumar Mishra"
-                className="w-full h-full object-cover object-top rounded-md"
+                className="w-full h-full object-cover object-top grayscale contrast-125"
               />
             </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-sans font-bold text-sm sm:text-base text-[#171717] tracking-tight group-hover:text-[#2548D9] transition-colors">
-                  Chinmaya K. Mishra
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="block rounded-full h-2 w-2 bg-emerald-600"
-                  title="Open to engineering & security roles"
-                />
-              </div>
-              <span className="text-[11px] font-mono text-[#5C5B56] tracking-wide hidden sm:block">
-                Full-Stack Developer · AppSec
+            <div className="flex flex-col min-w-0">
+              <span className="font-comico text-base sm:text-lg text-white tracking-wide truncate leading-none">
+                Chinmaya K. Mishra
+              </span>
+              <span className="font-hand text-xs sm:text-[13px] text-zinc-300 truncate leading-tight mt-0.5">
+                Application Security
               </span>
             </div>
           </a>
 
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center p-1 rounded-full bg-white border border-[#E7E5E0] shadow-xs"
+            className="hidden lg:flex items-center gap-0.5 p-1 rounded-[2px] bg-[#0B0B0D] border border-zinc-800"
           >
             {navLinks.map((link) => {
               const isActive =
                 activeSection === link.id ||
-                (link.id === "blogs" && pathname.startsWith("/blogs")) ||
+                (link.id === "blogs" && (pathname.startsWith("/blogs") || activeSection === "writing")) ||
                 (link.id === "services" && pathname.startsWith("/services")) ||
-                (link.id === "architecture" && activeSection === "writing");
+                (link.id === "security" && pathname.startsWith("/security"));
               return (
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`relative px-3.5 py-2 text-xs font-mono font-medium transition-colors ${
+                  className={`relative px-3 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-comico tracking-wide transition-colors rounded-[2px] whitespace-nowrap ${
                     isActive
-                      ? "text-[#2548D9] font-semibold"
-                      : "text-[#444444] hover:text-[#171717]"
+                      ? "text-[#050505]"
+                      : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navIndicator"
-                      className="absolute inset-0 rounded-full bg-[#365CF5]/10 border border-[#365CF5]/25 z-0"
+                      className="absolute inset-0 rounded-[2px] bg-white z-0"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -167,16 +159,17 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* Right Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="hidden sm:flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E7E5E0] text-xs font-mono text-[#555555] hover:text-[#171717] hover:border-[#365CF5]/40 shadow-xs transition-colors"
+              className="hidden md:flex min-h-[38px] items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-xs font-terminal text-zinc-300 hover:text-white hover:border-white transition-colors"
               aria-label="Open command palette (⌘K)"
-              title="Search commands (Ctrl+K / Cmd+K)"
+              title="Quick jump (Ctrl+K / Cmd+K)"
             >
-              <Search aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
-              <kbd aria-hidden="true" className="px-1.5 py-0.5 rounded bg-[#FAF9F6] border border-[#E7E5E0] text-[11px] text-[#5C5B56]">
+              <Search aria-hidden="true" className="w-3.5 h-3.5 text-white" />
+              <kbd aria-hidden="true" className="px-1.5 py-0.5 bg-[#050505] border border-zinc-800 text-[10px] text-zinc-400">
                 ⌘K
               </kbd>
             </button>
@@ -184,37 +177,36 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
             <button
               type="button"
               onClick={() => setResumeModalOpen(true)}
-              title="Download Resume"
-              className="flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E7E5E0] text-xs font-mono font-medium text-[#171717] hover:bg-[#F7F6F2] hover:border-[#D5D3CC] transition-colors shadow-xs"
+              title="Resume PDF"
+              className="hidden sm:flex min-h-[38px] items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-[11px] font-mono uppercase tracking-wider font-medium text-white hover:bg-zinc-900 hover:border-white transition-colors"
             >
-              <FileDown aria-hidden="true" className="w-3 h-3 text-[#365CF5]" />
-              <span className="sr-only">Download </span>
-              <span className="sm:hidden">CV<span className="sr-only"> Resume</span></span>
-              <span className="hidden sm:block">Resume</span>
+              <FileDown aria-hidden="true" className="w-3.5 h-3.5 text-zinc-300" />
+              <span>Resume</span>
             </button>
 
             <MagneticButton
               as="a"
               href="/#contact"
-              strength={0.25}
-              className="flex min-h-[44px] px-4 py-1.5 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold tracking-wide shadow-xs transition-colors items-center gap-1.5 group"
+              strength={0.15}
+              className="flex min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-comico tracking-wide transition-colors items-center gap-1.5 whitespace-nowrap"
             >
               <span>Contact</span>
-              <ArrowRight aria-hidden="true" className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 hidden sm:inline" />
             </MagneticButton>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg bg-white border border-[#E7E5E0] text-[#171717] lg:hidden hover:bg-[#F7F6F2] transition-colors shadow-xs"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-white lg:hidden hover:border-white transition-colors"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X aria-hidden="true" className="w-6 h-6" /> : <Menu aria-hidden="true" className="w-6 h-6" />}
+              {mobileMenuOpen ? <X aria-hidden="true" className="w-5 h-5" /> : <Menu aria-hidden="true" className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
+        {/* Mobile Menu Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -222,18 +214,18 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: "easeInOut" }}
-              className="lg:hidden mt-3 p-4 rounded-2xl bg-white border border-[#E7E5E0] shadow-lg overflow-hidden"
+              className="lg:hidden border-t border-zinc-800 bg-[#050505] overflow-hidden"
             >
-              <div className="flex flex-col space-y-1.5">
+              <div className="max-w-[1280px] mx-auto px-4 py-3 flex flex-col space-y-1">
                 {navLinks.map((link) => (
                   <a
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-mono font-medium text-[#171717] hover:bg-[#365CF5]/10 hover:text-[#2548D9] transition-colors flex items-center justify-between"
+                    className="min-h-[44px] px-3 py-2 text-sm font-comico tracking-wide text-white hover:bg-white hover:text-[#050505] transition-colors flex items-center justify-between rounded-[2px]"
                   >
                     <span>{link.label}</span>
-                    <ArrowRight aria-hidden="true" className="w-4 h-4 text-[#5C5B56]" />
+                    <ArrowRight aria-hidden="true" className="w-4 h-4" />
                   </a>
                 ))}
 
@@ -243,33 +235,34 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
                     setMobileMenuOpen(false);
                     setCommandPaletteOpen(true);
                   }}
-                  className="min-h-[44px] px-3 py-2 rounded-lg text-sm font-mono font-medium text-[#171717] hover:bg-[#365CF5]/10 hover:text-[#2548D9] transition-colors flex items-center justify-between"
+                  className="min-h-[44px] px-3 py-2 text-xs font-mono uppercase tracking-wider font-medium text-zinc-300 hover:bg-white hover:text-[#050505] transition-colors flex items-center justify-between rounded-[2px]"
                 >
                   <span className="flex items-center gap-2">
-                    <Search aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                    <span>Quick Jump &amp; Search</span>
+                    <Search aria-hidden="true" className="w-4 h-4" />
+                    <span>Quick Search</span>
                   </span>
-                  <span aria-hidden="true" className="text-xs text-[#5C5B56]">⌘K</span>
+                  <span aria-hidden="true" className="text-xs font-terminal">⌘K</span>
                 </button>
 
-                <div className="pt-3 border-t border-[#E7E5E0] flex items-center justify-between gap-2">
+                <div className="pt-2.5 mt-1 border-t border-zinc-800 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
                       setResumeModalOpen(true);
                     }}
-                    className="min-h-[44px] flex-1 py-2 px-3 rounded-lg bg-[#FAF9F6] border border-[#E7E5E0] text-xs font-mono font-medium text-[#171717] flex items-center justify-center gap-1.5"
+                    className="min-h-[44px] flex-1 py-2 px-3 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-xs font-mono uppercase tracking-wider font-medium text-white flex items-center justify-center gap-1.5"
                   >
-                    <FileDown aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                    <span>View Resumes</span>
+                    <FileDown aria-hidden="true" className="w-4 h-4" />
+                    <span>Resume</span>
                   </button>
                   <a
-                    href="/#contact"
+                    href="/security"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="min-h-[44px] flex-1 py-2 px-3 rounded-lg bg-[#365CF5] text-white text-xs font-mono font-semibold flex items-center justify-center gap-1.5"
+                    className="min-h-[44px] flex-1 py-2 px-3 rounded-[2px] bg-white text-[#050505] text-xs font-mono uppercase tracking-wider font-bold flex items-center justify-center gap-1.5"
                   >
-                    <span>Get in Touch</span>
+                    <Shield aria-hidden="true" className="w-4 h-4" />
+                    <span>Posture</span>
                   </a>
                 </div>
               </div>

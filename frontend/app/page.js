@@ -1,10 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import InteractiveTerminal from "@/components/InteractiveTerminal";
 import Projects from "@/components/Projects";
-import SecurityArchitecture from "@/components/SecurityArchitecture";
+import Skills from "@/components/Skills";
+import About from "@/components/About";
 import SecurityWriting from "@/components/SecurityWriting";
 import Experience from "@/components/Experience";
 import Services from "@/components/Services";
@@ -13,9 +11,9 @@ import Footer from "@/components/Footer";
 import { fetchPortfolio, fetchBlogPosts } from "@/lib/api";
 
 export const metadata = {
-  title: "Chinmaya Kumar Mishra | Full-Stack Developer & AppSec",
+  title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
   description:
-    "Portfolio of Chinmaya Kumar Mishra — Full-Stack Developer building web applications and backend APIs with a focus on application security and AI tools.",
+    "Portfolio of Chinmaya Kumar Mishra — Application Security Engineer and Security Researcher focused on vulnerability analysis, API security, SAST workflows, and LLM security.",
   alternates: {
     canonical: "https://www.chinmayakumarmishra.sbs/",
   },
@@ -28,18 +26,16 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="min-h-dvh bg-transparent text-[#171717]">
+    <div className="min-h-dvh bg-transparent text-white overflow-x-clip">
       <Navbar personalInfo={portfolio.personalInfo} />
       <main className="relative">
         <Hero personalInfo={portfolio.personalInfo} />
+        <Projects projects={portfolio.projects} />
+        <Skills expertiseAreas={portfolio.expertiseAreas} />
         <About
           personalInfo={portfolio.personalInfo}
           education={portfolio.education}
         />
-        <Skills expertiseAreas={portfolio.expertiseAreas} />
-        <InteractiveTerminal personalInfo={portfolio.personalInfo} />
-        <Projects projects={portfolio.projects} />
-        <SecurityArchitecture />
         <SecurityWriting posts={blogPosts} />
         <Experience experiences={portfolio.experiences} />
         <Services

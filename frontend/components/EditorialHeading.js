@@ -1,14 +1,13 @@
 /**
- * Hydration-safe word-mask heading component for GSAP staggered typography reveals.
- * Renders an accessible `sr-only` string for screen readers & SEO, while splitting
- * visual words into masked overflow spans (`[data-gsap-word]`) for ScrollTrigger.
+ * Hydration-safe word-mask heading component pairing geometric display (Syne)
+ * with stylish italic serif contrast (Bodoni Moda) on highlight words.
  */
 export default function EditorialHeading({
   as: Tag = "h2",
   text,
   className = "",
   highlightWord = "",
-  highlightClassName = "text-[#365CF5]",
+  highlightClassName = "text-zinc-300",
 }) {
   const words = String(text || "").trim().split(/\s+/);
 

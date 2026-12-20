@@ -3,7 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { Cookie, ShieldCheck, Lock, ChevronLeft, Settings2, CheckCircle2 } from "lucide-react";
+import { Cookie, Lock, ChevronLeft, Settings2 } from "lucide-react";
 
 export default function CookiesPage() {
   const triggerCookieModal = () => {
@@ -13,147 +13,105 @@ export default function CookiesPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-transparent text-[#171717] selection:bg-[#365CF5]/15 selection:text-[#171717]">
+    <div className="min-h-dvh bg-transparent text-white selection:bg-white/25 selection:text-white">
       <Navbar />
 
-      <main className="pt-28 pb-20 md:pt-36 md:pb-28">
+      <main className="pt-28 pb-20 md:pt-32 md:pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-
-          {/* Breadcrumb Navigation */}
-          <div className="mb-8">
+          <div className="mb-10">
             <Link
               href="/"
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono text-[#555555] hover:text-[#2548D9] transition-colors mb-4 group"
+              className="min-h-[42px] inline-flex items-center gap-1.5 text-xs font-terminal text-zinc-400 hover:text-white transition-colors mb-4 group"
             >
-              <ChevronLeft aria-hidden="true" className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
+              <ChevronLeft aria-hidden="true" className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
               <span>Back to Portfolio</span>
             </Link>
 
-            <div className="flex items-center gap-2 text-[#444444] font-mono text-xs font-bold uppercase tracking-widest mb-3">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#365CF5]" />
-              <span>Cookie Policy &amp; Consent Governance</span>
-            </div>
-
-            <h1 className="heading-optical text-3xl sm:text-5xl font-bold text-[#171717] tracking-tight font-sans mb-4">
+            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-4">
               Cookie &amp; Tracking Policy
             </h1>
 
-            <p className="text-[#555555] text-base sm:text-lg leading-relaxed font-sans max-w-[68ch]">
-              This document explains how this website uses cookies and browser storage for basic application preferences, session protection, and visitor privacy.
+            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
+              How this website uses essential cookies and storage for session security.
             </p>
           </div>
 
-          <div className="space-y-8">
-
-            {/* Quick Manage Banner */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-6">
+            <div className="p-6 sm:p-7 rounded-xl bg-[#111114] border border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-bold text-[#171717] font-sans">
-                  Manage Cookie Consent Preferences
+                <h2 className="text-base font-normal text-white font-comico tracking-wide">
+                  Manage Cookie Preferences
                 </h2>
-                <p className="text-xs text-[#555555] font-sans mt-0.5">
-                  You can change your consent preferences or withdraw consent at any time.
+                <p className="text-xs text-zinc-400 font-sans mt-0.5">
+                  Update or withdraw optional consent anytime.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={triggerCookieModal}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#365CF5] hover:bg-[#2548D9] text-white text-xs font-mono font-semibold transition-colors flex items-center gap-2 shadow-xs shrink-0"
+                className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors flex items-center gap-2 shrink-0"
               >
-                <Settings2 aria-hidden="true" className="w-3 h-3" />
-                <span>Open Preferences</span>
+                <Settings2 aria-hidden="true" className="w-3.5 h-3.5" />
+                <span>Preferences</span>
               </button>
             </div>
 
-            {/* Categories Breakdown */}
-            <div className="space-y-6">
-
-              {/* 1. Essential Cookies */}
-              <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E7E5E0]">
-                  <div className="flex items-center gap-2">
-                    <Lock aria-hidden="true" className="w-4 h-4 text-[#365CF5]" />
-                    <h3 className="text-sm font-bold font-mono text-[#171717] uppercase">
-                      1. Strictly Necessary &amp; Security Cookies
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
-                    Required
-                  </span>
+            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+                <div className="flex items-center gap-2">
+                  <Lock aria-hidden="true" className="w-4 h-4 text-white" />
+                  <h3 className="text-sm font-bold font-terminal text-white uppercase">
+                    1. Strictly Necessary Cookies
+                  </h3>
                 </div>
-
-                <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed mb-4 max-w-[68ch]">
-                  Essential cookies are technically required for the operation of the website and cannot be deactivated without preventing basic functionality.
-                </p>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left font-mono text-xs">
-                    <thead>
-                      <tr className="border-b border-[#E7E5E0] text-[#5C5B56]">
-                        <th className="pb-2 font-semibold">Cookie Identifier</th>
-                        <th className="pb-2 font-semibold">Purpose</th>
-                        <th className="pb-2 font-semibold text-right">Lifespan</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E7E5E0]">
-                      <tr>
-                        <td className="py-2.5 font-bold text-[#171717]">resume_session</td>
-                        <td className="py-2.5 text-[#555555]">Authorizes preview and download of candidate CV after successful OTP verification. (HttpOnly, Secure)</td>
-                        <td className="py-2.5 text-right text-[#171717]">20 minutes</td>
-                      </tr>
-                      <tr>
-                        <td className="py-2.5 font-bold text-[#171717]">chinmaya_cookie_consent_v1</td>
-                        <td className="py-2.5 text-[#555555]">Persists your chosen cookie consent preferences in client storage so you aren&apos;t reprompted.</td>
-                        <td className="py-2.5 text-right text-[#171717]">1 year</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                <span className="text-[11px] font-terminal font-bold uppercase text-white bg-zinc-900 px-2.5 py-0.5 rounded border border-zinc-700">
+                  Required
+                </span>
               </div>
 
-              {/* 2. Optional Analytics Cookies */}
-              <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E7E5E0]">
-                  <div className="flex items-center gap-2">
-                    <Cookie aria-hidden="true" className="w-4 h-4 text-[#5C5B56]" />
-                    <h3 className="text-sm font-bold font-mono text-[#171717] uppercase">
-                      2. Optional Analytics &amp; Performance Cookies
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold uppercase text-[#555555] bg-[#FAF9F6] px-2.5 py-0.5 rounded border border-[#E7E5E0]">
-                    Optional (Disabled by Default)
-                  </span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed max-w-[68ch]">
-                  These cookies help measure anonymous aggregate site visits and page responsiveness. They are disabled until you explicitly opt in via the Cookie Consent banner or preferences dialog.
-                </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left font-terminal text-xs">
+                  <thead>
+                    <tr className="border-b border-zinc-800 text-zinc-400">
+                      <th className="pb-2 font-semibold pr-4">Identifier</th>
+                      <th className="pb-2 font-semibold pr-4">Purpose</th>
+                      <th className="pb-2 font-semibold text-right">Lifespan</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800">
+                    <tr>
+                      <td className="py-3 font-bold text-white pr-4">resume_session</td>
+                      <td className="py-3 text-zinc-300 pr-4">Authorizes protected document access (HttpOnly, Secure).</td>
+                      <td className="py-3 text-right text-white whitespace-nowrap">20 minutes</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 font-bold text-white pr-4">chinmaya_cookie_consent_v1</td>
+                      <td className="py-3 text-zinc-300 pr-4">Stores consent preferences locally.</td>
+                      <td className="py-3 text-right text-white whitespace-nowrap">1 year</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-
-              {/* 3. Marketing Cookies */}
-              <div className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E7E5E0] shadow-xs">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E7E5E0]">
-                  <div className="flex items-center gap-2">
-                    <Cookie aria-hidden="true" className="w-4 h-4 text-[#5C5B56]" />
-                    <h3 className="text-sm font-bold font-mono text-[#171717] uppercase">
-                      3. Third-Party Advertising &amp; Marketing
-                    </h3>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold uppercase text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded border border-rose-200">
-                    None Used
-                  </span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-[#555555] font-sans leading-relaxed max-w-[68ch]">
-                  We do not embed third-party advertising networks, cross-site trackers, or commercial marketing pixels on this website.
-                </p>
-              </div>
-
             </div>
 
+            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+                <div className="flex items-center gap-2">
+                  <Cookie aria-hidden="true" className="w-4 h-4 text-zinc-400" />
+                  <h3 className="text-sm font-bold font-terminal text-white uppercase">
+                    2. Optional Analytics &amp; Advertising
+                  </h3>
+                </div>
+                <span className="text-[11px] font-terminal uppercase text-zinc-400 bg-[#09090B] px-2.5 py-0.5 rounded border border-zinc-800">
+                  Off by Default
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                No third-party ad networks or tracking pixels are embedded. Optional telemetry stays disabled unless enabled.
+              </p>
+            </div>
           </div>
-
         </div>
       </main>
 

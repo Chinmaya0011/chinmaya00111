@@ -5,10 +5,6 @@ import { useEffect, useRef } from "react";
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/**
- * Shared accessible modal wrapper providing Escape dismissal, body scroll lock,
- * ARIA dialog attributes, focus trapping, and focus restoration on close.
- */
 export default function AccessibleModal({
   isOpen,
   onClose,
@@ -91,7 +87,7 @@ export default function AccessibleModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex ${alignClass} p-4 bg-black/60 backdrop-blur-sm`}
+      className={`fixed inset-0 z-50 flex ${alignClass} p-4 bg-[#05070A]/80 backdrop-blur-sm`}
       onClick={onClose}
     >
       <div
