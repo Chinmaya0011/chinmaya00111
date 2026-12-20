@@ -108,12 +108,12 @@ const nextConfig = {
       },
       {
         source: "/resume.pdf",
-        destination: "/api/resume/download?variant=appsec",
+        destination: "/api/resume/download",
         permanent: false,
       },
       {
         source: "/CV.pdf",
-        destination: "/api/resume/download?variant=appsec",
+        destination: "/api/resume/download",
         permanent: false,
       },
     ];

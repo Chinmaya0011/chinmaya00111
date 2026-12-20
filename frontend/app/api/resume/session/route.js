@@ -17,10 +17,20 @@ export async function GET(request) {
   const result = validateResumeAccessSession(token);
 
   if (!result.valid) {
-    return NextResponse.json(
+    const expiredRes = NextResponse.json(
       { authenticated: false, reason: result.reason },
-      { status: 200 }
+      { status: 200, headers: { "Cache-Control": "no-store" } }
     );
+    expiredRes.cookies.set({
+      name: "resume_session",
+      value: "",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+      maxAge: 0,
+    });
+    return expiredRes;
   }
 
   return NextResponse.json(
@@ -29,7 +39,7 @@ export async function GET(request) {
       expiresAt: result.session.expiresAt,
       emailMasked: maskEmail(result.session.emailNormalized)
     },
-    { status: 200 }
+    { status: 200, headers: { "Cache-Control": "no-store" } }
   );
 }
 

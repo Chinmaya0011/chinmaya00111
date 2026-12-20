@@ -11,6 +11,9 @@ import {
   createResumeAccessSession, 
   validateResumeAccessSession, 
   revokeResumeAccessSession,
+  issueOneTimeResumeToken,
+  consumeOneTimeResumeToken,
+  ACCESS_SESSION_TTL_MS,
   checkRateLimit,
   sanitizeText,
   saveProjectInquiry,
@@ -98,6 +101,7 @@ async function runSecurityTests() {
 
   // TEST SUITE 4: Session Issuance, Expiry & Immediate Revocation
   console.log("\nTest Suite 4: Cryptographic Session Issuance & Revocation");
+  assert(ACCESS_SESSION_TTL_MS === 5 * 60 * 1000, "Verified session TTL configured strictly to 5 minutes");
   const session = createResumeAccessSession("tx_123", testEmail);
   assert(session.sessionToken && session.sessionToken.length === 64, "Session token generated with 64-char hex cryptographically random entropy");
 
@@ -115,6 +119,45 @@ async function runSecurityTests() {
 
   const postRevokeCheck = validateResumeAccessSession(session.sessionToken);
   assert(!postRevokeCheck.valid && postRevokeCheck.reason.includes("revoked"), "Revoked session immediately denied access");
+
+  // Single-use cryptographic one-time resume token tests
+  const otSession = createResumeAccessSession("tx_456", testEmail);
+  const otCheck = validateResumeAccessSession(otSession.sessionToken);
+  const oneTime = issueOneTimeResumeToken({
+    sessionId: otCheck.session.id,
+    emailNormalized: testEmail,
+    variant: "ai-appsec",
+    action: "preview"
+  });
+  assert(oneTime.token && /^[a-f0-9]{64}$/.test(oneTime.token), "One-time URL token generated with 64-char CSPRNG hex");
+
+  const wrongAction = consumeOneTimeResumeToken({
+    token: oneTime.token,
+    sessionId: otCheck.session.id,
+    action: "download"
+  });
+  assert(!wrongAction.valid, "One-time token rejects mismatched action endpoint");
+
+  const wrongSession = consumeOneTimeResumeToken({
+    token: oneTime.token,
+    sessionId: "different-session-id",
+    action: "preview"
+  });
+  assert(!wrongSession.valid, "One-time token rejects hijacked or mismatched session binding");
+
+  const firstUse = consumeOneTimeResumeToken({
+    token: oneTime.token,
+    sessionId: otCheck.session.id,
+    action: "preview"
+  });
+  assert(firstUse.valid && firstUse.variant === "ai-appsec", "One-time token succeeds on exact first single use");
+
+  const replayUse = consumeOneTimeResumeToken({
+    token: oneTime.token,
+    sessionId: otCheck.session.id,
+    action: "preview"
+  });
+  assert(!replayUse.valid, "One-time token burns atomically and blocks replay attack");
 
   // TEST SUITE 5: Protected File Storage & Path Traversal Prevention
   console.log("\nTest Suite 5: Protected File Storage & Direct Object Reference Prevention");

@@ -116,7 +116,7 @@ export async function POST(request) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
-    maxAge: 20 * 60,
+    maxAge: 5 * 60, // Automatic 5-minute expiry
   });
 
   return response;

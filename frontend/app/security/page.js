@@ -27,8 +27,8 @@ export default function SecurityPage() {
       icon: KeyRound,
       items: [
         {
-          name: "Email OTP-Gated Resume & Contact Channels",
-          desc: "Private PDFs live outside web root in private/resumes/ and direct email, WhatsApp, and phone details unlock only after Nodemailer email OTP verification.",
+          name: "Single-Use CSPRNG Resume Links",
+          desc: "Private PDFs live outside web root in private/resumes/ and require an active OTP session plus a 64-char single-use token issued via /api/resume/grant that burns on first read.",
         },
         {
           name: "Validated Inquiry Endpoint",
@@ -86,7 +86,7 @@ export default function SecurityPage() {
         },
         {
           name: "IP & Email Masking",
-          desc: "Audit logs anonymize client IP prefixes and expire within 20-minute session windows.",
+          desc: "Audit logs anonymize client IP prefixes and verified sessions expire automatically after 5 minutes.",
         },
         {
           name: "Zero Tracking by Default",

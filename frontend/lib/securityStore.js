@@ -64,6 +64,7 @@ const { otpSecret: OTP_SECRET, sessionSecret: SESSION_SECRET } = resolveServerSe
 // In-memory data structures
 const verifications = new Map();
 const sessions = new Map();
+const oneTimeTokens = new Map();
 const rateLimits = new Map();
 
 // Load persisted state if exists
@@ -89,6 +90,14 @@ function loadState() {
           }
         }
       }
+
+      if (Array.isArray(data.oneTimeTokens)) {
+        for (const item of data.oneTimeTokens) {
+          if (item.expiresAt > now && !item.consumedAt) {
+            oneTimeTokens.set(item.tokenHash, item);
+          }
+        }
+      }
     }
   } catch (err) {
     // Ignore corrupt store file and start fresh
@@ -109,7 +118,16 @@ function saveState() {
       if (s.expiresAt > now && !s.revokedAt) sessionsArr.push(s);
     }
 
-    const payload = JSON.stringify({ verifications: verificationsArr, sessions: sessionsArr }, null, 2);
+    const tokensArr = [];
+    for (const t of oneTimeTokens.values()) {
+      if (t.expiresAt > now && !t.consumedAt) tokensArr.push(t);
+    }
+
+    const payload = JSON.stringify(
+      { verifications: verificationsArr, sessions: sessionsArr, oneTimeTokens: tokensArr },
+      null,
+      2
+    );
     fs.writeFileSync(STORE_FILE, payload, "utf-8");
   } catch (err) {
     // Silently continue if filesystem write is restricted
@@ -128,6 +146,9 @@ if (typeof setInterval !== "undefined") {
     }
     for (const [hash, item] of sessions.entries()) {
       if (item.expiresAt <= now || item.revokedAt) sessions.delete(hash);
+    }
+    for (const [hash, item] of oneTimeTokens.entries()) {
+      if (item.expiresAt <= now || item.consumedAt) oneTimeTokens.delete(hash);
     }
     for (const [key, item] of rateLimits.entries()) {
       if (item.resetAt <= now) rateLimits.delete(key);
@@ -393,14 +414,16 @@ export function verifyOtpForTransaction(transactionId, inputOtp) {
   return { success: true, email: transaction.emailNormalized };
 }
 
+export const ACCESS_SESSION_TTL_MS = 5 * 60 * 1000; // 5 minutes validity
+
 /**
- * Creates an authorized resume access session.
+ * Creates an authorized access session (valid for 5 minutes).
  */
 export function createResumeAccessSession(verificationId, email) {
   const sessionToken = generateSessionToken();
   const tokenHash = hashSessionToken(sessionToken);
   const now = Date.now();
-  const expiresAt = now + 20 * 60 * 1000; // 20 minutes validity
+  const expiresAt = now + ACCESS_SESSION_TTL_MS;
 
   const session = {
     id: crypto.randomBytes(12).toString("hex"),
@@ -456,10 +479,96 @@ export function revokeResumeAccessSession(sessionToken) {
   const session = sessions.get(tokenHash);
   if (session) {
     session.revokedAt = Date.now();
+    for (const [tHash, tEntry] of oneTimeTokens.entries()) {
+      if (tEntry.sessionId === session.id) {
+        oneTimeTokens.delete(tHash);
+      }
+    }
     saveState();
     return true;
   }
   return false;
+}
+
+/**
+ * Issues a single-use, 90-second cryptographically random URL token
+ * bound to an active verified session, variant, and action ("preview" | "download").
+ */
+export function issueOneTimeResumeToken({ sessionId, emailNormalized, variant, action }) {
+  const token = crypto.randomBytes(32).toString("hex");
+  const tokenHash = hashSessionToken(token);
+  const now = Date.now();
+  const expiresAt = now + 90 * 1000;
+
+  // Invalidate any older unused token for the exact same session & action
+  for (const [existingHash, entry] of oneTimeTokens.entries()) {
+    if (entry.sessionId === sessionId && entry.action === action) {
+      oneTimeTokens.delete(existingHash);
+    }
+  }
+
+  oneTimeTokens.set(tokenHash, {
+    tokenHash,
+    sessionId,
+    emailNormalized: normalizeEmail(emailNormalized),
+    variant,
+    action,
+    createdAt: now,
+    expiresAt,
+    consumedAt: null,
+  });
+
+  saveState();
+  return { token, expiresAt };
+}
+
+/**
+ * Consumes a single-use resume URL token atomically (burns it on first read).
+ * Prevents URL sharing, bookmarking, or replay attacks.
+ */
+export function consumeOneTimeResumeToken({ token, sessionId, action }) {
+  if (!token || typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token.trim())) {
+    return { valid: false, reason: "Missing or invalid one-time access token." };
+  }
+
+  const tokenHash = hashSessionToken(token.trim());
+  const entry = oneTimeTokens.get(tokenHash);
+
+  if (!entry) {
+    return { valid: false, reason: "One-time token already used, expired, or invalid." };
+  }
+
+  const now = Date.now();
+  if (entry.consumedAt) {
+    oneTimeTokens.delete(tokenHash);
+    saveState();
+    return { valid: false, reason: "One-time token has already been consumed." };
+  }
+
+  if (now > entry.expiresAt) {
+    oneTimeTokens.delete(tokenHash);
+    saveState();
+    return { valid: false, reason: "One-time token has expired." };
+  }
+
+  if (entry.sessionId !== sessionId) {
+    return { valid: false, reason: "Token is not bound to this verified session." };
+  }
+
+  if (entry.action !== action) {
+    return { valid: false, reason: "Token is not valid for this endpoint action." };
+  }
+
+  // Burn immediately so no concurrent or subsequent request can reuse this token
+  entry.consumedAt = now;
+  oneTimeTokens.delete(tokenHash);
+  saveState();
+
+  return {
+    valid: true,
+    variant: entry.variant,
+    emailNormalized: entry.emailNormalized,
+  };
 }
 
 // -----------------------------------------------------------------------------

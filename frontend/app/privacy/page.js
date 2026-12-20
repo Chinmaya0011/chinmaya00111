@@ -69,7 +69,7 @@ export default function PrivacyPage() {
                 <span>3. Retention</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
-                OTP codes expire in 5 minutes (HMAC-SHA256 hashed); HttpOnly access sessions expire in 20 minutes; rate-limit records purge every 24 hours.
+                OTP codes and verified access sessions expire automatically in 5 minutes (HttpOnly cookie + local expiry metadata); rate-limit records purge every 24 hours.
               </p>
             </div>
 

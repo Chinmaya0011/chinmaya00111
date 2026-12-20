@@ -23,6 +23,12 @@ import EditorialHeading from "./EditorialHeading";
 import EmailVerificationGate from "./EmailVerificationGate";
 import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
+import {
+  saveClientAccessSession,
+  readClientAccessSession,
+  clearClientAccessSession,
+  formatRemainingTime,
+} from "@/lib/accessSessionClient";
 
 const TOPICS = [
   "Application Security / Code Audit",
@@ -43,6 +49,8 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   const [showGate, setShowGate] = useState(false);
   const [unlockedContact, setUnlockedContact] = useState(null);
   const [verifiedEmailMasked, setVerifiedEmailMasked] = useState(null);
+  const [sessionExpiresAt, setSessionExpiresAt] = useState(null);
+  const [remainingText, setRemainingText] = useState("05:00");
 
   const [formState, setFormState] = useState({
     name: "",
@@ -56,30 +64,43 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   const [formError, setFormError] = useState(null);
 
   const fetchProtectedContacts = useCallback(async () => {
+    readClientAccessSession(); // Clear expired localStorage metadata if past 5-min window
     try {
       const res = await fetch("/api/contact/reveal", { cache: "no-store" });
       if (!res.ok) {
+        clearClientAccessSession();
         setUnlockedContact(null);
         setVerifiedEmailMasked(null);
+        setSessionExpiresAt(null);
         return;
       }
       const data = await res.json();
       if (data?.authenticated && data?.contact) {
+        if (data.expiresAt) {
+          saveClientAccessSession({
+            expiresAt: data.expiresAt,
+            emailMasked: data.emailMasked,
+          });
+          setSessionExpiresAt(data.expiresAt);
+          setRemainingText(formatRemainingTime(data.expiresAt));
+        }
         setUnlockedContact(data.contact);
         setVerifiedEmailMasked(data.emailMasked || null);
         setShowGate(false);
       }
     } catch {
       setUnlockedContact(null);
+      setSessionExpiresAt(null);
     }
   }, []);
 
   useEffect(() => {
     fetchProtectedContacts();
     const handleSessionUpdate = (e) => {
-      if (e?.detail?.revoked) {
+      if (e?.detail?.revoked || e?.detail?.expired) {
         setUnlockedContact(null);
         setVerifiedEmailMasked(null);
+        setSessionExpiresAt(null);
       } else {
         fetchProtectedContacts();
       }
@@ -87,6 +108,31 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     window.addEventListener("accessSessionUpdated", handleSessionUpdate);
     return () => window.removeEventListener("accessSessionUpdated", handleSessionUpdate);
   }, [fetchProtectedContacts]);
+
+  useEffect(() => {
+    if (!unlockedContact || !sessionExpiresAt) return;
+    setRemainingText(formatRemainingTime(sessionExpiresAt));
+
+    const timer = window.setInterval(async () => {
+      if (Date.now() >= sessionExpiresAt) {
+        window.clearInterval(timer);
+        clearClientAccessSession();
+        try {
+          await fetch("/api/resume/session", { method: "DELETE" });
+        } catch {
+          // Ignore network errors
+        }
+        setUnlockedContact(null);
+        setVerifiedEmailMasked(null);
+        setSessionExpiresAt(null);
+        window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: { expired: true } }));
+      } else {
+        setRemainingText(formatRemainingTime(sessionExpiresAt));
+      }
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [unlockedContact, sessionExpiresAt]);
 
   useEffect(() => {
     const applyTopic = (topic) => {
@@ -122,6 +168,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   };
 
   const handleLockContact = async () => {
+    clearClientAccessSession();
     try {
       await fetch("/api/resume/session", { method: "DELETE" });
     } catch {
@@ -129,6 +176,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     }
     setUnlockedContact(null);
     setVerifiedEmailMasked(null);
+    setSessionExpiresAt(null);
     window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: { revoked: true } }));
   };
 
@@ -248,8 +296,9 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                   </div>
                 ) : (
                   <div className="mb-6 space-y-4">
-                    <div className="px-3 py-1.5 rounded-[2px] bg-[#050505] border border-zinc-800 text-[11px] font-terminal text-zinc-300">
-                      Unlocked for {verifiedEmailMasked || "verified visitor"}
+                    <div className="px-3 py-1.5 rounded-[2px] bg-[#050505] border border-zinc-800 text-[11px] font-terminal text-zinc-300 flex items-center justify-between gap-2">
+                      <span>Unlocked for {verifiedEmailMasked || "verified visitor"}</span>
+                      <span className="text-white">{remainingText}</span>
                     </div>
 
                     {unlockedContact.email ? (

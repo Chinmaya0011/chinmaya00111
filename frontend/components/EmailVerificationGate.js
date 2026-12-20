@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Mail, Lock, ShieldCheck, ArrowRight, RotateCcw, Loader2, AlertCircle } from "lucide-react";
+import { saveClientAccessSession } from "@/lib/accessSessionClient";
 
 /**
  * Reusable Email OTP verification gate backed by /api/resume/request-otp & /api/resume/verify-otp.
@@ -88,6 +89,11 @@ export default function EmailVerificationGate({
         setError(data.error || "Verification failed.");
         return;
       }
+
+      saveClientAccessSession({
+        expiresAt: data.expiresAt,
+        emailMasked: data.emailMasked,
+      });
 
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: data }));

@@ -82,8 +82,8 @@ export default function CookiesPage() {
                   <tbody className="divide-y divide-zinc-800">
                     <tr>
                       <td className="py-3 font-bold text-white pr-4">resume_session</td>
-                      <td className="py-3 text-zinc-300 pr-4">Authorizes protected document access (HttpOnly, Secure).</td>
-                      <td className="py-3 text-right text-white whitespace-nowrap">20 minutes</td>
+                      <td className="py-3 text-zinc-300 pr-4">Authorizes protected resume &amp; contact access (HttpOnly, Secure).</td>
+                      <td className="py-3 text-right text-white whitespace-nowrap">5 minutes</td>
                     </tr>
                     <tr>
                       <td className="py-3 font-bold text-white pr-4">chinmaya_cookie_consent_v1</td>
