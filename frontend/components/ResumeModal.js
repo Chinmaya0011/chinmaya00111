@@ -35,7 +35,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         <span>RESUME // PDF</span>
       </div>
 
-      <h2 id="resume-modal-title" className="text-xl font-normal text-white tracking-wide mb-4 font-comico pr-10">
+      <h2 id="resume-modal-title" className="text-xl font-semibold text-white tracking-wide mb-4 font-array pr-10">
         Download Resume
       </h2>
 

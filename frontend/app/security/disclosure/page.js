@@ -28,8 +28,8 @@ export default function DisclosurePage() {
               <span>Back to Security Posture</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-4">
-              Vulnerability Disclosure Policy
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
+              Vulnerability <span className="font-aktura font-normal tracking-normal text-zinc-200">Disclosure</span> Policy
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
@@ -39,7 +39,7 @@ export default function DisclosurePage() {
 
           <div className="space-y-6">
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg sm:text-xl font-normal text-white font-comico tracking-wide mb-4 flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
                 <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>In-Scope Assets</span>
               </h2>
@@ -73,7 +73,7 @@ export default function DisclosurePage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg sm:text-xl font-normal text-white font-comico tracking-wide mb-4 flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
                 <Mail aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>Reporting Channel</span>
               </h2>
@@ -99,7 +99,7 @@ export default function DisclosurePage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg sm:text-xl font-normal text-white font-comico tracking-wide mb-4 flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
                 <Lock aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>Safe Harbor</span>
               </h2>

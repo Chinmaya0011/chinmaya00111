@@ -27,8 +27,8 @@ export default function CookiesPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-4">
-              Cookie &amp; Tracking Policy
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
+              Cookie &amp; <span className="font-aktura font-normal tracking-normal text-zinc-200">Tracking</span> Policy
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
@@ -39,7 +39,7 @@ export default function CookiesPage() {
           <div className="space-y-6">
             <div className="p-6 sm:p-7 rounded-xl bg-[#111114] border border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-normal text-white font-comico tracking-wide">
+                <h2 className="text-base font-semibold text-white font-array tracking-wide">
                   Manage Cookie Preferences
                 </h2>
                 <p className="text-xs text-zinc-400 font-sans mt-0.5">

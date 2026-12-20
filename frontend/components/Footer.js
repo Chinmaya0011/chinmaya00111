@@ -51,7 +51,7 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                   className="w-full h-full object-cover object-top grayscale contrast-125"
                 />
               </div>
-              <span className="font-comico font-normal text-base text-white tracking-wide">
+              <span className="font-aktura font-normal text-lg text-white tracking-wide">
                 {info.name}
               </span>
             </div>

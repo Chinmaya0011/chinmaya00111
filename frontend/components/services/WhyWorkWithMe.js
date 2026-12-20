@@ -29,7 +29,7 @@ export default function WhyWorkWithMe() {
           <EditorialHeading
             as="h2"
             text="Principles"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -45,7 +45,7 @@ export default function WhyWorkWithMe() {
                 <div className="w-9 h-9 rounded-lg bg-zinc-900 text-white border border-zinc-700 flex items-center justify-center mb-3.5">
                   <Icon aria-hidden="true" className="w-4 h-4" />
                 </div>
-                <h3 className="text-base font-normal text-white font-comico tracking-wide mb-1">
+                <h3 className="text-base font-semibold text-white font-array tracking-wide mb-1">
                   {item.title}
                 </h3>
                 <span className="text-xs font-terminal text-zinc-400">{item.tag}</span>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="w-12 h-12 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 flex items-center justify-center text-white mb-4">
         <ShieldAlert aria-hidden="true" className="w-6 h-6" />
       </div>
-      <h1 className="text-4xl font-normal text-white mb-2 font-comico tracking-wide">404</h1>
+      <h1 className="text-4xl font-semibold text-white mb-2 font-array tracking-wide">404</h1>
       <p className="text-sm text-zinc-400 mb-6 text-center max-w-sm font-sans">
         Endpoint not found.
       </p>

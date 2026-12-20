@@ -118,8 +118,8 @@ export default async function BlogsPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-3">
-              Security Advisories
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-3">
+              Security <span className="font-aktura font-normal tracking-normal text-zinc-200">Advisories</span>
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base max-w-[56ch] leading-relaxed font-sans">
@@ -130,7 +130,7 @@ export default async function BlogsPage() {
           {(!blogPosts || blogPosts.length === 0) && (
             <div className="p-12 text-center border border-zinc-800 bg-[#111114] rounded-xl mb-12">
               <BookOpen aria-hidden="true" className="w-10 h-10 text-white mx-auto mb-3 opacity-70" />
-              <h2 className="text-lg font-normal text-white mb-1 font-comico tracking-wide">Security Articles</h2>
+              <h2 className="text-lg font-semibold text-white mb-1 font-array tracking-wide">Security Articles</h2>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto font-sans">
                 Articles are loaded from the API. Check back soon.
               </p>
@@ -163,7 +163,7 @@ export default async function BlogsPage() {
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-normal text-white tracking-wide leading-snug mb-3 font-comico">
+                <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-wide leading-snug mb-3 font-array">
                   <Link href={`/blogs/${featuredPost.slug}`} className="hover:text-zinc-300 transition-colors">
                     {featuredPost.title}
                   </Link>
@@ -241,7 +241,7 @@ export default async function BlogsPage() {
                         <span>{post.publishedAt}</span>
                       </div>
 
-                      <h4 className="text-xl font-normal text-white tracking-wide mb-2 leading-snug font-comico">
+                      <h4 className="text-xl font-semibold text-white tracking-wide mb-2 leading-snug font-array">
                         <Link href={`/blogs/${post.slug}`} className="hover:text-zinc-300 transition-colors">
                           {post.title}
                         </Link>
@@ -274,7 +274,7 @@ export default async function BlogsPage() {
                 <Terminal aria-hidden="true" className="w-4 h-4" />
                 <span>Application Security</span>
               </div>
-              <h3 className="text-lg font-normal text-white tracking-wide mb-1 font-comico">
+              <h3 className="text-lg font-semibold text-white tracking-wide mb-1 font-array">
                 Need an authorization review or security audit?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-xl font-sans">

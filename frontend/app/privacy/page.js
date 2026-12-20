@@ -28,8 +28,8 @@ export default function PrivacyPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-4">
-              Privacy Policy
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
+              Privacy <span className="font-aktura font-normal tracking-normal text-zinc-200">Policy</span>
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
           <div className="space-y-6">
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-normal text-white font-comico tracking-wide mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
                 <Lock aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>1. Data Collected</span>
               </h2>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-normal text-white font-comico tracking-wide mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
                 <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>2. Verification Purpose</span>
               </h2>
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-normal text-white font-comico tracking-wide mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
                 <Clock aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>3. Retention</span>
               </h2>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-normal text-white font-comico tracking-wide mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
                 <EyeOff aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>4. Zero Tracking</span>
               </h2>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-normal text-white font-comico tracking-wide mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
                 <Mail aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>5. Contact</span>
               </h2>

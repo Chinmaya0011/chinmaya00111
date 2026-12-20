@@ -27,7 +27,7 @@ export default function ProjectModal({ project, onClose }) {
             <span>SPEC // {project.number}</span>
           </div>
 
-          <h2 id="project-modal-title" className="text-xl md:text-2xl font-normal text-white tracking-wide mb-1 font-comico pr-10">
+          <h2 id="project-modal-title" className="text-xl md:text-2xl font-semibold text-white tracking-wide mb-1 font-array pr-10">
             {project.title}
           </h2>
 

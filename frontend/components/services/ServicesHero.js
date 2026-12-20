@@ -101,9 +101,9 @@ export default function ServicesHero({ onSelectService }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10">
           <div data-hero-left className="lg:col-span-7">
             <div data-hero-reveal>
-              <h1 className="heading-optical text-3xl sm:text-5xl lg:text-[3.5rem] font-normal text-white tracking-wide font-comico leading-[1.1] mb-4">
+              <h1 className="heading-optical text-3xl sm:text-5xl lg:text-[3.5rem] font-semibold text-white tracking-wide font-array leading-[1.1] mb-4">
                 Security Reviews &amp;{" "}
-                <span className="text-zinc-400">Resilient Systems.</span>
+                <span className="font-aktura font-normal tracking-normal text-zinc-200">Resilient Systems.</span>
               </h1>
 
               <p className="text-zinc-400 text-sm sm:text-base font-sans leading-relaxed max-w-xl mb-7">
@@ -198,7 +198,7 @@ export default function ServicesHero({ onSelectService }) {
                   <Icon aria-hidden="true" className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-normal text-white font-comico tracking-wide truncate mb-0.5">
+                  <h3 className="text-sm font-semibold text-white font-array tracking-wide truncate mb-0.5">
                     {item.title}
                   </h3>
                   <p className="text-xs text-zinc-400 font-sans truncate mb-1">

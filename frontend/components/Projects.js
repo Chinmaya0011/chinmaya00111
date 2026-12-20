@@ -71,7 +71,7 @@ export default function Projects({ projects: propProjects }) {
               as="h2"
               text="Selected Work"
               highlightWord="Work"
-              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-white tracking-wide leading-[1.06] font-comico"
+              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
             />
 
             <div
@@ -129,7 +129,7 @@ export default function Projects({ projects: propProjects }) {
                       </span>
                     </div>
 
-                    <h3 className="heading-optical text-xl sm:text-[1.35rem] font-normal text-white font-comico tracking-wide mb-2">
+                    <h3 className="heading-optical text-xl sm:text-[1.35rem] font-semibold text-white font-array tracking-wide mb-2">
                       {proj.title}
                     </h3>
 

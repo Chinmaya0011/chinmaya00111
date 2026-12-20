@@ -107,10 +107,10 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <h1
                 data-hero-reveal
-                className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-normal text-white tracking-[0.01em] leading-[1.06] mb-4 font-comico max-w-[14ch]"
+                className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-semibold text-white tracking-[0.01em] leading-[1.06] mb-4 font-array max-w-[14ch]"
               >
                 Application Security{" "}
-                <span className="text-zinc-300">
+                <span className="font-aktura font-normal tracking-normal text-zinc-200">
                   Engineer.
                 </span>
               </h1>
@@ -130,7 +130,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   as="a"
                   href="/#projects"
                   strength={0.15}
-                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-comico text-sm tracking-wide transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-array font-semibold uppercase text-xs tracking-wider transition-colors items-center gap-2"
                 >
                   <span>Projects</span>
                   <ArrowRight aria-hidden="true" className="w-4 h-4" />
@@ -141,7 +141,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   type="button"
                   onClick={() => setResumeModalOpen(true)}
                   strength={0.15}
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-comico text-sm tracking-wide hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-array font-semibold uppercase text-xs tracking-wider hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
                 >
                   <FileDown aria-hidden="true" className="w-4 h-4" />
                   <span>Resume</span>
@@ -149,7 +149,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
                 <a
                   href="/#contact"
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-zinc-300 font-comico text-sm tracking-wide hover:border-white hover:text-white transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-zinc-300 font-array font-semibold uppercase text-xs tracking-wider hover:border-white hover:text-white transition-colors items-center gap-2"
                 >
                   <Mail aria-hidden="true" className="w-4 h-4" />
                   <span>Contact</span>
@@ -205,7 +205,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent pointer-events-none" />
                       <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <span className="block font-comico text-lg text-white tracking-wide">
+                        <span className="block font-aktura font-normal text-xl text-white tracking-wide">
                           {info.name}
                         </span>
                         <span className="block font-hand text-sm text-zinc-300">

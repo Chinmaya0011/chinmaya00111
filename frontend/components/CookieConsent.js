@@ -95,7 +95,7 @@ export default function CookieConsent() {
                     <span className="text-[11px] font-terminal text-zinc-400 uppercase tracking-wider block">
                       PRIVACY
                     </span>
-                    <h3 className="text-base font-normal text-white font-comico tracking-wide">
+                    <h3 className="text-base font-semibold text-white font-array tracking-wide">
                       Consent &amp; Session Controls
                     </h3>
                   </div>

@@ -52,7 +52,7 @@ export default function Services({ servicesData: propServicesData }) {
           <EditorialHeading
             as="h2"
             text="Services"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
 
           <a
@@ -82,7 +82,7 @@ export default function Services({ servicesData: propServicesData }) {
                       </span>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-normal text-white font-comico tracking-wide mb-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-white font-array tracking-wide mb-2">
                       {item.title}
                     </h3>
 

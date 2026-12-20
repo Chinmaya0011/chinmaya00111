@@ -38,7 +38,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
               as="h2"
               text="Areas of Expertise"
               highlightWord="Expertise"
-              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-white tracking-wide leading-[1.06] font-comico"
+              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
             />
           </div>
 
@@ -59,7 +59,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-normal text-white tracking-wide font-comico mb-2">
+                      <h3 className="text-xl font-semibold text-white tracking-wide font-array mb-2">
                         {area.title}
                       </h3>
 

@@ -32,7 +32,7 @@ export default function ServicesWorkflow() {
           <EditorialHeading
             as="h2"
             text="Workflow"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -54,7 +54,7 @@ export default function ServicesWorkflow() {
                   </span>
                 </div>
 
-                <h3 className="text-base font-normal text-white font-comico tracking-wide mb-1">
+                <h3 className="text-base font-semibold text-white font-array tracking-wide mb-1">
                   {step.title}
                 </h3>
                 <span className="text-xs font-terminal text-zinc-400">{step.tag}</span>

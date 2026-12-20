@@ -29,7 +29,7 @@ export default function Experience({ experiences: propExperiences }) {
           <EditorialHeading
             as="h2"
             text="Experience"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -55,7 +55,7 @@ export default function Experience({ experiences: propExperiences }) {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <Building2 aria-hidden="true" className="w-4 h-4 text-white shrink-0" />
-                      <h3 className="text-base sm:text-lg font-normal text-white font-comico tracking-wide">
+                      <h3 className="text-base sm:text-lg font-semibold text-white font-array tracking-wide">
                         {exp.company}
                       </h3>
                       {exp.isCurrent && (

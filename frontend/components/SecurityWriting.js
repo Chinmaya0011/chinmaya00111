@@ -36,7 +36,7 @@ export default function SecurityWriting({ posts = [] }) {
             as="h2"
             text="Technical Writing"
             highlightWord="Writing"
-            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-white tracking-wide leading-[1.06] font-comico"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
           />
 
           <Link
@@ -68,7 +68,7 @@ export default function SecurityWriting({ posts = [] }) {
             </div>
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-              <h3 className="heading-optical text-xl sm:text-2xl font-normal text-white tracking-wide font-comico max-w-[44ch]">
+              <h3 className="heading-optical text-xl sm:text-2xl font-semibold text-white tracking-wide font-array max-w-[44ch]">
                 <Link href={`/blogs/${featured.slug}`} className="hover:text-zinc-300 transition-colors">
                   {featured.title}
                 </Link>

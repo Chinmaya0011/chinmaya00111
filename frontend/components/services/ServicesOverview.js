@@ -45,7 +45,7 @@ export default function ServicesOverview({ onSelectService }) {
             as="h2"
             text="Scope & Deliverables"
             highlightWord="Deliverables"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] mb-2 font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] mb-2 font-array"
           />
         </div>
 
@@ -62,7 +62,7 @@ export default function ServicesOverview({ onSelectService }) {
                 <span>01 // Application Security</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-normal text-white tracking-wide font-comico mb-2">
+              <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array mb-2">
                 Web &amp; API Security Reviews
               </h3>
             </div>
@@ -133,7 +133,7 @@ export default function ServicesOverview({ onSelectService }) {
                   <Cpu aria-hidden="true" className="w-4 h-4" />
                   <span>02 // AI &amp; LLM Security</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-normal text-white tracking-wide font-comico">
+                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">
                   AI, RAG &amp; Prompt Security
                 </h3>
                 <motion.button
@@ -173,7 +173,7 @@ export default function ServicesOverview({ onSelectService }) {
                   <Globe aria-hidden="true" className="w-4 h-4" />
                   <span>03 // Hardened Systems</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-normal text-white tracking-wide font-comico">
+                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">
                   Web Apps, SaaS &amp; APIs
                 </h3>
                 <motion.button

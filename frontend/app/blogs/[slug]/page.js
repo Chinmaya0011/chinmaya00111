@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }) {
               </span>
             </div>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide leading-[1.12] mb-5 font-comico">
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide leading-[1.12] mb-5 font-array">
               {post.title}
             </h1>
 
@@ -187,7 +187,7 @@ export default async function BlogPostPage({ params }) {
                   />
                 </div>
                 <div>
-                  <div className="text-sm font-normal text-white flex items-center gap-1.5 font-comico tracking-wide">
+                  <div className="text-base font-normal text-white flex items-center gap-1.5 font-aktura tracking-wide">
                     <span>Chinmaya Kumar Mishra</span>
                     <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                   </div>

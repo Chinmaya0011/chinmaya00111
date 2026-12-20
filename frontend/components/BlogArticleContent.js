@@ -94,7 +94,7 @@ export default function BlogArticleContent({ post }) {
       <article className="lg:col-span-8 space-y-12 min-w-0">
         {post.sections.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-28">
-            <h2 className="text-2xl sm:text-3xl font-normal text-white tracking-wide font-comico mb-5 pb-3 border-b border-zinc-800">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-wide font-array mb-5 pb-3 border-b border-zinc-800">
               {section.heading}
             </h2>
 
@@ -253,7 +253,7 @@ export default function BlogArticleContent({ post }) {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-base font-normal text-white font-comico tracking-wide">Chinmaya Kumar Mishra</h3>
+                  <h3 className="text-lg font-normal text-white font-aktura tracking-wide">Chinmaya Kumar Mishra</h3>
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-md font-sans">
@@ -327,7 +327,7 @@ export default function BlogArticleContent({ post }) {
           <div className="text-[11px] font-terminal text-white font-bold uppercase tracking-wider mb-2">
             SECURITY ADVISORY
           </div>
-          <h4 className="text-sm font-normal text-white mb-2 font-comico tracking-wide">
+          <h4 className="text-sm font-semibold text-white mb-2 font-array tracking-wide">
             Need an authorization &amp; code review?
           </h4>
           <p className="text-xs text-zinc-400 mb-4 leading-relaxed font-sans">

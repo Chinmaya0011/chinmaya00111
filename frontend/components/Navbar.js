@@ -116,7 +116,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-comico text-base sm:text-lg text-white tracking-wide truncate leading-none">
+              <span className="font-aktura font-normal text-lg sm:text-xl text-white tracking-wide truncate leading-none">
                 Chinmaya K. Mishra
               </span>
               <span className="font-hand text-xs sm:text-[13px] text-zinc-300 truncate leading-tight mt-0.5">
@@ -140,7 +140,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`relative px-3 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-comico tracking-wide transition-colors rounded-[2px] whitespace-nowrap ${
+                  className={`relative px-3 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-array font-semibold tracking-wider uppercase transition-colors rounded-[2px] whitespace-nowrap ${
                     isActive
                       ? "text-[#050505]"
                       : "text-zinc-300 hover:text-white"
@@ -188,7 +188,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
               as="a"
               href="/#contact"
               strength={0.15}
-              className="flex min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-comico tracking-wide transition-colors items-center gap-1.5 whitespace-nowrap"
+              className="flex min-h-[38px] px-3.5 sm:px-4 py-1.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-array font-semibold uppercase tracking-wider transition-colors items-center gap-1.5 whitespace-nowrap"
             >
               <span>Contact</span>
               <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 hidden sm:inline" />
@@ -222,7 +222,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="min-h-[44px] px-3 py-2 text-sm font-comico tracking-wide text-white hover:bg-white hover:text-[#050505] transition-colors flex items-center justify-between rounded-[2px]"
+                    className="min-h-[44px] px-3 py-2 text-sm font-array font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-[#050505] transition-colors flex items-center justify-between rounded-[2px]"
                   >
                     <span>{link.label}</span>
                     <ArrowRight aria-hidden="true" className="w-4 h-4" />

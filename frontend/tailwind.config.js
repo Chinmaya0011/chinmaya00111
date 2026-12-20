@@ -27,15 +27,16 @@ module.exports = {
       },
       fontFamily: {
         display: [
-          "var(--font-comico)",
-          "Comico",
+          "var(--font-array)",
+          "Array",
           "Syne",
           "-apple-system",
           "BlinkMacSystemFont",
           "sans-serif",
         ],
         serif: [
-          "var(--font-serif)",
+          "var(--font-aktura)",
+          "Aktura",
           "Bodoni Moda",
           "Georgia",
           "serif",
@@ -73,9 +74,21 @@ module.exports = {
           "Edu VIC WA NT Hand",
           "cursive",
         ],
+        array: [
+          "var(--font-array)",
+          "Array",
+          "var(--font-display)",
+          "sans-serif",
+        ],
+        aktura: [
+          "var(--font-aktura)",
+          "Aktura",
+          "Georgia",
+          "serif",
+        ],
         comico: [
-          "var(--font-comico)",
-          "Comico",
+          "var(--font-array)",
+          "Array",
           "var(--font-display)",
           "sans-serif",
         ],

@@ -1,13 +1,13 @@
 /**
- * Hydration-safe word-mask heading component pairing geometric display (Syne)
- * with stylish italic serif contrast (Bodoni Moda) on highlight words.
+ * Hydration-safe word-mask heading component pairing Array (retro dot-matrix)
+ * with Aktura contrast on highlight words.
  */
 export default function EditorialHeading({
   as: Tag = "h2",
   text,
   className = "",
   highlightWord = "",
-  highlightClassName = "text-zinc-300",
+  highlightClassName = "font-aktura font-normal tracking-normal text-zinc-200",
 }) {
   const words = String(text || "").trim().split(/\s+/);
 

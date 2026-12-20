@@ -265,7 +265,7 @@ export default function RootLayout({ children }) {
         />
         <link
           rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=comico@400&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=array@400,600,700&f[]=aktura@400&display=swap"
         />
         <link rel="image_src" href={`${siteUrl}/chinmaya-portrait.jpg`} />
         <meta name="thumbnail" content={`${siteUrl}/chinmaya-portrait.jpg`} />

@@ -159,7 +159,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
           <EditorialHeading
             as="h2"
             text="Inquiry"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
 
-                <h3 className="text-2xl font-normal text-white font-comico tracking-wide">
+                <h3 className="text-2xl font-semibold text-white font-array tracking-wide">
                   Inquiry Received
                 </h3>
 

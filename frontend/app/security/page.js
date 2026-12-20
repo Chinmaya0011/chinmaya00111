@@ -121,8 +121,8 @@ export default function SecurityPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-normal text-white tracking-wide font-comico mb-3">
-              Platform Security Posture
+            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-3">
+              Platform Security <span className="font-aktura font-normal tracking-normal text-zinc-200">Posture</span>
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base max-w-[60ch] leading-relaxed font-sans">
@@ -195,7 +195,7 @@ export default function SecurityPage() {
                     <div className="space-y-4">
                       {pillar.items.map((item, idx) => (
                         <div key={idx} className="space-y-1">
-                          <h3 className="text-sm font-normal text-white font-comico tracking-wide flex items-center gap-2">
+                          <h3 className="text-sm font-semibold text-white font-array tracking-wide flex items-center gap-2">
                             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-white" />
                             <span>{item.name}</span>
                           </h3>
@@ -213,7 +213,7 @@ export default function SecurityPage() {
 
           <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800 mb-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-zinc-800">
-              <h2 className="text-xl sm:text-2xl font-normal text-white font-comico tracking-wide">
+              <h2 className="text-xl sm:text-2xl font-semibold text-white font-array tracking-wide">
                 Configured Security Headers
               </h2>
               <span className="text-xs font-terminal text-white bg-zinc-900 px-3 py-1 rounded border border-zinc-700 self-start sm:self-auto font-bold uppercase">
@@ -248,7 +248,7 @@ export default function SecurityPage() {
               <span className="text-[11px] font-terminal font-bold text-zinc-400 uppercase tracking-wider block mb-1">
                 VULNERABILITY DISCLOSURE
               </span>
-              <h3 className="text-xl font-normal font-comico tracking-wide mb-1 text-white">
+              <h3 className="text-xl font-semibold font-array tracking-wide mb-1 text-white">
                 Discovered a potential vulnerability?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 font-sans max-w-xl">

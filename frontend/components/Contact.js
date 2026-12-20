@@ -119,7 +119,7 @@ export default function Contact({
             as="h2"
             text="Get in Touch"
             highlightWord="Touch"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -233,7 +233,7 @@ export default function Contact({
               {isSubmitted ? (
                 <div role="status" aria-live="polite" className="py-10 flex flex-col items-center justify-center text-center space-y-3">
                   <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-white" />
-                  <h3 className="text-xl font-normal font-comico tracking-wide text-white">
+                  <h3 className="text-xl font-semibold font-array tracking-wide text-white">
                     Message Received
                   </h3>
                   <button
@@ -335,7 +335,7 @@ export default function Contact({
                     type="submit"
                     disabled={isSubmitting}
                     strength={0.15}
-                    className="w-full min-h-[44px] py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-sm font-comico uppercase tracking-wider font-normal transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
+                    className="w-full min-h-[44px] py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-sm font-array uppercase tracking-wider font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <span>Sending...</span>

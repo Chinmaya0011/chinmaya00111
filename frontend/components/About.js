@@ -47,7 +47,7 @@ export default function About({ education: propEducation }) {
             as="h2"
             text="Engineering Approach"
             highlightWord="Approach"
-            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-normal text-white tracking-wide leading-[1.06] font-comico"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
           />
 
           <div
@@ -74,7 +74,7 @@ export default function About({ education: propEducation }) {
                 className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-comico text-lg font-normal tracking-wide text-white">
+                  <h3 className="font-array text-lg font-semibold tracking-wide text-white">
                     {item.title}
                   </h3>
                   <Icon aria-hidden="true" className="w-4 h-4 text-zinc-400 shrink-0" />

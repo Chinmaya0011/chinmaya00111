@@ -60,7 +60,7 @@ export default function ServicesFAQ() {
           <EditorialHeading
             as="h2"
             text="FAQ"
-            className="heading-optical text-2xl sm:text-4xl font-normal text-white tracking-wide leading-[1.08] font-comico"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
@@ -79,7 +79,7 @@ export default function ServicesFAQ() {
                   className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-zinc-900/60 transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-comico font-normal text-sm sm:text-base text-white tracking-wide">
+                  <span className="font-array font-semibold text-sm sm:text-base text-white tracking-wide">
                     {faq.q}
                   </span>
                   <div
