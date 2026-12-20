@@ -41,10 +41,20 @@ const nextConfig = {
             value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
           },
           {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin",
+          },
+          {
+            key: "Cross-Origin-Resource-Policy",
+            value: "same-origin",
+          },
+          {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self';",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline';",
+              process.env.NODE_ENV === "production"
+                ? "script-src 'self' 'unsafe-inline';"
+                : "script-src 'self' 'unsafe-eval' 'unsafe-inline';",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com;",
               "font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com https://api.fontshare.com data:;",
               "img-src 'self' data: blob: https:;",

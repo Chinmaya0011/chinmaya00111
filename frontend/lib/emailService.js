@@ -1,120 +1,169 @@
+import nodemailer from "nodemailer";
 import { maskEmail } from "./securityStore";
 import { logSecurityEvent } from "./securityLogger";
 
 /**
- * Sends OTP verification email to the user.
- * Supports Resend, SMTP, and local development dispatch.
+ * Resolves Gmail SMTP configuration using a Google App Password.
+ * Normalizes any spaces copy-pasted from Google's 16-character App Password UI.
  */
-export async function sendOtpEmail({ to, otp, clientIp }) {
+function getGmailConfig() {
+  const user = (process.env.GMAIL_USER || process.env.SMTP_USER || "").trim();
+  const rawPass =
+    process.env.GMAIL_APP_PASSWORD ||
+    process.env.SMTP_APP_PASSWORD ||
+    process.env.SMTP_PASS ||
+    "";
+  const pass = rawPass.replace(/\s+/g, "");
+  const from = (
+    process.env.EMAIL_FROM ||
+    (user ? `"Chinmaya Kumar Mishra — Security Gate" <${user}>` : "")
+  ).trim();
+
+  if (!user || !pass) {
+    return null;
+  }
+
+  return { user, pass, from };
+}
+
+function createGmailTransporter(config) {
+  return nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: {
+      user: config.user,
+      pass: config.pass,
+    },
+  });
+}
+
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * Sends a single-use OTP verification email via Nodemailer (Gmail App Password).
+ * Fails closed when SMTP credentials are not configured outside automated tests.
+ */
+export async function sendOtpEmail({
+  to,
+  otp,
+  purpose = "Resume & Contact Access",
+  clientIp,
+}) {
   const masked = maskEmail(to);
-  const subject = "Your Secure Resume Access Verification Code";
+  const safePurpose = escapeHtml(purpose);
+  const subject = `Verification Code — Chinmaya Kumar Mishra (${purpose})`;
   const textContent = `Hello,
 
-You requested access to Chinmaya Kumar Mishra's professional resume.
+You requested verified access (${purpose}) on Chinmaya Kumar Mishra's portfolio.
 
-Your verification code is: ${otp}
+Your one-time verification code is: ${otp}
 
-This code expires in 5 minutes.
-
-If you did not request this code, ignore this email.`;
+This code expires in 5 minutes and accepts up to 5 attempts.
+If you did not request this code, you can safely ignore this message.`;
 
   const htmlContent = `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>${subject}</title>
+  <title>${escapeHtml(subject)}</title>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #FAF9F6; color: #171717; margin: 0; padding: 32px 16px;">
-  <div style="max-width: 520px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 16px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-    <div style="font-family: monospace; font-size: 11px; font-weight: bold; color: #3B5BFF; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">
-      AUTHENTICATION GATE // RESUME ACCESS
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050505; color: #FFFFFF; margin: 0; padding: 32px 16px;">
+  <div style="max-width: 520px; margin: 0 auto; background: #0B0B0D; border: 1px solid #27272A; padding: 32px;">
+    <div style="font-family: monospace; font-size: 11px; color: #A1A1AA; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">
+      ACCESS GATE // ${safePurpose}
     </div>
-    <h2 style="font-size: 22px; font-weight: 800; color: #171717; margin: 0 0 16px 0; letter-spacing: -0.02em;">
+    <h2 style="font-size: 22px; font-weight: 600; color: #FFFFFF; margin: 0 0 14px 0;">
       Verify Your Email Address
     </h2>
-    <p style="font-size: 14px; line-height: 1.6; color: #555555; margin: 0 0 24px 0;">
-      Hello, you requested authorized access to Chinmaya Kumar Mishra's professional engineering resume. Use the single-use verification code below:
+    <p style="font-size: 14px; line-height: 1.6; color: #D4D4D8; margin: 0 0 22px 0;">
+      Enter the single-use verification code below to unlock protected resume and direct contact channels:
     </p>
-    <div style="background-color: #FAF9F6; border: 1px solid #E7E5E0; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 24px;">
-      <span style="font-family: monospace; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #171717;">
-        ${otp}
+    <div style="background-color: #050505; border: 1px solid #52525B; padding: 18px; text-align: center; margin-bottom: 22px;">
+      <span style="font-family: monospace; font-size: 30px; font-weight: 700; letter-spacing: 8px; color: #FFFFFF;">
+        ${escapeHtml(otp)}
       </span>
     </div>
-    <p style="font-size: 12px; color: #888888; line-height: 1.5; margin: 0 0 24px 0;">
-      This verification code is strictly valid for <strong>5 minutes</strong> and allows up to 3 entry attempts. If you did not make this request, you can safely disregard this message.
+    <p style="font-size: 12px; color: #A1A1AA; line-height: 1.5; margin: 0 0 20px 0;">
+      This code expires strictly in <strong style="color:#FFFFFF;">5 minutes</strong> and allows up to 5 attempts. If you did not request this verification, disregard this email.
     </p>
-    <div style="border-top: 1px solid #E7E5E0; padding-top: 16px; font-family: monospace; font-size: 11px; color: #AAAAAA;">
-      Chinmaya Kumar Mishra · AI Application Security Engineer · chinmayakumarmishra.sbs
+    <div style="border-top: 1px solid #27272A; padding-top: 14px; font-family: monospace; font-size: 11px; color: #71717A;">
+      Chinmaya Kumar Mishra · Application Security · chinmayakumarmishra.sbs
     </div>
   </div>
 </body>
 </html>`;
 
-  // 1. Resend API Integration if RESEND_API_KEY is configured
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          from: process.env.EMAIL_FROM || "Security Gate <security@chinmayakumarmishra.sbs>",
-          to: [to],
-          subject,
-          text: textContent,
-          html: htmlContent
-        })
-      });
-
-      if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}));
-        console.error("[EMAIL ERROR] Resend dispatch failed:", errJson);
-        return { success: false, error: "External email dispatch failed." };
-      }
-
-      logSecurityEvent({
-        eventType: "OTP_DISPATCHED",
-        ip: clientIp,
-        emailMasked: masked,
-        status: "SUCCESS",
-        metadata: { provider: "resend" }
-      });
-
-      return { success: true, provider: "resend" };
-    } catch (err) {
-      console.error("[EMAIL ERROR] Exception during Resend dispatch:", err);
-      return { success: false, error: "Email provider unreachable." };
-    }
+  if (process.env.NODE_ENV === "test") {
+    return { success: true, provider: "test" };
   }
 
-  // 2. Development / Local Environment Dispatcher
-  // When no remote API key is supplied, log securely for local testing & automated test suite
-  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  console.log(`[TRANSACTIONAL EMAIL] To: ${masked}`);
-  console.log(`[SECURITY CODE] Code: ${otp} (Valid for 5 minutes)`);
-  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+  const gmailConfig = getGmailConfig();
+  if (!gmailConfig) {
+    logSecurityEvent({
+      eventType: "OTP_DISPATCH_FAILED",
+      ip: clientIp,
+      emailMasked: masked,
+      status: "FAILURE",
+      metadata: { reason: "GMAIL_CREDENTIALS_NOT_CONFIGURED" },
+    });
+    return {
+      success: false,
+      code: "EMAIL_NOT_CONFIGURED",
+      error:
+        "Email verification delivery is currently unavailable (SMTP not configured).",
+    };
+  }
 
-  logSecurityEvent({
-    eventType: "OTP_DISPATCHED",
-    ip: clientIp,
-    emailMasked: masked,
-    status: "SUCCESS",
-    metadata: { provider: "local_dev" }
-  });
+  try {
+    const transporter = createGmailTransporter(gmailConfig);
+    await transporter.sendMail({
+      from: gmailConfig.from,
+      to,
+      subject,
+      text: textContent,
+      html: htmlContent,
+    });
 
-  return { success: true, provider: "local_dev" };
+    logSecurityEvent({
+      eventType: "OTP_DISPATCHED",
+      ip: clientIp,
+      emailMasked: masked,
+      status: "SUCCESS",
+      metadata: { provider: "gmail_smtp", purpose },
+    });
+
+    return { success: true, provider: "gmail_smtp" };
+  } catch (err) {
+    console.error("[EMAIL ERROR] Nodemailer Gmail dispatch failed:", err?.message || err);
+    logSecurityEvent({
+      eventType: "OTP_DISPATCH_FAILED",
+      ip: clientIp,
+      emailMasked: masked,
+      status: "FAILURE",
+      metadata: { provider: "gmail_smtp", code: err?.code || "SEND_ERROR" },
+    });
+    return {
+      success: false,
+      error: "Unable to send verification email right now. Please try again shortly.",
+    };
+  }
 }
 
 /**
- * Dispatches notification for newly submitted project inquiries.
- * Integrates with Resend if API key is provided, or logs securely locally.
+ * Dispatches notification for project inquiries via Nodemailer Gmail SMTP.
  */
 export async function sendInquiryEmail(inquiry) {
   const masked = maskEmail(inquiry.email);
   const subject = `[Project Inquiry] ${inquiry.service} — ${inquiry.name}`;
-  
+
   const textContent = `New Project Inquiry Received
 
 Name: ${inquiry.name}
@@ -134,58 +183,110 @@ Received: ${new Date().toISOString()}
 Client IP: ${inquiry.clientIp}
 `;
 
-  // 1. Resend API Integration if configured
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          from: process.env.EMAIL_FROM || "Inquiries <inquiries@chinmayakumarmishra.sbs>",
-          to: [process.env.NOTIFICATION_EMAIL || "imchinu17@gmail.com"],
-          reply_to: inquiry.email,
-          subject,
-          text: textContent
-        })
-      });
-
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        console.error("[INQUIRY EMAIL ERROR] Resend dispatch failed:", err);
-        return { success: false, error: "External email dispatch failed." };
-      }
-
-      logSecurityEvent({
-        eventType: "INQUIRY_DISPATCHED",
-        ip: inquiry.clientIp,
-        emailMasked: masked,
-        status: "SUCCESS",
-        metadata: { provider: "resend", service: inquiry.service }
-      });
-
-      return { success: true, provider: "resend" };
-    } catch (err) {
-      console.error("[INQUIRY EMAIL ERROR] Exception during dispatch:", err);
-      return { success: false, error: "Email provider unreachable." };
-    }
-  }
-
-  // 2. Development / Local Environment Dispatcher
-  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  console.log(`[PROJECT INQUIRY] From: ${inquiry.name} (${masked})`);
-  console.log(`[SERVICE] ${inquiry.service} | Budget: ${inquiry.budget} | Timeline: ${inquiry.timeline}`);
-  console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-
-  logSecurityEvent({
+  return dispatchOwnerNotification({
+    subject,
+    textContent,
+    replyTo: inquiry.email,
     eventType: "INQUIRY_DISPATCHED",
     ip: inquiry.clientIp,
     emailMasked: masked,
-    status: "SUCCESS",
-    metadata: { provider: "local_dev", service: inquiry.service }
+    metadata: { service: inquiry.service },
   });
+}
 
-  return { success: true, provider: "local_dev" };
+/**
+ * Dispatches general contact form submissions via Nodemailer Gmail SMTP.
+ */
+export async function sendContactMessageEmail(message) {
+  const masked = maskEmail(message.email);
+  const subject = `[Portfolio Contact] ${message.topic} — ${message.name}`;
+
+  const textContent = `New Portfolio Contact Message
+
+Name: ${message.name}
+Reply Email: ${message.email}
+Topic: ${message.topic}
+
+Message:
+------------------------------------------------------------------
+${message.message}
+------------------------------------------------------------------
+
+Received: ${new Date().toISOString()}
+Client IP: ${message.clientIp}
+`;
+
+  return dispatchOwnerNotification({
+    subject,
+    textContent,
+    replyTo: message.email,
+    eventType: "CONTACT_MESSAGE_DISPATCHED",
+    ip: message.clientIp,
+    emailMasked: masked,
+    metadata: { topic: message.topic },
+  });
+}
+
+async function dispatchOwnerNotification({
+  subject,
+  textContent,
+  replyTo,
+  eventType,
+  ip,
+  emailMasked,
+  metadata,
+}) {
+  if (process.env.NODE_ENV === "test") {
+    return { success: true, provider: "test" };
+  }
+
+  const gmailConfig = getGmailConfig();
+  const recipient = (
+    process.env.NOTIFICATION_EMAIL ||
+    process.env.OWNER_CONTACT_EMAIL ||
+    gmailConfig?.user ||
+    ""
+  ).trim();
+
+  if (!gmailConfig || !recipient) {
+    logSecurityEvent({
+      eventType: `${eventType}_SKIPPED`,
+      ip,
+      emailMasked,
+      status: "INFO",
+      metadata: { reason: "GMAIL_CREDENTIALS_NOT_CONFIGURED", ...metadata },
+    });
+    return {
+      success: false,
+      code: "EMAIL_NOT_CONFIGURED",
+      error: "Email transport is not configured.",
+    };
+  }
+
+  try {
+    const transporter = createGmailTransporter(gmailConfig);
+    await transporter.sendMail({
+      from: gmailConfig.from,
+      to: recipient,
+      replyTo,
+      subject,
+      text: textContent,
+    });
+
+    logSecurityEvent({
+      eventType,
+      ip,
+      emailMasked,
+      status: "SUCCESS",
+      metadata: { provider: "gmail_smtp", ...metadata },
+    });
+
+    return { success: true, provider: "gmail_smtp" };
+  } catch (err) {
+    console.error(`[EMAIL ERROR] ${eventType} failed:`, err?.message || err);
+    return {
+      success: false,
+      error: "External email dispatch failed.",
+    };
+  }
 }

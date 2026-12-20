@@ -92,7 +92,11 @@ export default function PrivacyPage() {
                 <span>5. Contact</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-300 font-sans">
-                Privacy inquiries: <span className="font-mono text-white font-semibold">imchinu17@gmail.com</span>
+                Privacy inquiries: verify your email inside{" "}
+                <Link href="/#contact" className="text-white underline font-mono font-semibold">
+                  Get in Touch
+                </Link>{" "}
+                to unlock direct channels or submit a message directly.
               </p>
             </div>
           </div>

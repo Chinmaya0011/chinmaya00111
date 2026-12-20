@@ -2,30 +2,69 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-// Master server-side secrets with persistent local fallbacks
-const OTP_SECRET = process.env.OTP_SECRET || "dev-otp-secret-key-32-chars-minimum-prod-replace!!";
-const SESSION_SECRET = process.env.SESSION_SECRET || "dev-session-secret-key-32-chars-minimum-prod-replace!!";
+// Local persistence paths (server-only, gitignored)
+const DATA_DIR = path.join(process.cwd(), ".security-data");
+const STORE_FILE = path.join(DATA_DIR, "store.json");
+const SECRETS_FILE = path.join(DATA_DIR, ".secrets.json");
 
-// Permanent master demo OTP code for evaluation without third-party email configuration
-export const DEMO_OTP = "707783";
+// Ensure data directory exists before resolving secrets
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  }
+} catch {
+  // Graceful fallback for read-only environments
+}
+
+/**
+ * Loads or generates cryptographically random server-side secrets.
+ * Prefers environment variables; falls back to persisted random secrets on disk
+ * rather than static source literals.
+ */
+function resolveServerSecrets() {
+  let envOtp = process.env.OTP_SECRET;
+  let envSession = process.env.SESSION_SECRET;
+  if (envOtp && envOtp.length >= 32 && envSession && envSession.length >= 32) {
+    return { otpSecret: envOtp, sessionSecret: envSession };
+  }
+
+  try {
+    if (fs.existsSync(SECRETS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(SECRETS_FILE, "utf-8"));
+      if (parsed?.otpSecret && parsed?.sessionSecret) {
+        return {
+          otpSecret: envOtp || parsed.otpSecret,
+          sessionSecret: envSession || parsed.sessionSecret,
+        };
+      }
+    }
+  } catch {
+    // Regenerate on read error
+  }
+
+  const generated = {
+    otpSecret: envOtp || crypto.randomBytes(32).toString("hex"),
+    sessionSecret: envSession || crypto.randomBytes(32).toString("hex"),
+  };
+
+  try {
+    fs.writeFileSync(SECRETS_FILE, JSON.stringify(generated, null, 2), {
+      encoding: "utf-8",
+      mode: 0o600,
+    });
+  } catch {
+    // Keep process-memory secrets in read-only runtimes
+  }
+
+  return generated;
+}
+
+const { otpSecret: OTP_SECRET, sessionSecret: SESSION_SECRET } = resolveServerSecrets();
 
 // In-memory data structures
 const verifications = new Map();
 const sessions = new Map();
 const rateLimits = new Map();
-
-// Local persistence file path
-const DATA_DIR = path.join(process.cwd(), ".security-data");
-const STORE_FILE = path.join(DATA_DIR, "store.json");
-
-// Ensure data directory exists
-try {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-} catch (err) {
-  // Graceful fallback for read-only environments
-}
 
 // Load persisted state if exists
 function loadState() {
@@ -158,6 +197,23 @@ export function timingSafeCompare(a, b) {
 }
 
 /**
+ * Validates that state-changing API requests originate from the same host (CSRF defense).
+ */
+export function verifySameOrigin(request) {
+  if (!request?.headers) return false;
+  const origin = request.headers.get?.("origin") || request.headers["origin"];
+  const host = request.headers.get?.("host") || request.headers["host"];
+  if (!origin) return true; // Non-browser / same-origin fetch without Origin header
+  try {
+    const parsedOrigin = new URL(origin);
+    if (!host) return true;
+    return parsedOrigin.host === host;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Generates cryptographically secure random session tokens.
  */
 export function generateSessionToken() {
@@ -213,13 +269,12 @@ export function createVerificationTransaction(email) {
     emailNormalized: normalized,
     emailMasked: maskEmail(normalized),
     otpHash,
-    demoOtp: DEMO_OTP,
     createdAt: now,
     expiresAt,
     attempts: 0,
     maxAttempts: 5,
     resendCount: 0,
-    maxResends: 5,
+    maxResends: 3,
     lastResendAt: now,
     completed: false,
     verifiedAt: null
@@ -228,8 +283,7 @@ export function createVerificationTransaction(email) {
   verifications.set(transactionId, transaction);
   saveState();
 
-  // Return raw OTP and demoOtp strictly for verification dispatch
-  return { transactionId, otp, expiresAt, maskedEmail: transaction.emailMasked, demoOtp: DEMO_OTP };
+  return { transactionId, otp, expiresAt, maskedEmail: transaction.emailMasked };
 }
 
 /**
@@ -284,16 +338,15 @@ export function resendOtpForTransaction(transactionId) {
 }
 
 /**
- * Verifies submitted OTP against transaction hash with constant-time equality check
- * or validates the permanent evaluation demo code 707783.
+ * Verifies submitted OTP against transaction hash with constant-time equality check.
+ * Rejects expired, replayed, or brute-forced transactions.
  */
 export function verifyOtpForTransaction(transactionId, inputOtp) {
   const cleanedOtp = String(inputOtp || "").trim();
   const now = Date.now();
 
-  // Handle direct demo transaction bypass
-  if (transactionId === "demo" && cleanedOtp === DEMO_OTP) {
-    return { success: true, email: "demo.visitor@chinmayakumarmishra.sbs" };
+  if (!/^\d{6}$/.test(cleanedOtp)) {
+    return { success: false, error: "Verification code must be 6 numeric digits." };
   }
 
   const transaction = verifications.get(transactionId);
@@ -317,12 +370,10 @@ export function verifyOtpForTransaction(transactionId, inputOtp) {
     return { success: false, error: "Too many incorrect attempts. Session locked for security." };
   }
 
-  // Check demo OTP code 707783 or timing-safe HMAC match
-  const isDemoMatch = cleanedOtp === DEMO_OTP;
   const candidateHash = hashOtp(cleanedOtp, transactionId);
   const isHashMatch = timingSafeCompare(candidateHash, transaction.otpHash);
 
-  if (!isDemoMatch && !isHashMatch) {
+  if (!isHashMatch) {
     transaction.attempts += 1;
     const remaining = transaction.maxAttempts - transaction.attempts;
     saveState();

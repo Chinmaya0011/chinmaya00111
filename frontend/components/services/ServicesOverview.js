@@ -1,12 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Globe,
   Code2,
-  ShieldCheck,
-  Cpu,
   CheckCircle2,
   ArrowRight,
   AlertCircle,
@@ -55,9 +54,16 @@ export default function ServicesOverview({ onSelectService }) {
             className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800 hover:border-zinc-600 transition-colors"
           >
             <div className="max-w-3xl mb-6">
-              <div className="flex items-center gap-2.5 text-white font-terminal text-xs font-bold uppercase tracking-wider mb-3">
-                <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700 text-white flex items-center justify-center">
-                  <ShieldCheck aria-hidden="true" className="w-4 h-4" />
+              <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider mb-3">
+                <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <Image
+                    src="/icons/01-application-security.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <span>01 // Application Security</span>
               </div>
@@ -129,8 +135,17 @@ export default function ServicesOverview({ onSelectService }) {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-5 space-y-3">
-                <div className="flex items-center gap-2.5 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <Cpu aria-hidden="true" className="w-4 h-4" />
+                <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
+                  <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <Image
+                      src="/icons/02-ai-llm-security.png"
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <span>02 // AI &amp; LLM Security</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">
@@ -169,8 +184,17 @@ export default function ServicesOverview({ onSelectService }) {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-5 space-y-3">
-                <div className="flex items-center gap-2.5 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <Globe aria-hidden="true" className="w-4 h-4" />
+                <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
+                  <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <Image
+                      src="/icons/03-full-stack-engineering.png"
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <span>03 // Hardened Systems</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">

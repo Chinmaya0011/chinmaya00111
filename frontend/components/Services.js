@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { Globe, Cpu, ShieldCheck, Briefcase, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { servicesData } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import SectionDivider from "./SectionDivider";
@@ -15,12 +16,12 @@ export default function Services({ servicesData: propServicesData }) {
   useSectionTransition(sectionRef);
 
   const serviceIcons = {
-    "app-security": ShieldCheck,
-    "ai-llm-sec": Cpu,
-    "fullstack-dev": Globe,
-    "app-dev": Briefcase,
-    "web-app-dev": Globe,
-    "freelance-engineering": Briefcase,
+    "app-security": "/icons/01-application-security.png",
+    "ai-llm-sec": "/icons/02-ai-llm-security.png",
+    "fullstack-dev": "/icons/03-full-stack-engineering.png",
+    "app-dev": "/icons/06-practical-remediation.png",
+    "web-app-dev": "/icons/03-full-stack-engineering.png",
+    "freelance-engineering": "/icons/06-practical-remediation.png",
   };
 
   const handleInquireClick = (e, topic) => {
@@ -67,15 +68,22 @@ export default function Services({ servicesData: propServicesData }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {services.map((item) => {
-            const Icon = serviceIcons[item.id] || ShieldCheck;
+            const iconSrc = serviceIcons[item.id] || "/icons/01-application-security.png";
 
             return (
               <div key={item.id} data-gsap-card className="h-full">
-                <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 flex flex-col justify-between h-full">
+                <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 flex flex-col justify-between h-full group">
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
-                      <div className="w-8 h-8 rounded-[2px] bg-[#050505] border border-zinc-700 text-white flex items-center justify-center shrink-0">
-                        <Icon aria-hidden="true" className="w-4 h-4" />
+                      <div className="w-12 h-12 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          aria-hidden="true"
+                          width={48}
+                          height={48}
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
                       </div>
                       <span className="font-terminal text-[11px] text-zinc-500">
                         {item.number}

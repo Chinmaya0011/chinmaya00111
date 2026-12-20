@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { 
-  validateResumeAccessSession, 
+import {
+  validateResumeAccessSession,
   revokeResumeAccessSession,
-  maskEmail 
+  maskEmail,
+  verifySameOrigin,
 } from "@/lib/securityStore";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
 
@@ -34,6 +35,11 @@ export async function GET(request) {
 
 export async function DELETE(request) {
   const clientIp = getClientIp(request);
+
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ success: false, error: "Forbidden origin." }, { status: 403 });
+  }
+
   const token = request.cookies.get("resume_session")?.value;
 
   if (token) {
@@ -55,7 +61,7 @@ export async function DELETE(request) {
     value: "",
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     path: "/",
     maxAge: 0
   });

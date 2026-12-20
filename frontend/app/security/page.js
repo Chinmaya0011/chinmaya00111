@@ -27,8 +27,8 @@ export default function SecurityPage() {
       icon: KeyRound,
       items: [
         {
-          name: "Whitelisted Resume Variant Delivery",
-          desc: "Documents resolve strictly through a server-side whitelist ('appsec', 'ai-appsec', 'fullstack'), mitigating LFI and path traversal.",
+          name: "Email OTP-Gated Resume & Contact Channels",
+          desc: "Private PDFs live outside web root in private/resumes/ and direct email, WhatsApp, and phone details unlock only after Nodemailer email OTP verification.",
         },
         {
           name: "Validated Inquiry Endpoint",
@@ -81,8 +81,8 @@ export default function SecurityPage() {
       icon: Lock,
       items: [
         {
-          name: "HttpOnly, Secure, SameSite=Lax Cookies",
-          desc: "Session tokens are inaccessible to client-side scripts.",
+          name: "HttpOnly, Secure, SameSite=Strict Cookies",
+          desc: "Verified session tokens stay server-bound and inaccessible to client scripts.",
         },
         {
           name: "IP & Email Masking",
@@ -103,6 +103,8 @@ export default function SecurityPage() {
     { name: "Referrer-Policy", value: "strict-origin-when-cross-origin", status: "ENFORCED" },
     { name: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()", status: "ENFORCED" },
     { name: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self';", status: "ENFORCED" },
+    { name: "Cross-Origin-Opener-Policy", value: "same-origin", status: "ENFORCED" },
+    { name: "Cross-Origin-Resource-Policy", value: "same-origin", status: "ENFORCED" },
     { name: "X-XSS-Protection", value: "0 (Modern CSP standard)", status: "ENFORCED" },
   ];
 

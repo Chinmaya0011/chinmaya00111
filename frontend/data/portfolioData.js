@@ -14,14 +14,12 @@ export const personalInfo = {
   headline: "Securing web applications, backend APIs, and AI-enabled products.",
   location: "Bhubaneswar, Odisha, India",
   heroLocation: "Bhubaneswar, India",
-  email: "imchinu17@gmail.com",
-  phone: "7077835119",
+  email: null,
+  phone: null,
   links: {
     github: "https://github.com/chinmaya0011",
     linkedin: "https://www.linkedin.com/in/chinmaya00111/",
     portfolio: "https://www.chinmayakumarmishra.sbs/",
-    email: "mailto:imchinu17@gmail.com",
-    resume: "/resumes/Chinmaya_AI_AppSec_Resume.pdf",
   },
   resumeTitle: "Application Security & Engineering Resume",
   heroIntro:
@@ -243,12 +241,8 @@ export const clientExperience = {
 export const servicesCta = {
   heading: "Get in Touch",
   description: "Open to Application Security roles, authorized assessments, and engineering collaborations.",
-  email: "imchinu17@gmail.com",
-  phone: "+91 7077835119",
-  whatsappNumber: "917077835119",
   location: "Bhubaneswar, Odisha, India",
-  whatsappUrl:
-    "https://wa.me/917077835119?text=Hello%20Chinmaya%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
+  requiresVerification: true,
 };
 
 export const education = {

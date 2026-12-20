@@ -81,14 +81,14 @@ export default function DisclosurePage() {
               <div className="p-4 rounded-lg bg-[#09090B] border border-zinc-800 mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="text-[11px] font-terminal text-zinc-400 uppercase block">Security Contact</span>
-                  <a
-                    href="mailto:imchinu17@gmail.com"
+                  <Link
+                    href="/#contact?topic=Security%20Disclosure%20%2F%20Privacy%20Inquiry"
                     className="font-mono text-sm sm:text-base font-bold text-white hover:underline"
                   >
-                    imchinu17@gmail.com
-                  </a>
+                    Unlock Direct Channel / Submit via Encrypted Gate
+                  </Link>
                 </div>
-                <span className="text-xs font-terminal text-zinc-400">GPG Optional</span>
+                <span className="text-xs font-terminal text-zinc-400">Email Verification Required</span>
               </div>
 
               <ul className="space-y-1.5 text-xs text-zinc-300 font-sans list-disc pl-5">

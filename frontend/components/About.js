@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { education } from "@/data/portfolioData";
-import { Shield, Lock, Wrench, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import SectionDivider from "./SectionDivider";
 import EditorialHeading from "./EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
@@ -11,17 +12,17 @@ const approachItems = [
   {
     title: "Threat Modeling",
     summary: "Understanding how requests, sessions, and trust boundaries fail.",
-    icon: Lock,
+    iconSrc: "/icons/04-threat-modeling.png",
   },
   {
     title: "Access & Code Review",
     summary: "Verifying ownership checks and data isolation across APIs.",
-    icon: Shield,
+    iconSrc: "/icons/05-access-code-review.png",
   },
   {
     title: "Practical Remediation",
     summary: "Shipping clean fixes that hold up in production.",
-    icon: Wrench,
+    iconSrc: "/icons/06-practical-remediation.png",
   },
 ];
 
@@ -65,26 +66,32 @@ export default function About({ education: propEducation }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {approachItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                data-gsap-card
-                className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-array text-lg font-semibold tracking-wide text-white">
-                    {item.title}
-                  </h3>
-                  <Icon aria-hidden="true" className="w-4 h-4 text-zinc-400 shrink-0" />
+          {approachItems.map((item) => (
+            <div
+              key={item.title}
+              data-gsap-card
+              className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4 group"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-array text-lg font-semibold tracking-wide text-white">
+                  {item.title}
+                </h3>
+                <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <Image
+                    src={item.iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <p className="text-base text-zinc-300 font-hand leading-relaxed">
-                  {item.summary}
-                </p>
               </div>
-            );
-          })}
+              <p className="text-base text-zinc-300 font-hand leading-relaxed">
+                {item.summary}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

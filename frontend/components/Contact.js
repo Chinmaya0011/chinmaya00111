@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Mail,
   Github,
@@ -12,12 +12,15 @@ import {
   MapPin,
   Phone,
   AlertCircle,
+  Lock,
+  ShieldCheck,
 } from "lucide-react";
-import { personalInfo, servicesCta } from "@/data/portfolioData";
+import { personalInfo } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import MagneticButton from "./ui/MagneticButton";
 import SectionDivider from "./SectionDivider";
 import EditorialHeading from "./EditorialHeading";
+import EmailVerificationGate from "./EmailVerificationGate";
 import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
 
@@ -27,28 +30,63 @@ const TOPICS = [
   "Full-Stack Development Project",
   "Application Development & Fixes",
   "Full-Time Role / Technical Collaboration",
+  "Security Disclosure / Privacy Inquiry",
 ];
 
-export default function Contact({
-  personalInfo: propPersonalInfo,
-  servicesCta: propServicesCta,
-}) {
+export default function Contact({ personalInfo: propPersonalInfo }) {
   const info = propPersonalInfo || personalInfo;
-  const cta = propServicesCta || servicesCta;
   const sectionRef = useRef(null);
 
   useSectionTransition(sectionRef, { isLast: true });
 
   const [copyStatus, setCopyStatus] = useState("idle");
+  const [showGate, setShowGate] = useState(false);
+  const [unlockedContact, setUnlockedContact] = useState(null);
+  const [verifiedEmailMasked, setVerifiedEmailMasked] = useState(null);
+
   const [formState, setFormState] = useState({
     name: "",
     email: "",
     topic: TOPICS[0],
     message: "",
+    website: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formError, setFormError] = useState(null);
+
+  const fetchProtectedContacts = useCallback(async () => {
+    try {
+      const res = await fetch("/api/contact/reveal", { cache: "no-store" });
+      if (!res.ok) {
+        setUnlockedContact(null);
+        setVerifiedEmailMasked(null);
+        return;
+      }
+      const data = await res.json();
+      if (data?.authenticated && data?.contact) {
+        setUnlockedContact(data.contact);
+        setVerifiedEmailMasked(data.emailMasked || null);
+        setShowGate(false);
+      }
+    } catch {
+      setUnlockedContact(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchProtectedContacts();
+    const handleSessionUpdate = (e) => {
+      if (e?.detail?.revoked) {
+        setUnlockedContact(null);
+        setVerifiedEmailMasked(null);
+      } else {
+        fetchProtectedContacts();
+      }
+    };
+    window.addEventListener("accessSessionUpdated", handleSessionUpdate);
+    return () => window.removeEventListener("accessSessionUpdated", handleSessionUpdate);
+  }, [fetchProtectedContacts]);
 
   useEffect(() => {
     const applyTopic = (topic) => {
@@ -72,14 +110,26 @@ export default function Contact({
   }, []);
 
   const handleCopyEmail = async () => {
+    if (!unlockedContact?.email) return;
     try {
-      await navigator.clipboard.writeText(info.email);
+      await navigator.clipboard.writeText(unlockedContact.email);
       setCopyStatus("copied");
       window.setTimeout(() => setCopyStatus("idle"), 2500);
     } catch {
       setCopyStatus("error");
       window.setTimeout(() => setCopyStatus("idle"), 3500);
     }
+  };
+
+  const handleLockContact = async () => {
+    try {
+      await fetch("/api/resume/session", { method: "DELETE" });
+    } catch {
+      // Ignore network errors
+    }
+    setUnlockedContact(null);
+    setVerifiedEmailMasked(null);
+    window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: { revoked: true } }));
   };
 
   const handleSubmit = async (e) => {
@@ -92,19 +142,15 @@ export default function Contact({
         setIsSubmitted(true);
       } else {
         setFormError(
-          res.error || "Unable to submit via web form. Use direct email or WhatsApp."
+          res.error || "Unable to submit message right now. Please try again shortly."
         );
       }
     } catch {
-      setFormError("Network error. Please retry or email directly.");
+      setFormError("Network error. Please retry shortly.");
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const fallbackMailto = `mailto:${info.email}?subject=${encodeURIComponent(
-    `[${formState.topic}] Inquiry from ${formState.name || "Portfolio Visitor"}`
-  )}&body=${encodeURIComponent(formState.message || "")}`;
 
   return (
     <section
@@ -128,72 +174,168 @@ export default function Contact({
             <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D] border border-zinc-800 h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 pb-3.5 mb-5 border-b border-zinc-800">
-                  <span className="font-terminal text-[11px] text-white uppercase tracking-[0.1em]">
-                    Direct Contact
-                  </span>
-                  <span className="text-[11px] font-terminal text-zinc-400">
-                    Replies within 24h
-                  </span>
-                </div>
-
-                <div className="mb-5">
-                  <span className="text-base sm:text-lg font-bold font-mono text-white break-all select-all block">
-                    {info.email}
-                  </span>
-                  <span className="text-xs font-terminal text-zinc-400 flex items-center gap-1.5 mt-2">
-                    <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-white shrink-0" />
-                    <span>Bhubaneswar, Odisha, India</span>
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 mb-6">
-                  <MagneticButton
-                    as="button"
-                    type="button"
-                    onClick={handleCopyEmail}
-                    strength={0.15}
-                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 hover:bg-white hover:text-[#050505] hover:border-white text-[11px] font-mono uppercase tracking-wider font-semibold text-white transition-colors items-center gap-2"
-                  >
-                    {copyStatus === "copied" ? (
+                  <span className="font-terminal text-[11px] text-white uppercase tracking-[0.1em] flex items-center gap-1.5">
+                    {unlockedContact ? (
                       <>
-                        <Check aria-hidden="true" className="w-3.5 h-3.5" />
-                        <span>Copied</span>
-                      </>
-                    ) : copyStatus === "error" ? (
-                      <>
-                        <AlertCircle aria-hidden="true" className="w-3.5 h-3.5" />
-                        <span>Failed</span>
+                        <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 text-white" />
+                        <span>Verified Contact</span>
                       </>
                     ) : (
                       <>
-                        <Copy aria-hidden="true" className="w-3.5 h-3.5" />
-                        <span>Copy</span>
+                        <Lock aria-hidden="true" className="w-3.5 h-3.5 text-white" />
+                        <span>Protected Contact</span>
                       </>
                     )}
-                  </MagneticButton>
-
-                  <MagneticButton
-                    as="a"
-                    href={info.links.email}
-                    strength={0.15}
-                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-[11px] font-mono uppercase tracking-wider font-bold transition-colors items-center gap-2"
-                  >
-                    <Mail aria-hidden="true" className="w-3.5 h-3.5" />
-                    <span>Email</span>
-                  </MagneticButton>
-
-                  <MagneticButton
-                    as="a"
-                    href={cta.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    strength={0.15}
-                    className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 hover:border-white text-[11px] font-mono uppercase tracking-wider font-medium text-zinc-300 hover:text-white transition-colors items-center gap-2"
-                  >
-                    <Phone aria-hidden="true" className="w-3.5 h-3.5 text-white" />
-                    <span>WhatsApp</span>
-                  </MagneticButton>
+                  </span>
+                  {unlockedContact ? (
+                    <button
+                      type="button"
+                      onClick={handleLockContact}
+                      className="text-[11px] font-terminal text-zinc-400 hover:text-white transition-colors"
+                    >
+                      Lock Session
+                    </button>
+                  ) : (
+                    <span className="text-[11px] font-terminal text-zinc-400">
+                      OTP Gated
+                    </span>
+                  )}
                 </div>
+
+                {!unlockedContact ? (
+                  <div className="mb-6 space-y-4">
+                    {!showGate ? (
+                      <>
+                        <div>
+                          <p className="text-sm sm:text-base font-hand text-zinc-300 leading-relaxed mb-3">
+                            Direct email, WhatsApp, and phone details are hidden from public crawlers. Verify your email to reveal them.
+                          </p>
+                          <span className="text-xs font-terminal text-zinc-400 flex items-center gap-1.5">
+                            <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-white shrink-0" />
+                            <span>Bhubaneswar, Odisha, India</span>
+                          </span>
+                        </div>
+
+                        <MagneticButton
+                          as="button"
+                          type="button"
+                          onClick={() => setShowGate(true)}
+                          strength={0.15}
+                          className="w-full min-h-[44px] px-4 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-array uppercase tracking-wider font-semibold transition-colors flex items-center justify-center gap-2"
+                        >
+                          <Lock aria-hidden="true" className="w-3.5 h-3.5" />
+                          <span>Verify Email to Unlock Contacts</span>
+                        </MagneticButton>
+                      </>
+                    ) : (
+                      <div className="space-y-3">
+                        <EmailVerificationGate
+                          compact
+                          purpose="contact"
+                          title="Unlock Direct Channels"
+                          description="Verify your email to view direct email, WhatsApp, and phone number."
+                          onVerified={fetchProtectedContacts}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowGate(false)}
+                          className="text-[11px] font-terminal text-zinc-400 hover:text-white transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mb-6 space-y-4">
+                    <div className="px-3 py-1.5 rounded-[2px] bg-[#050505] border border-zinc-800 text-[11px] font-terminal text-zinc-300">
+                      Unlocked for {verifiedEmailMasked || "verified visitor"}
+                    </div>
+
+                    {unlockedContact.email ? (
+                      <div>
+                        <span className="text-[11px] font-terminal uppercase text-zinc-500 block mb-1">
+                          Direct Email
+                        </span>
+                        <span className="text-sm sm:text-base font-bold font-mono text-white break-all select-all block">
+                          {unlockedContact.email}
+                        </span>
+                      </div>
+                    ) : null}
+
+                    {unlockedContact.phone ? (
+                      <div>
+                        <span className="text-[11px] font-terminal uppercase text-zinc-500 block mb-1">
+                          Phone / WhatsApp
+                        </span>
+                        <span className="text-sm font-mono text-zinc-200 select-all block">
+                          {unlockedContact.phone}
+                        </span>
+                      </div>
+                    ) : null}
+
+                    {!unlockedContact.email && !unlockedContact.whatsappUrl && !unlockedContact.phone && (
+                      <p className="text-xs font-terminal text-zinc-400">
+                        Direct contact channels are configured on deployment via environment variables. Use the contact form to reach me immediately.
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {unlockedContact.email && (
+                        <>
+                          <MagneticButton
+                            as="button"
+                            type="button"
+                            onClick={handleCopyEmail}
+                            strength={0.15}
+                            className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 hover:bg-white hover:text-[#050505] hover:border-white text-[11px] font-mono uppercase tracking-wider font-semibold text-white transition-colors items-center gap-2"
+                          >
+                            {copyStatus === "copied" ? (
+                              <>
+                                <Check aria-hidden="true" className="w-3.5 h-3.5" />
+                                <span>Copied</span>
+                              </>
+                            ) : copyStatus === "error" ? (
+                              <>
+                                <AlertCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                                <span>Failed</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy aria-hidden="true" className="w-3.5 h-3.5" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </MagneticButton>
+
+                          <MagneticButton
+                            as="a"
+                            href={`mailto:${unlockedContact.email}`}
+                            strength={0.15}
+                            className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-[11px] font-mono uppercase tracking-wider font-bold transition-colors items-center gap-2"
+                          >
+                            <Mail aria-hidden="true" className="w-3.5 h-3.5" />
+                            <span>Email</span>
+                          </MagneticButton>
+                        </>
+                      )}
+
+                      {unlockedContact.whatsappUrl && (
+                        <MagneticButton
+                          as="a"
+                          href={unlockedContact.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          strength={0.15}
+                          className="flex min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 hover:border-white text-[11px] font-mono uppercase tracking-wider font-medium text-zinc-300 hover:text-white transition-colors items-center gap-2"
+                        >
+                          <Phone aria-hidden="true" className="w-3.5 h-3.5 text-white" />
+                          <span>WhatsApp</span>
+                        </MagneticButton>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center gap-4 pt-4 border-t border-zinc-800">
@@ -220,7 +362,7 @@ export default function Contact({
 
               <div className="sr-only" role="status" aria-live="polite">
                 {copyStatus === "copied"
-                  ? `Email ${info.email} copied to clipboard.`
+                  ? "Email copied to clipboard."
                   : copyStatus === "error"
                     ? "Clipboard access failed."
                     : ""}
@@ -240,7 +382,7 @@ export default function Contact({
                     type="button"
                     onClick={() => {
                       setIsSubmitted(false);
-                      setFormState({ name: "", email: "", topic: TOPICS[0], message: "" });
+                      setFormState({ name: "", email: "", topic: TOPICS[0], message: "", website: "" });
                     }}
                     className="mt-2 min-h-[40px] px-4 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 text-xs font-mono uppercase tracking-wider text-white hover:bg-white hover:text-[#050505] transition-colors"
                   >
@@ -249,13 +391,20 @@ export default function Contact({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formState.website}
+                    onChange={(e) => setFormState({ ...formState, website: e.target.value })}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
                   {formError && (
-                    <div role="alert" className="p-3 bg-[#050505] border border-zinc-700 text-xs text-white font-sans space-y-1.5">
+                    <div role="alert" className="p-3 bg-[#050505] border border-zinc-700 text-xs text-white font-sans">
                       <p>{formError}</p>
-                      <div className="flex items-center gap-3 font-mono">
-                        <a href={fallbackMailto} className="underline text-white">Email App</a>
-                        <a href={cta.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline text-white">WhatsApp</a>
-                      </div>
                     </div>
                   )}
 

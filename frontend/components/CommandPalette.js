@@ -138,18 +138,10 @@ export default function CommandPalette({ isOpen, onClose, onOpenResume, personal
     },
     {
       id: "email",
-      name: "Copy Direct Email",
+      name: "Unlock Direct Contact (OTP Gate)",
       category: "Contact",
       icon: Mail,
-      run: async () => {
-        try {
-          await navigator.clipboard.writeText(info.email);
-          setStatusNotice(`Copied ${info.email}`);
-          window.setTimeout(() => onClose(), 600);
-        } catch {
-          setStatusNotice(`Email: ${info.email}`);
-        }
-      },
+      run: () => jumpToSection("contact"),
     },
     {
       id: "github",

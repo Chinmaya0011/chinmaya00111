@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { ShieldCheck, Cpu, Code2 } from "lucide-react";
+import Image from "next/image";
 import { expertiseAreas } from "@/data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
 import SectionDivider from "./SectionDivider";
@@ -15,10 +15,10 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
   useSectionTransition(sectionRef);
 
   const areaIcons = {
-    appsec: ShieldCheck,
-    "ai-sec": Cpu,
-    fullstack: Code2,
-    "software-eng": Code2,
+    appsec: "/icons/01-application-security.png",
+    "ai-sec": "/icons/02-ai-llm-security.png",
+    fullstack: "/icons/03-full-stack-engineering.png",
+    "software-eng": "/icons/03-full-stack-engineering.png",
   };
 
   return (
@@ -44,15 +44,22 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {areas.map((area) => {
-              const Icon = areaIcons[area.id] || ShieldCheck;
+              const iconSrc = areaIcons[area.id] || "/icons/01-application-security.png";
 
               return (
                 <div key={area.id} data-gsap-card className="h-full">
-                  <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full">
+                  <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
                     <div>
                       <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
-                        <div className="w-8 h-8 rounded-[2px] bg-[#050505] border border-zinc-700 text-white flex items-center justify-center shrink-0">
-                          <Icon aria-hidden="true" className="w-4 h-4" />
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                          <Image
+                            src={iconSrc}
+                            alt=""
+                            aria-hidden="true"
+                            width={56}
+                            height={56}
+                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                          />
                         </div>
                         <span className="font-terminal text-[11px] text-zinc-500">
                           {area.areaNumber}

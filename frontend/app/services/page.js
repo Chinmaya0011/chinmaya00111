@@ -54,8 +54,6 @@ const servicesStructuredData = {
       url: `${siteUrl}/services`,
       image: `${siteUrl}/chinmaya.png`,
       priceRange: "$$",
-      telephone: "+91 7077835119",
-      email: "imchinu17@gmail.com",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bhubaneswar",

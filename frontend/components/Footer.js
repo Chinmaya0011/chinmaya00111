@@ -107,11 +107,11 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
               </MagneticButton>
               <MagneticButton
                 as="a"
-                href={info.links.email}
+                href="/#contact"
                 strength={0.15}
                 className="flex min-h-[40px] min-w-[40px] items-center justify-center text-zinc-400 hover:text-[#050505] hover:bg-white rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white"
-                title="Email"
-                aria-label="Email Chinmaya"
+                title="Verified Contact"
+                aria-label="Contact Chinmaya"
               >
                 <Mail aria-hidden="true" className="w-4 h-4" />
               </MagneticButton>

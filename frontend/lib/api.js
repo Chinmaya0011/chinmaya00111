@@ -36,8 +36,32 @@ export function getApiBaseUrl() {
   return serverUrl.replace(/\/+$/, "");
 }
 
+function redactPersonalInfo(rawInfo) {
+  const base = rawInfo && typeof rawInfo === "object" ? rawInfo : fallbackPersonalInfo;
+  const links = base.links && typeof base.links === "object" ? { ...base.links } : {};
+  delete links.email;
+  delete links.resume;
+  return {
+    ...base,
+    email: null,
+    phone: null,
+    links,
+  };
+}
+
+function redactServicesCta(rawCta) {
+  const base = rawCta && typeof rawCta === "object" ? rawCta : fallbackServicesCta;
+  return {
+    ...base,
+    email: null,
+    phone: null,
+    whatsappNumber: null,
+    whatsappUrl: null,
+  };
+}
+
 /**
- * Fetch complete portfolio data from backend API with fallback
+ * Fetch complete portfolio data from backend API with fallback (redacting private PII)
  */
 export async function fetchPortfolio() {
   const baseUrl = getApiBaseUrl();
@@ -49,18 +73,22 @@ export async function fetchPortfolio() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     if (json.success && json.data) {
-      return json.data;
+      return {
+        ...json.data,
+        personalInfo: redactPersonalInfo(json.data.personalInfo),
+        servicesCta: redactServicesCta(json.data.servicesCta),
+      };
     }
     throw new Error("Invalid response format");
   } catch (err) {
     return {
-      personalInfo: fallbackPersonalInfo,
+      personalInfo: redactPersonalInfo(fallbackPersonalInfo),
       expertiseAreas: fallbackExpertiseAreas,
       projects: fallbackProjects,
       experiences: fallbackExperiences,
       servicesData: fallbackServicesData,
       clientExperience: fallbackClientExperience,
-      servicesCta: fallbackServicesCta,
+      servicesCta: redactServicesCta(fallbackServicesCta),
       education: fallbackEducation,
       certifications: fallbackCertifications,
     };
@@ -68,7 +96,7 @@ export async function fetchPortfolio() {
 }
 
 /**
- * Fetch personal information from backend API with fallback
+ * Fetch personal information from backend API with fallback (redacting private PII)
  */
 export async function fetchPersonalInfo() {
   const baseUrl = getApiBaseUrl();
@@ -79,9 +107,9 @@ export async function fetchPersonalInfo() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    return json.data || fallbackPersonalInfo;
+    return redactPersonalInfo(json.data || fallbackPersonalInfo);
   } catch (err) {
-    return fallbackPersonalInfo;
+    return redactPersonalInfo(fallbackPersonalInfo);
   }
 }
 
@@ -151,18 +179,16 @@ export async function fetchServices() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    return (
-      json.data || {
-        services: fallbackServicesData,
-        clientExperience: fallbackClientExperience,
-        cta: fallbackServicesCta,
-      }
-    );
+    return {
+      services: json.data?.services || fallbackServicesData,
+      clientExperience: json.data?.clientExperience || fallbackClientExperience,
+      cta: redactServicesCta(json.data?.cta || fallbackServicesCta),
+    };
   } catch (err) {
     return {
       services: fallbackServicesData,
       clientExperience: fallbackClientExperience,
-      cta: fallbackServicesCta,
+      cta: redactServicesCta(fallbackServicesCta),
     };
   }
 }

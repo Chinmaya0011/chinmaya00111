@@ -99,7 +99,7 @@ Build:  Next.js, React, Node.js, Express.js, MongoDB, Socket.IO`,
 • Metadee AI — Jan 2025 – Jun 2025
 • Independent Security & Eng — 2021 – Present`,
     contact: `CONTACT // Channels
-Email: imchinu17@gmail.com | GitHub: chinmaya0011 | LinkedIn: chinmaya00111`,
+Direct email & WhatsApp gated behind email verification (/#contact) | GitHub: chinmaya0011 | LinkedIn: chinmaya00111`,
     help: `COMMANDS // profile | stack | projects | security | experience | contact | clear`,
     whoami: "chinmaya — AppSec Engineer & Security Researcher",
     ls: "research.md  systems.json  capabilities.json  contact.txt",

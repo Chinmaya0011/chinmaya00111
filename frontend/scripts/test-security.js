@@ -12,7 +12,6 @@ import {
   validateResumeAccessSession, 
   revokeResumeAccessSession,
   checkRateLimit,
-  DEMO_OTP,
   sanitizeText,
   saveProjectInquiry,
   VALID_SERVICES,
@@ -63,7 +62,7 @@ async function runSecurityTests() {
   assert(transaction.transactionId && transaction.transactionId.length === 32, "Transaction ID generated with 32-char hex entropy");
   assert(/^\d{6}$/.test(transaction.otp), "OTP generated as exactly 6 numeric digits");
   assert(transaction.expiresAt > Date.now(), "Expiration timestamp set to 5 minutes into the future");
-  assert(DEMO_OTP === "707783", "Master demo OTP code configured as 707783");
+  assert(!("demoOtp" in transaction), "Hardcoded demo OTP bypass removed for zero-trust verification");
 
   // Test incorrect OTP
   const wrongAttempt = verifyOtpForTransaction(transaction.transactionId, "000000");
@@ -79,15 +78,13 @@ async function runSecurityTests() {
   const replayAttempt = verifyOtpForTransaction(transaction.transactionId, transaction.otp);
   assert(!replayAttempt.success, "Block replay attack: already used verification code rejected");
 
-  // Test Demo Code Verification (707783) on a separate transaction
-  const demoTransaction = createVerificationTransaction("recruiter@company.com");
-  const demoVerification = verifyOtpForTransaction(demoTransaction.transactionId, "707783");
-  assert(demoVerification.success, "Master demo OTP 707783 successfully verifies active transaction");
-  assert(demoVerification.email === "recruiter@company.com", "Demo OTP binds to the transaction normalized email");
-
-  // Test Direct Demo Bypass transaction
+  // Test blocked direct demo bypass
   const directDemo = verifyOtpForTransaction("demo", "707783");
-  assert(directDemo.success, "Direct demo bypass with code 707783 succeeds");
+  assert(!directDemo.success, "Direct demo OTP bypass blocked fail-closed");
+
+  // Test malformed / non-numeric OTP rejection
+  const malformedOtp = verifyOtpForTransaction(transaction.transactionId, "abcdef");
+  assert(!malformedOtp.success, "Reject non-6-digit OTP format");
 
   // TEST SUITE 3: Brute Force Attempt Lockout
   console.log("\nTest Suite 3: Brute Force Protection & Attempt Lockout");
@@ -124,11 +121,16 @@ async function runSecurityTests() {
   const protectedResumePath = path.join(projectRoot, "private", "resumes", "Chinmaya_AppSec_Resume.pdf");
   assert(fs.existsSync(protectedResumePath), "Authoritative resume PDF securely stored in private/resumes/");
 
-  // Verify public direct access files were deleted
+  // Verify public direct access files and folder were removed
   const publicResumePath = path.join(projectRoot, "public", "resume.pdf");
   const publicCvPath = path.join(projectRoot, "public", "CV.pdf");
+  const publicResumesDir = path.join(projectRoot, "public", "resumes");
   assert(!fs.existsSync(publicResumePath), "Public static resume.pdf removed to prevent unauthenticated direct download");
   assert(!fs.existsSync(publicCvPath), "Public static CV.pdf removed to prevent unauthenticated direct download");
+  assert(!fs.existsSync(publicResumesDir), "Public static public/resumes/ directory removed to block bypass");
+
+  const portfolioSource = fs.readFileSync(path.join(projectRoot, "data", "portfolioData.js"), "utf-8");
+  assert(!portfolioSource.includes("imchinu17@gmail.com") && !portfolioSource.includes("7077835119"), "Public portfolioData.js contains zero plaintext personal email, phone, or WhatsApp PII");
 
   // TEST SUITE 6: Rate Limiting Sliding Window
   console.log("\nTest Suite 6: Sliding Window Rate Limiting");
