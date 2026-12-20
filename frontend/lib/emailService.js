@@ -2,6 +2,11 @@ import nodemailer from "nodemailer";
 import { maskEmail } from "./securityStore";
 import { logSecurityEvent } from "./securityLogger";
 
+const MONO_FONT =
+  "'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
+const SANS_FONT =
+  "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
 /**
  * Resolves Gmail SMTP configuration using a Google App Password.
  * Normalizes any spaces copy-pasted from Google's 16-character App Password UI.
@@ -48,6 +53,98 @@ function escapeHtml(value) {
 }
 
 /**
+ * Shared monochrome security-terminal email wrapper matching the portfolio's
+ * #050505 / #0B0B0D / #020203 aesthetic with subtle #22D3EE cyan telemetry accent.
+ */
+function buildTerminalEmailShell({
+  title,
+  badge,
+  heading,
+  subtitle,
+  bodyHtml,
+  footerNote,
+}) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>${escapeHtml(title)}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+</head>
+<body style="margin:0;padding:0;background-color:#050505;color:#FFFFFF;font-family:${SANS_FONT};-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#050505;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#0B0B0D;border:1px solid #27272A;border-collapse:collapse;">
+          <!-- Top Cyan Hairline -->
+          <tr>
+            <td style="height:2px;background-color:#22D3EE;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Terminal Window Header Bar -->
+          <tr>
+            <td style="padding:14px 24px;background-color:#020203;border-bottom:1px solid #27272A;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:${MONO_FONT};font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#FFFFFF;">
+                    <span style="display:inline-block;width:7px;height:7px;background-color:#22D3EE;margin-right:8px;vertical-align:middle;"></span>${escapeHtml(badge)}
+                  </td>
+                  <td align="right" style="font-family:${MONO_FONT};font-size:11px;color:#71717A;letter-spacing:0.06em;">
+                    chinmayakumarmishra.sbs
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Body -->
+          <tr>
+            <td style="padding:28px 24px 24px 24px;">
+              <h1 style="margin:0 0 10px 0;font-family:${MONO_FONT};font-size:20px;font-weight:700;letter-spacing:0.03em;color:#FFFFFF;text-transform:uppercase;">
+                ${escapeHtml(heading)}
+              </h1>
+              <p style="margin:0 0 22px 0;font-family:${SANS_FONT};font-size:14px;line-height:1.6;color:#D4D4D8;">
+                ${escapeHtml(subtitle)}
+              </p>
+
+              ${bodyHtml}
+            </td>
+          </tr>
+
+          <!-- Footer Telemetry -->
+          <tr>
+            <td style="padding:16px 24px;background-color:#020203;border-top:1px solid #27272A;font-family:${MONO_FONT};font-size:11px;line-height:1.6;color:#71717A;">
+              <div style="color:#A1A1AA;">$ echo &quot;${escapeHtml(footerNote)}&quot;</div>
+              <div style="margin-top:4px;color:#52525B;">CHINMAYA KUMAR MISHRA // APPLICATION SECURITY &amp; SECURITY RESEARCH</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+function buildKeyValueRows(rows) {
+  return rows
+    .map(
+      ([label, value], index) => `
+      <tr>
+        <td style="padding:8px 12px;font-family:${MONO_FONT};font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#71717A;width:36%;${
+          index < rows.length - 1 ? "border-bottom:1px solid #18181B;" : ""
+        }">${escapeHtml(label)}</td>
+        <td style="padding:8px 12px;font-family:${MONO_FONT};font-size:12px;color:#FFFFFF;word-break:break-word;${
+          index < rows.length - 1 ? "border-bottom:1px solid #18181B;" : ""
+        }">${escapeHtml(value)}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+/**
  * Sends a single-use OTP verification email via Nodemailer (Gmail App Password).
  * Fails closed when SMTP credentials are not configured outside automated tests.
  */
@@ -58,48 +155,57 @@ export async function sendOtpEmail({
   clientIp,
 }) {
   const masked = maskEmail(to);
-  const safePurpose = escapeHtml(purpose);
-  const subject = `Verification Code — Chinmaya Kumar Mishra (${purpose})`;
-  const textContent = `Hello,
+  const subject = `[AUTH] ${otp} — Verification Code (${purpose})`;
+  const textContent = `ACCESS GATE // ${purpose.toUpperCase()}
 
-You requested verified access (${purpose}) on Chinmaya Kumar Mishra's portfolio.
+Verification Code: ${otp}
+Identity: ${masked}
+Validity: 5 minutes (up to 5 attempts)
 
-Your one-time verification code is: ${otp}
+Enter this single-use token to unlock protected resources on chinmayakumarmishra.sbs.
+If you did not initiate this request, ignore this email.`;
 
-This code expires in 5 minutes and accepts up to 5 attempts.
-If you did not request this code, you can safely ignore this message.`;
+  const bodyHtml = `
+    <!-- Key-Value Metadata Well -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #27272A;margin-bottom:20px;border-collapse:collapse;">
+      ${buildKeyValueRows([
+        ["Scope", purpose],
+        ["Identity", masked],
+        ["Token TTL", "300s (5 Minutes)"],
+        ["Max Retries", "05 Attempts"],
+      ])}
+    </table>
 
-  const htmlContent = `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>${escapeHtml(subject)}</title>
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050505; color: #FFFFFF; margin: 0; padding: 32px 16px;">
-  <div style="max-width: 520px; margin: 0 auto; background: #0B0B0D; border: 1px solid #27272A; padding: 32px;">
-    <div style="font-family: monospace; font-size: 11px; color: #A1A1AA; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;">
-      ACCESS GATE // ${safePurpose}
-    </div>
-    <h2 style="font-size: 22px; font-weight: 600; color: #FFFFFF; margin: 0 0 14px 0;">
-      Verify Your Email Address
-    </h2>
-    <p style="font-size: 14px; line-height: 1.6; color: #D4D4D8; margin: 0 0 22px 0;">
-      Enter the single-use verification code below to unlock protected resume and direct contact channels:
+    <!-- OTP Terminal Token Box -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #52525B;margin-bottom:20px;border-collapse:collapse;">
+      <tr>
+        <td style="padding:10px 14px;border-bottom:1px solid #27272A;font-family:${MONO_FONT};font-size:11px;color:#22D3EE;letter-spacing:0.08em;">
+          &gt; ONE_TIME_VERIFICATION_TOKEN
+        </td>
+      </tr>
+      <tr>
+        <td align="center" style="padding:22px 14px;">
+          <span style="font-family:${MONO_FONT};font-size:34px;font-weight:700;letter-spacing:10px;color:#FFFFFF;user-select:all;">
+            ${escapeHtml(otp)}
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin:0;font-family:${MONO_FONT};font-size:11px;line-height:1.6;color:#A1A1AA;">
+      [NOTICE] Single-use HMAC-SHA256 bound token. Never forward this code. If you did not request access, disregard this message safely.
     </p>
-    <div style="background-color: #050505; border: 1px solid #52525B; padding: 18px; text-align: center; margin-bottom: 22px;">
-      <span style="font-family: monospace; font-size: 30px; font-weight: 700; letter-spacing: 8px; color: #FFFFFF;">
-        ${escapeHtml(otp)}
-      </span>
-    </div>
-    <p style="font-size: 12px; color: #A1A1AA; line-height: 1.5; margin: 0 0 20px 0;">
-      This code expires strictly in <strong style="color:#FFFFFF;">5 minutes</strong> and allows up to 5 attempts. If you did not request this verification, disregard this email.
-    </p>
-    <div style="border-top: 1px solid #27272A; padding-top: 14px; font-family: monospace; font-size: 11px; color: #71717A;">
-      Chinmaya Kumar Mishra · Application Security · chinmayakumarmishra.sbs
-    </div>
-  </div>
-</body>
-</html>`;
+  `;
+
+  const htmlContent = buildTerminalEmailShell({
+    title: subject,
+    badge: "AUTH_GATE // VERIFY",
+    heading: "Identity Verification Token",
+    subtitle:
+      "Use the single-use 6-digit token below to verify your email address and unlock protected resume documents and direct contact channels.",
+    bodyHtml,
+    footerNote: "ZERO-TRUST GATE // TLS_SMTP_DISPATCH_OK",
+  });
 
   if (process.env.NODE_ENV === "test") {
     return { success: true, provider: "test" };
@@ -162,7 +268,8 @@ If you did not request this code, you can safely ignore this message.`;
  */
 export async function sendInquiryEmail(inquiry) {
   const masked = maskEmail(inquiry.email);
-  const subject = `[Project Inquiry] ${inquiry.service} — ${inquiry.name}`;
+  const subject = `[INQUIRY] ${inquiry.service} — ${inquiry.name}`;
+  const timestamp = new Date().toISOString();
 
   const textContent = `New Project Inquiry Received
 
@@ -179,13 +286,49 @@ Project Requirements & Scope:
 ${inquiry.description}
 ------------------------------------------------------------------
 
-Received: ${new Date().toISOString()}
+Received: ${timestamp}
 Client IP: ${inquiry.clientIp}
 `;
+
+  const bodyHtml = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #27272A;margin-bottom:18px;border-collapse:collapse;">
+      ${buildKeyValueRows([
+        ["Sender", inquiry.name],
+        ["Email", inquiry.email],
+        ["Phone / WA", inquiry.phone || "Not specified"],
+        ["Organization", inquiry.company || "Not specified"],
+        ["Service", inquiry.service],
+        ["Budget", inquiry.budget || "Not specified"],
+        ["Timeline", inquiry.timeline || "Not specified"],
+        ["Source IP", inquiry.clientIp || "unknown"],
+      ])}
+    </table>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #3F3F46;border-collapse:collapse;">
+      <tr>
+        <td style="padding:10px 14px;border-bottom:1px solid #27272A;font-family:${MONO_FONT};font-size:11px;color:#22D3EE;letter-spacing:0.08em;">
+          &gt; PAYLOAD // SCOPE_DETAILS
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:14px;font-family:${SANS_FONT};font-size:13px;line-height:1.65;color:#E4E4E7;white-space:pre-wrap;word-break:break-word;">${escapeHtml(inquiry.description)}</td>
+      </tr>
+    </table>
+  `;
+
+  const htmlContent = buildTerminalEmailShell({
+    title: subject,
+    badge: "INBOUND // SERVICE_INQUIRY",
+    heading: "New Engagement Inquiry",
+    subtitle: `Submitted via validated API endpoint at ${timestamp}. Reply directly to respond to ${inquiry.name}.`,
+    bodyHtml,
+    footerNote: `LOGGED_EVENT // SERVICE=${inquiry.service}`,
+  });
 
   return dispatchOwnerNotification({
     subject,
     textContent,
+    htmlContent,
     replyTo: inquiry.email,
     eventType: "INQUIRY_DISPATCHED",
     ip: inquiry.clientIp,
@@ -199,7 +342,8 @@ Client IP: ${inquiry.clientIp}
  */
 export async function sendContactMessageEmail(message) {
   const masked = maskEmail(message.email);
-  const subject = `[Portfolio Contact] ${message.topic} — ${message.name}`;
+  const subject = `[CONTACT] ${message.topic} — ${message.name}`;
+  const timestamp = new Date().toISOString();
 
   const textContent = `New Portfolio Contact Message
 
@@ -212,13 +356,46 @@ Message:
 ${message.message}
 ------------------------------------------------------------------
 
-Received: ${new Date().toISOString()}
+Received: ${timestamp}
 Client IP: ${message.clientIp}
 `;
+
+  const bodyHtml = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #27272A;margin-bottom:18px;border-collapse:collapse;">
+      ${buildKeyValueRows([
+        ["Sender", message.name],
+        ["Email", message.email],
+        ["Topic", message.topic],
+        ["Timestamp", timestamp],
+        ["Source IP", message.clientIp || "unknown"],
+      ])}
+    </table>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#020203;border:1px solid #3F3F46;border-collapse:collapse;">
+      <tr>
+        <td style="padding:10px 14px;border-bottom:1px solid #27272A;font-family:${MONO_FONT};font-size:11px;color:#22D3EE;letter-spacing:0.08em;">
+          &gt; PAYLOAD // MESSAGE_BODY
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:14px;font-family:${SANS_FONT};font-size:13px;line-height:1.65;color:#E4E4E7;white-space:pre-wrap;word-break:break-word;">${escapeHtml(message.message)}</td>
+      </tr>
+    </table>
+  `;
+
+  const htmlContent = buildTerminalEmailShell({
+    title: subject,
+    badge: "INBOUND // DIRECT_MESSAGE",
+    heading: "New Portfolio Message",
+    subtitle: `Submitted via verified contact pipeline. Reply directly to reach ${message.name}.`,
+    bodyHtml,
+    footerNote: `LOGGED_EVENT // TOPIC=${message.topic}`,
+  });
 
   return dispatchOwnerNotification({
     subject,
     textContent,
+    htmlContent,
     replyTo: message.email,
     eventType: "CONTACT_MESSAGE_DISPATCHED",
     ip: message.clientIp,
@@ -230,6 +407,7 @@ Client IP: ${message.clientIp}
 async function dispatchOwnerNotification({
   subject,
   textContent,
+  htmlContent,
   replyTo,
   eventType,
   ip,
@@ -271,6 +449,7 @@ async function dispatchOwnerNotification({
       replyTo,
       subject,
       text: textContent,
+      html: htmlContent,
     });
 
     logSecurityEvent({

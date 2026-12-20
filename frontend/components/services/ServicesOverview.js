@@ -55,7 +55,7 @@ export default function ServicesOverview({ onSelectService }) {
           >
             <div className="max-w-3xl mb-6">
               <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider mb-3">
-                <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-12 h-12 flex items-center justify-center shrink-0">
                   <Image
                     src="/icons/01-application-security.png"
                     alt=""
@@ -136,7 +136,7 @@ export default function ServicesOverview({ onSelectService }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-5 space-y-3">
                 <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-12 h-12 flex items-center justify-center shrink-0">
                     <Image
                       src="/icons/02-ai-llm-security.png"
                       alt=""
@@ -185,7 +185,7 @@ export default function ServicesOverview({ onSelectService }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-5 space-y-3">
                 <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-12 h-12 flex items-center justify-center shrink-0">
                     <Image
                       src="/icons/03-full-stack-engineering.png"
                       alt=""

@@ -76,14 +76,14 @@ export default function About({ education: propEducation }) {
                 <h3 className="font-array text-lg font-semibold tracking-wide text-white">
                   {item.title}
                 </h3>
-                <div className="w-11 h-11 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
                   <Image
                     src={item.iconSrc}
                     alt=""
                     aria-hidden="true"
-                    width={44}
-                    height={44}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
               </div>

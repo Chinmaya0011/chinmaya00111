@@ -51,14 +51,14 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
                   <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
                     <div>
                       <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[2px] bg-black border border-zinc-800 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
                           <Image
                             src={iconSrc}
                             alt=""
                             aria-hidden="true"
-                            width={56}
-                            height={56}
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                            width={64}
+                            height={64}
+                            className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
                           />
                         </div>
                         <span className="font-terminal text-[11px] text-zinc-500">
