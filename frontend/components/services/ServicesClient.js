@@ -3,8 +3,6 @@
 import { useState } from "react";
 import ServicesHero from "./ServicesHero";
 import ServicesOverview from "./ServicesOverview";
-import ServicesWorkflow from "./ServicesWorkflow";
-import WhyWorkWithMe from "./WhyWorkWithMe";
 import ServicesFAQ from "./ServicesFAQ";
 import ServicesInquiryForm from "./ServicesInquiryForm";
 
@@ -19,11 +17,9 @@ export default function ServicesClient() {
     <>
       <ServicesHero onSelectService={handleSelectService} />
       <ServicesOverview onSelectService={handleSelectService} />
-      <ServicesWorkflow />
-      <WhyWorkWithMe />
       <ServicesFAQ />
-      <ServicesInquiryForm 
-        selectedService={selectedService} 
+      <ServicesInquiryForm
+        selectedService={selectedService}
         onServiceChange={handleSelectService}
       />
     </>

@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
   FileDown,
   Mail,
   Github,
@@ -127,21 +126,11 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                 className="flex flex-wrap items-center gap-2.5 w-full"
               >
                 <MagneticButton
-                  as="a"
-                  href="/#projects"
-                  strength={0.15}
-                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-array font-semibold uppercase text-xs tracking-wider transition-colors items-center gap-2"
-                >
-                  <span>Projects</span>
-                  <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                </MagneticButton>
-
-                <MagneticButton
                   as="button"
                   type="button"
                   onClick={() => setResumeModalOpen(true)}
                   strength={0.15}
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-array font-semibold uppercase text-xs tracking-wider hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-array font-semibold uppercase text-xs tracking-wider transition-colors items-center gap-2"
                 >
                   <FileDown aria-hidden="true" className="w-4 h-4" />
                   <span>Resume</span>
@@ -149,7 +138,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
                 <a
                   href="/#contact"
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-zinc-300 font-array font-semibold uppercase text-xs tracking-wider hover:border-white hover:text-white transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-array font-semibold uppercase text-xs tracking-wider hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
                 >
                   <Mail aria-hidden="true" className="w-4 h-4" />
                   <span>Contact</span>
@@ -191,7 +180,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
               >
                 <motion.div
                   style={shouldReduceMotion ? {} : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="rounded-[2px] bg-[#0B0B0D] border border-zinc-700 overflow-hidden"
+                  className="group rounded-[2px] bg-[#0B0B0D] border border-zinc-700 hover:border-zinc-500 overflow-hidden transition-colors"
                 >
                   <div className="p-3 bg-[#0B0B0D]">
                     <div className="relative aspect-[5/5] w-full overflow-hidden bg-[#020203] border border-zinc-800">
@@ -201,7 +190,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                         fill
                         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 50vw, 380px"
                         priority
-                        className="object-cover object-top filter grayscale contrast-[1.18] brightness-[0.95]"
+                        className="object-cover object-top filter grayscale contrast-[1.18] brightness-[0.95] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-[filter] duration-500 ease-out"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent pointer-events-none" />
                       <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
@@ -212,17 +201,6 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                           Application Security Engineer
                         </span>
                       </div>
-                    </div>
-                  </div>
-
-                  <div className="px-4 pb-3.5 pt-1 space-y-1.5 font-terminal text-[11px] uppercase tracking-wider">
-                    <div className="flex items-center justify-between gap-2 py-1 border-b border-zinc-800">
-                      <span className="text-zinc-500">Role</span>
-                      <span className="text-white text-right">Secure Code LLC</span>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-zinc-500">Location</span>
-                      <span className="text-zinc-300 text-right">Bhubaneswar, India</span>
                     </div>
                   </div>
                 </motion.div>

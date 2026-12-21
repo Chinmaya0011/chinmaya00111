@@ -31,10 +31,11 @@ import {
 } from "@/lib/accessSessionClient";
 
 const TOPICS = [
-  "Application Security / Code Audit",
+  "Web Application Development",
+  "Application Security Assessment",
+  "API Penetration Testing",
   "AI & LLM Security Review",
-  "Full-Stack Development Project",
-  "Application Development & Fixes",
+  "Application Security / Code Audit",
   "Full-Time Role / Technical Collaboration",
   "Security Disclosure / Privacy Inquiry",
 ];

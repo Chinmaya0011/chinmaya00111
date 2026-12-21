@@ -115,69 +115,79 @@ export default function Projects({ projects: propProjects }) {
             aria-labelledby={`project-tab-${activeFilter}`}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
           >
-            {filteredProjects.map((proj, idx) => (
-              <div key={proj.id} data-gsap-card className="h-full">
-                <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
-                  <div>
-                    <div className="flex items-center justify-between pb-3 mb-5 border-b border-zinc-800">
-                      <div className="flex items-center gap-2 text-zinc-400 font-terminal text-[11px] uppercase tracking-wider">
-                        <FolderGit2 aria-hidden="true" className="w-4 h-4 text-white" />
-                        <span>{String(idx + 1).padStart(2, "0")}</span>
+            {filteredProjects.map((proj, idx) => {
+              const showExternalLinks = proj.id === "booksaathi" && (proj.liveUrl || proj.githubUrl);
+
+              return (
+                <div key={proj.id} data-gsap-card className="h-full">
+                  <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
+                    <div>
+                      <div className="flex items-center justify-between pb-3 mb-5 border-b border-zinc-800">
+                        <div className="flex items-center gap-2 text-zinc-400 font-terminal text-[11px] uppercase tracking-wider">
+                          <FolderGit2 aria-hidden="true" className="w-4 h-4 text-white" />
+                          <span>{String(idx + 1).padStart(2, "0")}</span>
+                        </div>
+                        <span className="text-zinc-400 font-terminal text-[11px] uppercase tracking-wider">
+                          {proj.status || "Project"}
+                        </span>
                       </div>
-                      <span className="text-zinc-400 font-terminal text-[11px] uppercase tracking-wider">
-                        {proj.status || "Project"}
-                      </span>
+
+                      <h3 className="heading-optical text-xl sm:text-[1.35rem] font-semibold text-white font-array tracking-wide mb-2">
+                        {proj.title}
+                      </h3>
+
+                      <p className="text-sm text-zinc-300 font-sans leading-relaxed mb-6">
+                        {proj.description || proj.subtitle}
+                      </p>
                     </div>
 
-                    <h3 className="heading-optical text-xl sm:text-[1.35rem] font-semibold text-white font-array tracking-wide mb-2">
-                      {proj.title}
-                    </h3>
+                    <div className="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+                      {showExternalLinks ? (
+                        <div className="flex items-center gap-2">
+                          {proj.liveUrl && (
+                            <a
+                              href={proj.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="min-h-[40px] py-1.5 px-3 rounded-[2px] bg-[#050505] hover:bg-white border border-zinc-700 hover:border-white text-white hover:text-[#050505] text-[11px] font-mono uppercase tracking-wider font-bold transition-colors flex items-center gap-1.5"
+                            >
+                              <span>Live</span>
+                              <ExternalLink aria-hidden="true" className="w-3 h-3" />
+                            </a>
+                          )}
 
-                    <p className="text-sm sm:text-base text-zinc-300 font-hand leading-relaxed mb-6">
-                      {proj.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      {proj.liveUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[40px] py-1.5 px-3 rounded-[2px] bg-[#050505] hover:bg-white border border-zinc-700 hover:border-white text-white hover:text-[#050505] text-[11px] font-mono uppercase tracking-wider font-bold transition-colors flex items-center gap-1.5"
-                        >
-                          <span>Live</span>
-                          <ExternalLink aria-hidden="true" className="w-3 h-3" />
-                        </a>
+                          {proj.githubUrl && (
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#050505] hover:bg-white border border-zinc-800 hover:border-white text-zinc-400 hover:text-[#050505] transition-colors"
+                              title="GitHub"
+                              aria-label={`GitHub Repository for ${proj.title}`}
+                            >
+                              <Github aria-hidden="true" className="w-4 h-4" />
+                            </a>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-[11px] font-terminal uppercase tracking-wider text-zinc-500">
+                          {proj.technologies?.[0] || "Architecture"}
+                        </span>
                       )}
 
-                      {proj.githubUrl && (
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#050505] hover:bg-white border border-zinc-800 hover:border-white text-zinc-400 hover:text-[#050505] transition-colors"
-                          title="GitHub"
-                          aria-label={`GitHub Repository for ${proj.title}`}
-                        >
-                          <Github aria-hidden="true" className="w-4 h-4" />
-                        </a>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(proj)}
+                        className="min-h-[40px] px-2.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-white hover:underline flex items-center gap-1 ml-auto"
+                      >
+                        <span>Details</span>
+                        <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(proj)}
-                      className="min-h-[40px] px-2.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-white hover:underline flex items-center gap-1"
-                    >
-                      <span>Details</span>
-                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </SpotlightCard>
-              </div>
-            ))}
+                  </SpotlightCard>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

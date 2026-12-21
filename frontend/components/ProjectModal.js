@@ -96,23 +96,23 @@ export default function ProjectModal({ project, onClose }) {
 
           <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              {project.githubUrl && (
+              {project.id === "booksaathi" && project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[42px] px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono text-white transition-colors flex items-center gap-1.5"
+                  className="min-h-[42px] px-4 py-2 rounded-[2px] bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono text-white transition-colors flex items-center gap-1.5"
                 >
                   <Github aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>GitHub</span>
                 </a>
               )}
-              {project.liveUrl && (
+              {project.id === "booksaathi" && project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[42px] px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors flex items-center gap-1.5"
+                  className="min-h-[42px] px-4 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors flex items-center gap-1.5"
                 >
                   <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>Live</span>
@@ -122,7 +122,7 @@ export default function ProjectModal({ project, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[42px] px-3 text-xs text-zinc-400 hover:text-white transition-colors font-terminal"
+              className="min-h-[42px] px-3 text-xs text-zinc-400 hover:text-white transition-colors font-terminal ml-auto"
             >
               Close
             </button>

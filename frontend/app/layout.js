@@ -209,25 +209,23 @@ const structuredData = {
       },
     },
     {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "@id": `${siteUrl}/#github-scanner`,
       name: "GitHub Security Scanner",
+      applicationCategory: "SecurityApplication",
       description:
-        "Connects GitHub repositories with automated Semgrep security scanning workflows and a Next.js vulnerability dashboard.",
-      codeRepository: "https://github.com/chinmaya0011/github-scanner-platform",
-      programmingLanguage: ["JavaScript", "Node.js", "Express.js", "Next.js"],
+        "Scans connected GitHub repositories to find vulnerabilities in source code and run automated static analysis checks from a unified dashboard.",
       author: {
         "@id": `${siteUrl}/#person`,
       },
     },
     {
-      "@type": "SoftwareSourceCode",
+      "@type": "SoftwareApplication",
       "@id": `${siteUrl}/#ai-github-assistant`,
-      name: "AI GitHub Repository Assistant",
+      name: "AI GitHub Repository Chatbot",
+      applicationCategory: "DeveloperApplication",
       description:
-        "Lets developers interact with their GitHub repositories through LLM-powered, RAG-based workflows.",
-      codeRepository: "https://github.com/chinmaya0011/ai-github-chatbot",
-      programmingLanguage: ["JavaScript", "Next.js", "Express.js", "OpenAI API"],
+        "Connects directly as a GitHub App so developers can chat with their repository code and receive fix suggestions and remediation guidance.",
       author: {
         "@id": `${siteUrl}/#person`,
       },
@@ -237,7 +235,7 @@ const structuredData = {
       "@id": `${siteUrl}/#booksaathi`,
       name: "BookSaathi",
       description:
-        "A multi-tenant practice management web application with appointment scheduling, organization management, Socket.IO updates, and payment integration.",
+        "A multi-profession SaaS platform where professionals create personalized booking links and share them with customers for easy appointment booking.",
       codeRepository: "https://github.com/chinmaya0011/booksaathi-saas",
       programmingLanguage: ["JavaScript", "Next.js", "React", "Node.js", "MongoDB"],
       author: {

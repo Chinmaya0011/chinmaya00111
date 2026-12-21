@@ -16,12 +16,12 @@ export default function Services({ servicesData: propServicesData }) {
   useSectionTransition(sectionRef);
 
   const serviceIcons = {
+    "web-app-dev": "/icons/03-full-stack-engineering.png",
     "app-security": "/icons/01-application-security.png",
+    pentest: "/icons/04-threat-modeling.png",
     "ai-llm-sec": "/icons/02-ai-llm-security.png",
     "fullstack-dev": "/icons/03-full-stack-engineering.png",
     "app-dev": "/icons/06-practical-remediation.png",
-    "web-app-dev": "/icons/03-full-stack-engineering.png",
-    "freelance-engineering": "/icons/06-practical-remediation.png",
   };
 
   const handleInquireClick = (e, topic) => {

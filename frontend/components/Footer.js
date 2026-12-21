@@ -63,9 +63,9 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono uppercase tracking-wider">
             <a href="/#projects" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Projects</a>
             <a href="/#expertise" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Expertise</a>
+            <a href="/blogs" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Writing</a>
             <a href="/#experience" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Experience</a>
             <a href="/services" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Services</a>
-            <a href="/blogs" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Writing</a>
             <a href="/security" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Security</a>
             <a href="/privacy" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Privacy</a>
             <button

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -28,7 +28,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
     email: "",
     phone: "",
     company: "",
-    service: selectedService || "Application Security Assessment",
+    service: selectedService || "Web Application Development",
     budget: "",
     timeline: "",
     description: "",
@@ -41,9 +41,11 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
-  if (selectedService && formData.service !== selectedService && !formData.userChangedService) {
-    setFormData((prev) => ({ ...prev, service: selectedService }));
-  }
+  useEffect(() => {
+    if (selectedService) {
+      setFormData((prev) => ({ ...prev, service: selectedService }));
+    }
+  }, [selectedService]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -53,7 +55,6 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
-      userChangedService: name === "service" ? true : prev.userChangedService,
     }));
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: "" }));
@@ -135,7 +136,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
       email: "",
       phone: "",
       company: "",
-      service: "Application Security Assessment",
+      service: "Web Application Development",
       budget: "",
       timeline: "",
       description: "",
@@ -151,14 +152,15 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
     <section
       ref={sectionRef}
       id="inquiry"
-      className="py-16 md:py-20 relative border-t border-zinc-800 bg-[#09090B] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-8">
           <EditorialHeading
             as="h2"
-            text="Inquiry"
+            text="Start an Inquiry"
+            highlightWord="Inquiry"
             className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
@@ -166,18 +168,18 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
         <div className="max-w-3xl">
           <div
             data-gsap-item
-            className="rounded-xl bg-[#111114] border border-zinc-800 p-5 sm:p-8 relative overflow-hidden"
+            className="rounded-[2px] bg-[#0B0B0D] border border-zinc-800 p-5 sm:p-8 relative overflow-hidden"
           >
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-800 text-xs font-terminal">
               <div className="flex items-center gap-2 text-white font-semibold">
                 <ShieldCheck aria-hidden="true" className="w-4 h-4" />
-                <span>VALIDATED INQUIRY</span>
+                <span>PROJECT &amp; SECURITY INQUIRY</span>
               </div>
               <span className="text-zinc-400 hidden sm:inline">Reply &lt; 24h</span>
             </div>
 
             {errorMessage && (
-              <div className="p-4 rounded-lg bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white font-sans flex items-start gap-3 mb-6">
+              <div className="p-4 rounded-[2px] bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white font-sans flex items-start gap-3 mb-6">
                 <AlertCircle className="w-5 h-5 text-white shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold block font-mono">Submission Error</span>
@@ -188,7 +190,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
 
             {isSuccess ? (
               <div className="py-8 text-center space-y-5">
-                <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-700 text-white mx-auto flex items-center justify-center">
+                <div className="w-12 h-12 rounded-[2px] bg-zinc-900 border border-zinc-700 text-white mx-auto flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
 
@@ -199,7 +201,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[42px] px-5 py-2 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-white text-white text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2"
+                  className="min-h-[42px] px-5 py-2 rounded-[2px] bg-zinc-900 border border-zinc-700 hover:border-white text-white text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2"
                 >
                   <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>New Inquiry</span>
@@ -235,8 +237,8 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         maxLength={100}
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="John Doe"
-                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
+                        placeholder="Your full name"
+                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
                       />
                       <User aria-hidden="true" className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -259,8 +261,8 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         maxLength={254}
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="john@company.com"
-                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
+                        placeholder="you@company.com"
+                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
                       />
                       <Mail aria-hidden="true" className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -285,7 +287,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
+                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
                       />
                       <Phone aria-hidden="true" className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -304,8 +306,8 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                         maxLength={100}
                         value={formData.company}
                         onChange={handleChange}
-                        placeholder="Company"
-                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
+                        placeholder="Company or team"
+                        className="w-full min-h-[42px] px-4 py-2 pl-10 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors"
                       />
                       <Building2 aria-hidden="true" className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -322,13 +324,13 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     required
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full min-h-[42px] px-4 py-2 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
+                    className="w-full min-h-[42px] px-4 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
                   >
+                    <option value="Web Application Development">Web &amp; Application Development</option>
                     <option value="Application Security Assessment">Application Security</option>
-                    <option value="API Penetration Testing">API Security Testing</option>
-                    <option value="Secure Code Review">AI &amp; LLM Security / Code Review</option>
-                    <option value="Web Application Development">Full-Stack Development</option>
-                    <option value="Other">Application Maintenance</option>
+                    <option value="API Penetration Testing">Penetration Testing</option>
+                    <option value="Secure Code Review">AI &amp; LLM Security</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
 
@@ -342,7 +344,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full min-h-[42px] px-4 py-2 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
                     >
                       <option value="">Select range...</option>
                       <option value="Below ₹10,000">Below ₹10,000</option>
@@ -363,7 +365,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                       name="timeline"
                       value={formData.timeline}
                       onChange={handleChange}
-                      className="w-full min-h-[42px] px-4 py-2 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white transition-colors"
                     >
                       <option value="">Select timeline...</option>
                       <option value="ASAP">ASAP</option>
@@ -392,8 +394,8 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     maxLength={3000}
                     value={formData.description}
                     onChange={handleChange}
-                    placeholder="Scope or requirements..."
-                    className="w-full p-3.5 rounded-lg bg-[#050507] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors leading-relaxed"
+                    placeholder="Briefly describe your application, scope, or goals..."
+                    className="w-full p-3.5 rounded-[2px] bg-[#050505] border border-zinc-800 focus:border-white text-xs sm:text-sm text-white placeholder-zinc-600 transition-colors leading-relaxed"
                   />
                   {fieldErrors.description && (
                     <p className="text-[11px] text-white font-terminal mt-1">{fieldErrors.description}</p>
@@ -407,7 +409,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                       name="consent"
                       checked={formData.consent}
                       onChange={handleChange}
-                      className="mt-1 w-4 h-4 rounded border-zinc-700 bg-[#050507] text-white focus:ring-white cursor-pointer"
+                      className="mt-1 w-4 h-4 rounded-[2px] border-zinc-700 bg-[#050505] text-white focus:ring-white cursor-pointer"
                     />
                     <span className="text-xs text-zinc-400 font-sans leading-relaxed group-hover:text-white transition-colors">
                       I acknowledge the{" "}
@@ -427,7 +429,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     {...buttonMotionProps}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full min-h-[44px] py-3 px-6 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-60 text-[#09090B] font-mono text-xs sm:text-sm font-bold tracking-wide transition-colors flex items-center justify-center gap-2"
+                    className="w-full min-h-[44px] py-3 px-6 rounded-[2px] bg-white hover:bg-zinc-200 disabled:opacity-60 text-[#050505] font-array uppercase text-xs sm:text-sm font-semibold tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>Sending...</span>

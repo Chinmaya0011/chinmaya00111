@@ -1,21 +1,74 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import {
-  Globe,
-  Code2,
-  CheckCircle2,
-  ArrowRight,
-  AlertCircle,
-  Server,
-  Check,
-} from "lucide-react";
-import { buttonMotionProps } from "@/lib/motion";
+import { ArrowRight, ShieldCheck, Globe, Crosshair, Cpu, Check } from "lucide-react";
 import SectionDivider from "../SectionDivider";
 import EditorialHeading from "../EditorialHeading";
+import SpotlightCard from "../ui/SpotlightCard";
 import { useSectionTransition } from "@/lib/gsap";
+
+const serviceCatalog = [
+  {
+    number: "01",
+    id: "web-app-dev",
+    title: "Web & Application Development",
+    selectValue: "Web Application Development",
+    icon: Globe,
+    summary:
+      "End-to-end engineering for web applications, SaaS platforms, dashboards, and scalable backend APIs built with security boundaries in mind.",
+    deliverables: [
+      "Custom web apps & SaaS platforms (Next.js, React, Node.js)",
+      "REST API architecture, database design & integrations",
+      "Feature upgrades, bug fixing & production hardening",
+    ],
+    note: null,
+  },
+  {
+    number: "02",
+    id: "app-security",
+    title: "Application Security",
+    selectValue: "Application Security Assessment",
+    icon: ShieldCheck,
+    summary:
+      "Proactive security reviews of web applications, backend APIs, and source code to catch design, session, and authorization flaws before release.",
+    deliverables: [
+      "Authentication, session & role-based access control reviews",
+      "Manual source code review paired with Semgrep SAST workflows",
+      "Actionable remediation guidance & fix verification",
+    ],
+    note: "Performed strictly under written authorization and an agreed scope.",
+  },
+  {
+    number: "03",
+    id: "pentest",
+    title: "Penetration Testing",
+    selectValue: "API Penetration Testing",
+    icon: Crosshair,
+    summary:
+      "Authorized black-box and grey-box penetration testing for web applications and APIs to validate real-world exploitability and business-logic risks.",
+    deliverables: [
+      "OWASP Top 10 & API Top 10 testing (IDOR/BOLA, injection, XSS)",
+      "Multi-tenant isolation & privilege escalation checks",
+      "Reproducible PoC report with severity ratings & code fixes",
+    ],
+    note: "Performed strictly under written authorization and an agreed scope.",
+  },
+  {
+    number: "04",
+    id: "ai-llm-sec",
+    title: "AI & LLM Security",
+    selectValue: "Secure Code Review",
+    icon: Cpu,
+    summary:
+      "Targeted security assessments for LLM-powered features, RAG pipelines, and AI agents to protect sensitive data and tool-execution boundaries.",
+    deliverables: [
+      "Direct and indirect prompt injection testing",
+      "RAG retrieval permission & cross-tenant data leakage checks",
+      "AI tool-calling authorization & output handling reviews",
+    ],
+    note: "Performed strictly under written authorization and an agreed scope.",
+  },
+];
 
 export default function ServicesOverview({ onSelectService }) {
   const sectionRef = useRef(null);
@@ -35,197 +88,82 @@ export default function ServicesOverview({ onSelectService }) {
     <section
       ref={sectionRef}
       id="services-overview"
-      className="py-16 md:py-20 relative border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A] scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl mb-10">
+        <div className="mb-8">
           <EditorialHeading
             as="h2"
-            text="Scope & Deliverables"
-            highlightWord="Deliverables"
-            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] mb-2 font-array"
+            text="What I Provide"
+            highlightWord="Provide"
+            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
           />
         </div>
 
-        <div className="space-y-6">
-          <div
-            data-gsap-card
-            className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800 hover:border-zinc-600 transition-colors"
-          >
-            <div className="max-w-3xl mb-6">
-              <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider mb-3">
-                <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                  <Image
-                    src="/icons/01-application-security.png"
-                    alt=""
-                    aria-hidden="true"
-                    width={44}
-                    height={44}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <span>01 // Application Security</span>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {serviceCatalog.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div key={service.id} data-gsap-card className="h-full">
+                <SpotlightCard className="p-6 sm:p-7 bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-zinc-800">
+                      <div className="flex items-center gap-2.5">
+                        <Icon aria-hidden="true" className="w-4 h-4 text-white" />
+                        <span className="font-terminal text-[11px] uppercase tracking-wider text-zinc-400">
+                          Service {service.number}
+                        </span>
+                      </div>
+                      {service.note && (
+                        <span className="font-terminal text-[10px] uppercase tracking-wider text-zinc-400 border border-zinc-800 px-2 py-0.5 bg-[#050505]">
+                          Authorized Scope
+                        </span>
+                      )}
+                    </div>
 
-              <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array mb-2">
-                Web &amp; API Security Reviews
-              </h3>
-            </div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array mb-2.5">
+                      {service.title}
+                    </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="p-4 rounded-lg bg-[#09090B] border border-zinc-800">
-                <div className="flex items-center gap-2 text-xs font-terminal font-bold text-white uppercase tracking-wider mb-2.5 pb-2 border-b border-zinc-800">
-                  <Globe aria-hidden="true" className="w-3.5 h-3.5" />
-                  <span>Web Security</span>
-                </div>
-                <ul className="space-y-1.5 text-xs text-zinc-400 font-sans">
-                  <li>OWASP Top 10 assessments</li>
-                  <li>Auth &amp; session checks</li>
-                  <li>SQLi &amp; XSS verification</li>
-                </ul>
-              </div>
+                    <p className="text-sm text-zinc-300 font-sans leading-relaxed mb-5">
+                      {service.summary}
+                    </p>
 
-              <div className="p-4 rounded-lg bg-[#09090B] border border-zinc-800">
-                <div className="flex items-center gap-2 text-xs font-terminal font-bold text-white uppercase tracking-wider mb-2.5 pb-2 border-b border-zinc-800">
-                  <Server aria-hidden="true" className="w-3.5 h-3.5" />
-                  <span>API Security</span>
-                </div>
-                <ul className="space-y-1.5 text-xs text-zinc-400 font-sans">
-                  <li>IDOR / BOLA testing</li>
-                  <li>Tenant isolation &amp; RBAC</li>
-                  <li>Input &amp; payload review</li>
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-lg bg-[#09090B] border border-zinc-800">
-                <div className="flex items-center gap-2 text-xs font-terminal font-bold text-white uppercase tracking-wider mb-2.5 pb-2 border-b border-zinc-800">
-                  <Code2 aria-hidden="true" className="w-3.5 h-3.5" />
-                  <span>Code Review</span>
-                </div>
-                <ul className="space-y-1.5 text-xs text-zinc-400 font-sans">
-                  <li>Manual backend route review</li>
-                  <li>Semgrep SAST rule sweeps</li>
-                  <li>Fix diffs &amp; retest</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-zinc-800">
-              <div className="flex items-center gap-2 text-xs text-zinc-400 font-sans">
-                <AlertCircle aria-hidden="true" className="w-4 h-4 text-white shrink-0" />
-                <span>Written authorization &amp; agreed scope required.</span>
-              </div>
-
-              <motion.button
-                type="button"
-                {...buttonMotionProps}
-                onClick={() => handleCtaClick("Application Security Assessment")}
-                className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] font-mono text-xs font-bold tracking-wide transition-colors inline-flex items-center justify-center gap-2 shrink-0"
-              >
-                <span>Request AppSec Review</span>
-                <ArrowRight aria-hidden="true" className="w-4 h-4" />
-              </motion.button>
-            </div>
-          </div>
-
-          <div
-            data-gsap-card
-            className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800 hover:border-zinc-600 transition-colors"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                    <Image
-                      src="/icons/02-ai-llm-security.png"
-                      alt=""
-                      aria-hidden="true"
-                      width={44}
-                      height={44}
-                      className="w-full h-full object-contain"
-                    />
+                    <ul className="space-y-2 mb-6">
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 font-sans">
+                          <Check aria-hidden="true" className="w-4 h-4 text-white shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <span>02 // AI &amp; LLM Security</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">
-                  AI, RAG &amp; Prompt Security
-                </h3>
-                <motion.button
-                  type="button"
-                  {...buttonMotionProps}
-                  onClick={() => handleCtaClick("Secure Code Review")}
-                  className="min-h-[42px] px-4 py-2 rounded-lg bg-zinc-900 hover:bg-white border border-zinc-700 hover:border-white text-white hover:text-[#09090B] font-mono text-xs font-bold transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Request AI Review</span>
-                  <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                </motion.button>
-              </div>
 
-              <div className="lg:col-span-7 bg-[#09090B] p-5 rounded-lg border border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {[
-                  "Prompt injection testing",
-                  "RAG permission boundaries",
-                  "Data leakage analysis",
-                  "Tool-calling authorization",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-zinc-300 font-sans">
-                    <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+                  <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                    {service.note ? (
+                      <span className="text-[11px] font-terminal text-zinc-500">
+                        {service.note}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-terminal text-zinc-500">
+                        Milestone or ongoing delivery
+                      </span>
+                    )}
 
-          <div
-            data-gsap-card
-            className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800 hover:border-zinc-600 transition-colors"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="flex items-center gap-3 text-white font-terminal text-xs font-bold uppercase tracking-wider">
-                  <div className="w-12 h-12 flex items-center justify-center shrink-0">
-                    <Image
-                      src="/icons/03-full-stack-engineering.png"
-                      alt=""
-                      aria-hidden="true"
-                      width={44}
-                      height={44}
-                      className="w-full h-full object-contain"
-                    />
+                    <button
+                      type="button"
+                      onClick={() => handleCtaClick(service.selectValue)}
+                      className="min-h-[40px] px-4 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-mono text-[11px] uppercase tracking-wider font-bold transition-colors inline-flex items-center gap-1.5 ml-auto"
+                    >
+                      <span>Inquire</span>
+                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </button>
                   </div>
-                  <span>03 // Hardened Systems</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-wide font-array">
-                  Web Apps, SaaS &amp; APIs
-                </h3>
-                <motion.button
-                  type="button"
-                  {...buttonMotionProps}
-                  onClick={() => handleCtaClick("Web Application Development")}
-                  className="min-h-[42px] px-4 py-2 rounded-lg bg-zinc-900 hover:bg-white border border-zinc-700 hover:border-white text-white hover:text-[#09090B] font-mono text-xs font-bold transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Discuss Build</span>
-                  <ArrowRight aria-hidden="true" className="w-4 h-4" />
-                </motion.button>
+                </SpotlightCard>
               </div>
-
-              <div className="lg:col-span-7 bg-[#09090B] p-5 rounded-lg border border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {[
-                  "Next.js & React dashboards",
-                  "Node.js & MongoDB APIs",
-                  "Multi-tenant RBAC & Auth",
-                  "Socket.IO & Docker deploys",
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-zinc-300 font-sans">
-                    <Check aria-hidden="true" className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

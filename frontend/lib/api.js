@@ -60,6 +60,36 @@ function redactServicesCta(rawCta) {
   };
 }
 
+function normalizeProjects(list) {
+  if (!Array.isArray(list) || list.length === 0) return fallbackProjects;
+  const overrides = new Map(fallbackProjects.map((p) => [p.id, p]));
+  return list.map((item) => {
+    const fallback = overrides.get(item.id);
+    if (!fallback) return item;
+    return {
+      ...item,
+      title: fallback.title,
+      subtitle: fallback.subtitle,
+      description: fallback.description,
+      problem: fallback.problem,
+      implementation: fallback.implementation,
+      securityConsiderations: fallback.securityConsiderations,
+      technologies: fallback.technologies,
+      githubUrl: fallback.githubUrl,
+      liveUrl: fallback.liveUrl,
+    };
+  });
+}
+
+function normalizeExperiences(list) {
+  if (!Array.isArray(list) || list.length === 0) return fallbackExperiences;
+  const byId = new Map(list.map((exp) => [exp.id, exp]));
+  return fallbackExperiences.map((fallback) => {
+    const remote = byId.get(fallback.id);
+    return remote ? { ...remote, company: fallback.company, role: fallback.role, period: fallback.period, location: fallback.location } : fallback;
+  });
+}
+
 /**
  * Fetch complete portfolio data from backend API with fallback (redacting private PII)
  */
@@ -76,6 +106,9 @@ export async function fetchPortfolio() {
       return {
         ...json.data,
         personalInfo: redactPersonalInfo(json.data.personalInfo),
+        projects: normalizeProjects(json.data.projects),
+        experiences: normalizeExperiences(json.data.experiences),
+        servicesData: fallbackServicesData,
         servicesCta: redactServicesCta(json.data.servicesCta),
       };
     }

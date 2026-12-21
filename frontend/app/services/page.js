@@ -7,14 +7,14 @@ const siteUrl = "https://www.chinmayakumarmishra.sbs";
 export const metadata = {
   title: "Services",
   description:
-    "Authorized application security reviews, AI & LLM security reviews, and hardened full-stack development (React, Next.js, Node.js, MongoDB) by Chinmaya Kumar Mishra.",
+    "Web & application development, authorized application security reviews, penetration testing, and AI & LLM security by Chinmaya Kumar Mishra.",
   alternates: {
     canonical: `${siteUrl}/services`,
   },
   openGraph: {
     title: "Services | Chinmaya Kumar Mishra",
     description:
-      "Authorized application security reviews, AI & LLM security reviews, and full-stack development.",
+      "Web & application development, authorized application security reviews, penetration testing, and AI & LLM security.",
     url: `${siteUrl}/services`,
     siteName: "Chinmaya Kumar Mishra Portfolio",
     locale: "en_IN",
@@ -73,9 +73,27 @@ const servicesStructuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
+              name: "Web & Application Development",
+              description:
+                "Custom web applications, SaaS platforms, admin dashboards, backend APIs, database integration, and ongoing maintenance.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
               name: "Application Security",
               description:
-                "Authorized web application security reviews, API security testing, authentication and authorization reviews, IDOR/BOLA testing, OWASP Top 10 assessments, and secure code review.",
+                "Authorized application security reviews, authentication and authorization checks, and manual + Semgrep SAST code reviews.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Penetration Testing",
+              description:
+                "Authorized web application and API penetration testing covering OWASP Top 10, IDOR/BOLA, injection flaws, and business logic risks.",
             },
           },
           {
@@ -84,25 +102,7 @@ const servicesStructuredData = {
               "@type": "Service",
               name: "AI & LLM Security",
               description:
-                "Authorized AI application security reviews, prompt injection testing, RAG security reviews, data leakage analysis, and AI tool-calling authorization checks.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Full-Stack Development",
-              description:
-                "Business websites, web applications, SaaS platforms, admin dashboards, backend APIs, database integration, deployment and maintenance.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Application Development",
-              description:
-                "Custom application development, frontend and backend builds, third-party API integrations, improvements, and bug fixing.",
+                "Authorized AI application security reviews, prompt injection testing, RAG permission checks, data leakage analysis, and tool-calling authorization.",
             },
           },
         ],

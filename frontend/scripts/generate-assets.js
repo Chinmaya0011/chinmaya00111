@@ -2,7 +2,7 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
-// 1. Create Editorial OpenGraph Image SVG (1200 x 630)
+// 1. Create Editorial Monochrome OpenGraph Image SVG (1200 x 630)
 function createOgSvg(photoBase64) {
   const width = 1200;
   const height = 630;
@@ -11,85 +11,88 @@ function createOgSvg(photoBase64) {
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="avatar-clip">
-      <rect x="760" y="70" width="370" height="490" rx="24" />
+      <rect x="780" y="70" width="350" height="490" rx="4" />
     </clipPath>
+    <pattern id="og-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#FFFFFF" fill-opacity="0.12" />
+    </pattern>
   </defs>
 
-  <!-- Editorial Warm Canvas Background -->
-  <rect width="${width}" height="${height}" fill="#FAF9F6"/>
+  <!-- Monochrome Dark Canvas Background (#050505) -->
+  <rect width="${width}" height="${height}" fill="#050505"/>
+  <rect width="${width}" height="${height}" fill="url(#og-dots)"/>
 
-  <!-- Subtle grid lines -->
-  <line x1="70" y1="0" x2="70" y2="${height}" stroke="#E7E5E0" stroke-width="1" />
-  <line x1="${width - 70}" y1="0" x2="${width - 70}" y2="${height}" stroke="#E7E5E0" stroke-width="1" />
-  <line x1="0" y1="70" x2="${width}" y2="70" stroke="#E7E5E0" stroke-width="1" />
-  <line x1="0" y1="${height - 70}" x2="${width}" y2="${height - 70}" stroke="#E7E5E0" stroke-width="1" />
+  <!-- Subtle hairline grid lines -->
+  <line x1="70" y1="0" x2="70" y2="${height}" stroke="#26262A" stroke-width="1" />
+  <line x1="${width - 70}" y1="0" x2="${width - 70}" y2="${height}" stroke="#26262A" stroke-width="1" />
+  <line x1="0" y1="70" x2="${width}" y2="70" stroke="#26262A" stroke-width="1" />
+  <line x1="0" y1="${height - 70}" x2="${width}" y2="${height - 70}" stroke="#26262A" stroke-width="1" />
 
-  <!-- Inner Card Frame -->
-  <rect x="70" y="70" width="1060" height="490" rx="20" fill="#FFFFFF" stroke="#E7E5E0" stroke-width="1.5"/>
+  <!-- Inner Card Frame (#0B0B0D) -->
+  <rect x="70" y="70" width="1060" height="490" rx="4" fill="#0B0B0D" stroke="#26262A" stroke-width="1.5"/>
 
   <!-- Left Content Column -->
   <!-- Top Badge -->
-  <g transform="translate(120, 115)">
-    <rect width="44" height="44" rx="10" fill="#171717"/>
-    <text x="7" y="31" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" letter-spacing="-1">C<tspan fill="#3B5BFF">M</tspan></text>
+  <g transform="translate(115, 115)">
+    <rect width="48" height="44" rx="2" fill="#FFFFFF"/>
+    <text x="24" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="19" fill="#050505" letter-spacing="0.5">CM</text>
     
-    <g transform="translate(56, 12)">
-      <circle cx="6" cy="10" r="4" fill="#3B5BFF" />
-      <text x="18" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#3B5BFF" letter-spacing="1.5">
-        FULL STACK DEVELOPER // APPLICATION SECURITY
+    <g transform="translate(64, 12)">
+      <rect x="0" y="7" width="7" height="7" fill="#FFFFFF" />
+      <text x="18" y="15" font-family="monospace" font-size="12" font-weight="600" fill="#A1A1AA" letter-spacing="1.5">
+        APPLICATION SECURITY // FULL-STACK ENGINEERING
       </text>
     </g>
   </g>
 
   <!-- Name -->
-  <text x="120" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" fill="#171717" letter-spacing="-1">
+  <text x="115" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF" letter-spacing="-0.5">
     Chinmaya Kumar Mishra
   </text>
 
   <!-- Professional Title -->
-  <text x="120" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#3B5BFF">
-    Full Stack Developer | Application Security Engineer
+  <text x="115" y="276" font-family="monospace" font-size="19" font-weight="600" fill="#E4E4E7">
+    Application Security Engineer &amp; Software Builder
   </text>
 
   <!-- Tagline -->
-  <text x="120" y="325" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#171717">
-    &#8220;Building Modern Web Applications. Securing Production Systems.&#8221;
+  <text x="115" y="334" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#FFFFFF">
+    Securing web apps, APIs, and AI-enabled systems.
   </text>
 
   <!-- Bio Summary -->
-  <text x="120" y="375" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#666666">
-    Full Stack engineering with React, Next.js, Node.js, and REST APIs,
+  <text x="115" y="384" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#A1A1AA">
+    Web &amp; API security assessments, penetration testing, SAST workflows,
   </text>
-  <text x="120" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#666666">
-    reinforced with secure code review and defensive web security in Odisha, India.
+  <text x="115" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#A1A1AA">
+    AI/LLM security reviews, and production Next.js / Node.js engineering.
   </text>
 
   <!-- Divider -->
-  <line x1="120" y1="440" x2="690" y2="440" stroke="#E7E5E0" stroke-width="1.5"/>
+  <line x1="115" y1="452" x2="730" y2="452" stroke="#26262A" stroke-width="1.5"/>
 
   <!-- Footer Metadata -->
-  <g transform="translate(120, 480)">
-    <text font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#171717">
+  <g transform="translate(115, 495)">
+    <text font-family="monospace" font-size="13" font-weight="600" fill="#FFFFFF">
       www.chinmayakumarmishra.sbs
     </text>
-    <text x="240" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="500" fill="#666666">
-      •  Bhubaneswar, India  •  github.com/chinmaya0011
+    <text x="255" font-family="monospace" font-size="13" font-weight="500" fill="#A1A1AA">
+      •  Bhubaneswar, IN  •  github.com/chinmaya0011
     </text>
   </g>
 
   <!-- Right Side Photo Card -->
   <g>
-    <!-- Photo with clipPath -->
-    ${photoBase64 ? `<image href="${photoBase64}" x="760" y="70" width="370" height="490" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" />` : ''}
+    ${photoBase64 ? `<image href="${photoBase64}" x="780" y="70" width="350" height="490" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" />` : ''}
     
     <!-- Photo Border Overlay -->
-    <rect x="760" y="70" width="370" height="490" rx="24" fill="none" stroke="#E7E5E0" stroke-width="2"/>
+    <rect x="780" y="70" width="350" height="490" rx="4" fill="none" stroke="#3F3F46" stroke-width="2"/>
 
     <!-- Photo Floating Location Badge -->
-    <g transform="translate(780, 500)">
-      <rect width="200" height="38" rx="10" fill="#171717" fill-opacity="0.9" />
-      <circle cx="18" cy="19" r="4" fill="#10B981" />
-      <text x="32" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">
+    <g transform="translate(800, 502)">
+      <rect width="196" height="36" rx="2" fill="#050505" fill-opacity="0.92" stroke="#3F3F46" stroke-width="1" />
+      <rect x="14" y="14" width="7" height="7" fill="#FFFFFF" />
+      <text x="30" y="23" font-family="monospace" font-size="12" font-weight="600" fill="#FFFFFF">
         Bhubaneswar, India
       </text>
     </g>
@@ -209,7 +212,9 @@ async function buildAll() {
   // 4. Generate Editorial OpenGraph Image (1200x630)
   console.log('Generating Editorial OpenGraph Image (1200x630)...');
   const ogPhotoBuffer = await sharp(sourceBuffer)
-    .resize(370, 490, { fit: 'cover', position: 'top' })
+    .resize(350, 490, { fit: 'cover', position: 'top' })
+    .grayscale()
+    .modulate({ brightness: 0.96 })
     .jpeg({ quality: 92 })
     .toBuffer();
   const photoDataUri = `data:image/jpeg;base64,${ogPhotoBuffer.toString('base64')}`;
