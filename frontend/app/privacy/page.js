@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             </Link>
 
             <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
-              Privacy <span className="font-aktura font-normal tracking-normal text-zinc-200">Policy</span>
+              Privacy <span className="text-zinc-300">Policy</span>
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">

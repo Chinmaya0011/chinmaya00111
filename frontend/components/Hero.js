@@ -109,14 +109,14 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                 className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-semibold text-white tracking-[0.01em] leading-[1.06] mb-4 font-array max-w-[14ch]"
               >
                 Application Security{" "}
-                <span className="font-aktura font-normal tracking-normal text-zinc-200">
+                <span className="text-zinc-300">
                   Engineer.
                 </span>
               </h1>
 
               <p
                 data-hero-reveal
-                className="text-lg sm:text-xl text-zinc-300 font-hand leading-relaxed max-w-[40ch] mb-8"
+                className="text-base sm:text-lg text-zinc-300 font-sans leading-relaxed max-w-[42ch] mb-8"
               >
                 {info.heroIntro || "Securing web applications, backend APIs, and AI-enabled products."}
               </p>
@@ -194,10 +194,10 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent pointer-events-none" />
                       <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <span className="block font-aktura font-normal text-xl text-white tracking-wide">
+                        <span className="block font-array font-semibold text-xl text-white tracking-wide">
                           {info.name}
                         </span>
-                        <span className="block font-hand text-sm text-zinc-300">
+                        <span className="block font-sans text-sm text-zinc-300">
                           Application Security Engineer
                         </span>
                       </div>

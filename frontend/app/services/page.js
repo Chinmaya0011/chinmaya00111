@@ -7,14 +7,14 @@ const siteUrl = "https://www.chinmayakumarmishra.sbs";
 export const metadata = {
   title: "Services",
   description:
-    "Web & application development, authorized application security reviews, penetration testing, and AI & LLM security by Chinmaya Kumar Mishra.",
+    "Web & application development, authorized application security reviews, penetration testing, and AI application security by Chinmaya Kumar Mishra.",
   alternates: {
     canonical: `${siteUrl}/services`,
   },
   openGraph: {
     title: "Services | Chinmaya Kumar Mishra",
     description:
-      "Web & application development, authorized application security reviews, penetration testing, and AI & LLM security.",
+      "Web & application development, authorized application security reviews, penetration testing, and AI application security.",
     url: `${siteUrl}/services`,
     siteName: "Chinmaya Kumar Mishra Portfolio",
     locale: "en_IN",
@@ -100,9 +100,9 @@ const servicesStructuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "AI & LLM Security",
+              name: "AI Application Security",
               description:
-                "Authorized AI application security reviews, prompt injection testing, RAG permission checks, data leakage analysis, and tool-calling authorization.",
+                "Secure AI feature implementation, RAG security with permission-scoped retrieval, and foundational prompt-injection and data-leakage checks.",
             },
           },
         ],

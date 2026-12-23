@@ -65,7 +65,7 @@ export default function ServicesHero({ onSelectService }) {
             className="heading-optical text-3xl sm:text-5xl lg:text-[3.75rem] font-semibold text-white tracking-wide font-array leading-[1.08] mb-4"
           >
             Services &amp;{" "}
-            <span className="font-aktura font-normal tracking-normal text-zinc-200">
+            <span className="text-zinc-300">
               Consulting.
             </span>
           </h1>

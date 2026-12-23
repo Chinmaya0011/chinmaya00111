@@ -51,11 +51,11 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                   className="w-full h-full object-cover object-top grayscale contrast-125"
                 />
               </div>
-              <span className="font-aktura font-normal text-lg text-white tracking-wide">
+              <span className="font-array font-semibold text-lg text-white tracking-wide">
                 {info.name}
               </span>
             </div>
-            <p className="text-sm font-hand text-zinc-300">
+            <p className="text-xs sm:text-sm font-sans text-zinc-400">
               Application Security Engineer
             </p>
           </div>
@@ -63,6 +63,7 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono uppercase tracking-wider">
             <a href="/#projects" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Projects</a>
             <a href="/#expertise" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Expertise</a>
+            <a href="/about" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">About</a>
             <a href="/blogs" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Writing</a>
             <a href="/#experience" className="min-h-[40px] flex items-center text-zinc-300 hover:text-white transition-colors">Experience</a>
             <a href="/services" className="min-h-[40px] flex items-center text-white font-semibold hover:underline transition-colors">Services</a>

@@ -67,6 +67,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
   const navLinks = [
     { label: "Projects", href: "/#projects", id: "projects" },
     { label: "Expertise", href: "/#expertise", id: "expertise" },
+    { label: "About", href: "/about", id: "about" },
     { label: "Writing", href: "/blogs", id: "blogs" },
     { label: "Experience", href: "/#experience", id: "experience" },
     { label: "Services", href: "/services", id: "services" },
@@ -98,10 +99,10 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-aktura font-normal text-lg sm:text-xl text-white tracking-wide truncate leading-none">
+            <span className="font-array font-semibold text-base sm:text-lg text-white tracking-wide truncate leading-none">
               Chinmaya K. Mishra
             </span>
-            <span className="font-hand text-xs sm:text-[13px] text-zinc-300 truncate leading-tight mt-0.5">
+            <span className="font-sans text-[11px] sm:text-xs text-zinc-400 truncate leading-tight mt-0.5">
               Application Security
             </span>
           </div>
@@ -115,6 +116,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
           {navLinks.map((link) => {
             const isActive =
               activeSection === link.id ||
+              (link.id === "about" && pathname.startsWith("/about")) ||
               (link.id === "blogs" && (pathname.startsWith("/blogs") || activeSection === "writing")) ||
               (link.id === "services" && pathname.startsWith("/services")) ||
               (link.id === "security" && pathname.startsWith("/security"));

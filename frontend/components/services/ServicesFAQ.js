@@ -35,8 +35,8 @@ export default function ServicesFAQ() {
       a: "You receive a clear report covering verified findings, reproduction steps, affected endpoints or code paths, severity, and concrete remediation patches—followed by verification retesting.",
     },
     {
-      q: "What does an AI & LLM Security review cover?",
-      a: "Assessments check direct and indirect prompt injection risks, RAG retrieval permission boundaries, cross-tenant data leakage, and authorization controls on AI tool-calling workflows.",
+      q: "What does an AI Application Security engagement cover?",
+      a: "It focuses on secure AI implementation—checking RAG retrieval permissions so users only access authorized data, validating API inputs and outputs, and testing foundational prompt-injection safeguards.",
     },
     {
       q: "Do you build web applications from scratch as well as improve existing ones?",

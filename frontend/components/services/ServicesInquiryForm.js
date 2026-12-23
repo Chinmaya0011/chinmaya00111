@@ -329,7 +329,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
                     <option value="Web Application Development">Web &amp; Application Development</option>
                     <option value="Application Security Assessment">Application Security</option>
                     <option value="API Penetration Testing">Penetration Testing</option>
-                    <option value="Secure Code Review">AI &amp; LLM Security</option>
+                    <option value="Secure Code Review">AI Application Security</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>

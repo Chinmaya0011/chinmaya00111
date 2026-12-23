@@ -1,13 +1,13 @@
 /**
- * Hydration-safe word-mask heading component pairing Array (retro dot-matrix)
- * with Aktura contrast on highlight words.
+ * Hydration-safe word-mask heading component using Array display typography
+ * with subtle tone contrast on highlight words.
  */
 export default function EditorialHeading({
   as: Tag = "h2",
   text,
   className = "",
   highlightWord = "",
-  highlightClassName = "font-aktura font-normal tracking-normal text-zinc-200",
+  highlightClassName = "font-semibold text-zinc-300",
 }) {
   const words = String(text || "").trim().split(/\s+/);
 

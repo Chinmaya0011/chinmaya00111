@@ -94,7 +94,7 @@ export default function Services({ servicesData: propServicesData }) {
                       {item.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-zinc-300 font-hand leading-relaxed mb-5">
+                    <p className="text-sm text-zinc-300 font-sans leading-relaxed mb-5">
                       {item.description}
                     </p>
                   </div>

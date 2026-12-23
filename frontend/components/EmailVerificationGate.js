@@ -115,7 +115,7 @@ export default function EmailVerificationGate({
           <Lock aria-hidden="true" className="w-3.5 h-3.5 text-white shrink-0" />
           <span>{title}</span>
         </div>
-        <p className="text-sm font-hand text-zinc-300 leading-relaxed">
+        <p className="text-sm font-sans text-zinc-300 leading-relaxed">
           {step === "email"
             ? description
             : `Enter the 6-digit code sent to ${maskedEmail}. Expires in 5 minutes.`}

@@ -28,7 +28,7 @@ export default function CookiesPage() {
             </Link>
 
             <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
-              Cookie &amp; <span className="font-aktura font-normal tracking-normal text-zinc-200">Tracking</span> Policy
+              Cookie &amp; <span className="text-zinc-300">Tracking</span> Policy
             </h1>
 
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">

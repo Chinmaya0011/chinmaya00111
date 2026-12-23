@@ -253,7 +253,7 @@ export default function BlogArticleContent({ post }) {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-lg font-normal text-white font-aktura tracking-wide">Chinmaya Kumar Mishra</h3>
+                  <h3 className="text-lg font-semibold text-white font-array tracking-wide">Chinmaya Kumar Mishra</h3>
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-md font-sans">

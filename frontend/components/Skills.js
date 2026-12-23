@@ -70,7 +70,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
                         {area.title}
                       </h3>
 
-                      <p className="text-base text-zinc-300 font-hand leading-relaxed">
+                      <p className="text-sm sm:text-base text-zinc-300 font-sans leading-relaxed">
                         {area.description}
                       </p>
                     </div>

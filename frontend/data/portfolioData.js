@@ -52,15 +52,15 @@ export const expertiseAreas = [
   {
     id: "ai-sec",
     areaNumber: "02",
-    title: "AI & LLM Security",
+    title: "AI Application Security",
     description:
-      "Prompt safety, retrieval permissions, and model integration reviews.",
+      "Building AI features with secure implementation basics, RAG access checks, and prompt-safety fundamentals.",
     points: [
-      "Prompt injection and data boundary testing",
-      "Retrieval permission and access checks",
-      "AI tool-calling authorization",
+      "Secure API and input/output handling in AI integrations",
+      "RAG security basics and permission-scoped document retrieval",
+      "Prompt injection awareness and data boundary checks",
     ],
-    technologies: ["Prompt Safety", "RAG Permissions", "Data Boundaries", "Model Security"],
+    technologies: ["AI Security", "Secure Implementation", "RAG Security", "Prompt Safety"],
   },
   {
     id: "fullstack",
@@ -223,16 +223,16 @@ export const servicesData = [
   {
     number: "04",
     id: "ai-llm-sec",
-    title: "AI & LLM Security",
+    title: "AI Application Security",
     contactTopic: "AI & LLM Security Review",
     description:
-      "Security assessments for LLM-powered products, RAG pipelines, and AI agent workflows to protect data and tool boundaries.",
+      "Practical security implementation for AI-powered features and RAG workflows, focused on access boundaries and safe data handling.",
     services: [
-      "Direct and indirect prompt injection testing",
-      "RAG retrieval permission and tenant data-leakage checks",
-      "AI tool-calling authorization and output handling reviews",
+      "Secure AI integration and API input/output validation",
+      "RAG security with permission-scoped document retrieval",
+      "Foundational prompt-injection and data-leakage checks",
     ],
-    technologies: ["AI Security", "RAG AuthZ", "Prompt Safety"],
+    technologies: ["AI Security", "Secure Implementation", "RAG Security"],
     disclaimer: "Performed strictly under written authorization and an agreed scope.",
   },
 ];

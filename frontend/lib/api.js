@@ -106,6 +106,7 @@ export async function fetchPortfolio() {
       return {
         ...json.data,
         personalInfo: redactPersonalInfo(json.data.personalInfo),
+        expertiseAreas: fallbackExpertiseAreas,
         projects: normalizeProjects(json.data.projects),
         experiences: normalizeExperiences(json.data.experiences),
         servicesData: fallbackServicesData,

@@ -256,7 +256,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                     {!showGate ? (
                       <>
                         <div>
-                          <p className="text-sm sm:text-base font-hand text-zinc-300 leading-relaxed mb-3">
+                          <p className="text-sm font-sans text-zinc-300 leading-relaxed mb-3">
                             Direct email, WhatsApp, and phone details are hidden from public crawlers. Verify your email to reveal them.
                           </p>
                           <span className="text-xs font-terminal text-zinc-400 flex items-center gap-1.5">

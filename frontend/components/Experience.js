@@ -65,7 +65,7 @@ export default function Experience({ experiences: propExperiences }) {
                       )}
                     </div>
                     <div className="text-xs font-mono text-zinc-300 mt-1.5 flex items-center gap-2 flex-wrap">
-                      <span className="font-hand text-base text-zinc-200">{exp.role}</span>
+                      <span className="font-sans text-sm sm:text-base text-zinc-200">{exp.role}</span>
                       <span className="text-zinc-600" aria-hidden="true">/</span>
                       <span className="text-zinc-400 font-terminal flex items-center gap-1">
                         <MapPin aria-hidden="true" className="w-3 h-3 text-zinc-400 shrink-0" />

@@ -56,15 +56,15 @@ const serviceCatalog = [
   {
     number: "04",
     id: "ai-llm-sec",
-    title: "AI & LLM Security",
+    title: "AI Application Security",
     selectValue: "Secure Code Review",
     icon: Cpu,
     summary:
-      "Targeted security assessments for LLM-powered features, RAG pipelines, and AI agents to protect sensitive data and tool-execution boundaries.",
+      "Practical security implementation for AI-powered features and RAG workflows, focused on access boundaries and safe data handling.",
     deliverables: [
-      "Direct and indirect prompt injection testing",
-      "RAG retrieval permission & cross-tenant data leakage checks",
-      "AI tool-calling authorization & output handling reviews",
+      "Secure AI integration & API input/output validation",
+      "RAG security with permission-scoped document retrieval",
+      "Foundational prompt-injection & data-leakage checks",
     ],
     note: "Performed strictly under written authorization and an agreed scope.",
   },
