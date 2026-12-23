@@ -51,8 +51,10 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 bg-[#050505]/95 backdrop-blur-md border-b ${
-        scrolled ? "border-zinc-700" : "border-zinc-800/80"
+      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        scrolled || mobileMenuOpen
+          ? "bg-[#050505]/55 backdrop-blur-md border-b border-zinc-800/70"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
@@ -86,7 +88,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
         {/* Desktop Navigation — Dedicated Pages Only */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-0.5 p-1 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 md:justify-self-center"
+          className="hidden md:flex items-center gap-0.5 p-1 rounded-[2px] bg-[#0B0B0D]/55 backdrop-blur-md border border-zinc-800/70 md:justify-self-center"
         >
           {navLinks.map((link) => {
             const isActive = isLinkActive(link.id);
@@ -128,7 +130,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-white md:hidden hover:border-white transition-colors"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#0B0B0D]/60 backdrop-blur-md border border-zinc-800/80 text-white md:hidden hover:border-white transition-colors"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -145,7 +147,7 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="md:hidden border-t border-zinc-800 bg-[#050505] overflow-hidden"
+            className="md:hidden border-t border-zinc-800/80 bg-[#050505]/85 backdrop-blur-md overflow-hidden"
           >
             <div className="max-w-[1280px] mx-auto px-4 py-3 flex flex-col space-y-1">
               {navLinks.map((link) => (

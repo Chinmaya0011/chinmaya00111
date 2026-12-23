@@ -71,14 +71,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
         className="relative flex flex-col justify-center min-h-dvh pt-20 pb-12 sm:pt-24 sm:pb-14 overflow-hidden bg-transparent z-10"
       >
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="relative flex flex-col items-center text-center px-3 py-8 sm:px-10 sm:py-12 rounded-[2px] bg-[radial-gradient(ellipse_at_center,rgba(5,5,5,0.86)_0%,rgba(5,5,5,0.62)_62%,transparent_100%)]">
-            <div data-hero-reveal className="mb-6">
-              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-[2px] bg-[#0B0B0D]/90 border border-zinc-800 text-[11px] font-terminal uppercase tracking-[0.14em] text-zinc-300">
-                <span className="block h-1.5 w-1.5 bg-white shrink-0" aria-hidden="true" />
-                <span>{info.location || "Bhubaneswar, Odisha, India"}</span>
-              </span>
-            </div>
-
+          <div className="relative flex flex-col items-center text-center px-3 py-8 sm:px-10 sm:py-12">
             <h1
               data-hero-reveal
               className="text-[2.15rem] sm:text-5xl md:text-6xl lg:text-[4.35rem] font-bold text-white tracking-tight leading-[1.06] mb-5 font-display max-w-[16ch]"
