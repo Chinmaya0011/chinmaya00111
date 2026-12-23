@@ -81,28 +81,28 @@ export default function InteractiveTerminal() {
   const commandDatabase = {
     welcome: `sec-lab // type 'help' or select a command`,
     profile: `PROFILE // Chinmaya Kumar Mishra
-Role: AppSec Engineer & Security Researcher | Secure Code LLC
+Role: Founding Full-Stack & AppSec Engineer | Secure Code LLC
 Loc:  Bhubaneswar, IN`,
     stack: `STACK // Tooling
-AppSec: OWASP Top 10, BOLA/IDOR, Semgrep, Burp Suite, ZAP, Nmap
-AI/LLM: Prompt Injection, RAG Access Control, OpenAI API
-Build:  Next.js, React, Node.js, Express.js, MongoDB, Socket.IO`,
+AppSec: OWASP Top 10, Web & API Security, Cloud, SBOM, IaC, Semgrep
+AI/RAG: AI Application Security, RAG Retrieval Boundaries, Prompt Safety
+Build:  Next.js, React, Node.js, Express.js, MongoDB, AWS, Socket.IO`,
     projects: `SYSTEMS // Builds
-[1] GitHub Security Scanner — Semgrep SAST pipeline
-[2] AI GitHub Repository Assistant — Scoped RAG analysis
-[3] BookSaathi — Multi-tenant orgId isolation`,
+[1] GitHub Security Scanner — Code & vulnerability scanning
+[2] AI GitHub Repository Chatbot — GitHub App code chat & remediation
+[3] BookSaathi — Multi-profession booking links & scheduling`,
     security: `DIFF // BOLA Remediation
 [!] const doc = await Document.findById(req.params.id);
 [OK] const doc = await Document.findOne({ _id: req.params.id, orgId: req.user.orgId });`,
     experience: `TIMELINE // Experience
-• Secure Code LLC — Jul 2025 – Present
-• Metadee AI — Jan 2025 – Jun 2025
-• Independent Security & Eng — 2021 – Present`,
+• Secure Code LLC (Founding Engineer) — Jul 2025 – Present
+• Independent Consulting (30+ Client Projects) — Aug 2024 – Present
+• MetaDee AI (Full-Stack Developer) — Jan 2025 – Jul 2025`,
     contact: `CONTACT // Channels
 Direct email & WhatsApp gated behind email verification (/#contact) | GitHub: chinmaya0011 | LinkedIn: chinmaya00111`,
     help: `COMMANDS // profile | stack | projects | security | experience | contact | clear`,
-    whoami: "chinmaya — AppSec Engineer & Security Researcher",
-    ls: "research.md  systems.json  capabilities.json  contact.txt",
+    whoami: "chinmaya — Full-Stack & Application Security Engineer",
+    ls: "about.md  systems.json  capabilities.json  contact.txt",
     exit: "Client-side console. Type 'clear' to reset.",
   };
   commandDatabase.about = commandDatabase.profile;

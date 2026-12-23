@@ -11,19 +11,19 @@ import { useSectionTransition } from "@/lib/gsap";
 
 const approachItems = [
   {
-    title: "Threat Modeling",
-    summary: "Understanding how requests, sessions, and trust boundaries fail.",
-    iconSrc: "/icons/04-threat-modeling.png",
+    title: "Full-Stack Delivery",
+    summary: "Building production web apps, dashboards, Express.js APIs, and AWS-backed systems.",
+    iconSrc: "/icons/03-full-stack-engineering.png",
   },
   {
-    title: "Access & Code Review",
-    summary: "Verifying ownership checks and data isolation across APIs.",
+    title: "Application & API Security",
+    summary: "Applying OWASP, access control, cloud, SBOM, and IaC security practices across codebases.",
     iconSrc: "/icons/05-access-code-review.png",
   },
   {
-    title: "Practical Remediation",
-    summary: "Shipping clean fixes that hold up in production.",
-    iconSrc: "/icons/06-practical-remediation.png",
+    title: "AI & RAG Security",
+    summary: "Exploring how AI-enabled applications and RAG pipelines are built, tested, and protected.",
+    iconSrc: "/icons/02-ai-llm-security.png",
   },
 ];
 

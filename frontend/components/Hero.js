@@ -106,9 +106,9 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <h1
                 data-hero-reveal
-                className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-semibold text-white tracking-[0.01em] leading-[1.06] mb-4 font-array max-w-[14ch]"
+                className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-semibold text-white tracking-[0.01em] leading-[1.06] mb-4 font-array max-w-[16ch]"
               >
-                Application Security{" "}
+                Full-Stack &amp; AppSec{" "}
                 <span className="text-zinc-300">
                   Engineer.
                 </span>
@@ -116,9 +116,9 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <p
                 data-hero-reveal
-                className="text-base sm:text-lg text-zinc-300 font-sans leading-relaxed max-w-[42ch] mb-8"
+                className="text-base sm:text-lg text-zinc-300 font-sans leading-relaxed max-w-[44ch] mb-8"
               >
-                {info.heroIntro || "Securing web applications, backend APIs, and AI-enabled products."}
+                {info.heroIntro || "Building web applications, backend APIs, and securing modern SaaS and AI-enabled products."}
               </p>
 
               <div
@@ -186,7 +186,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                     <div className="relative aspect-[5/5] w-full overflow-hidden bg-[#020203] border border-zinc-800">
                       <Image
                         src="/chinmaya-kumar-mishra-portrait.png"
-                        alt="Chinmaya Kumar Mishra — Application Security Engineer"
+                        alt="Chinmaya Kumar Mishra — Full-Stack & Application Security Engineer"
                         fill
                         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 50vw, 380px"
                         priority
@@ -198,7 +198,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                           {info.name}
                         </span>
                         <span className="block font-sans text-sm text-zinc-300">
-                          Application Security Engineer
+                          Full-Stack &amp; AppSec Engineer
                         </span>
                       </div>
                     </div>

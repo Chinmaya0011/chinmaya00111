@@ -203,7 +203,7 @@ export default async function BlogsPage() {
                         <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5 text-white" />
                       </div>
                       <div className="text-[11px] font-terminal text-zinc-400">
-                        Application Security Engineer
+                        Full-Stack &amp; Application Security Engineer
                       </div>
                     </div>
                   </div>

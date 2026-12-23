@@ -11,9 +11,9 @@ import Footer from "@/components/Footer";
 import { fetchPortfolio, fetchBlogPosts } from "@/lib/api";
 
 export const metadata = {
-  title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
+  title: "Chinmaya Kumar Mishra | Full-Stack & Application Security Engineer",
   description:
-    "Portfolio of Chinmaya Kumar Mishra — Application Security Engineer and Security Researcher focused on vulnerability analysis, API security, SAST workflows, and LLM security.",
+    "Portfolio of Chinmaya Kumar Mishra — Full-Stack Developer and Application Security Engineer building web applications, APIs, and learning to secure AI and RAG systems.",
   alternates: {
     canonical: "https://www.chinmayakumarmishra.sbs/",
   },

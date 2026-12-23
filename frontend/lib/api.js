@@ -86,7 +86,18 @@ function normalizeExperiences(list) {
   const byId = new Map(list.map((exp) => [exp.id, exp]));
   return fallbackExperiences.map((fallback) => {
     const remote = byId.get(fallback.id);
-    return remote ? { ...remote, company: fallback.company, role: fallback.role, period: fallback.period, location: fallback.location } : fallback;
+    return remote
+      ? {
+          ...remote,
+          company: fallback.company,
+          role: fallback.role,
+          period: fallback.period,
+          location: fallback.location,
+          isCurrent: fallback.isCurrent,
+          description: fallback.description,
+          tags: fallback.tags,
+        }
+      : fallback;
   });
 }
 
@@ -110,6 +121,8 @@ export async function fetchPortfolio() {
         projects: normalizeProjects(json.data.projects),
         experiences: normalizeExperiences(json.data.experiences),
         servicesData: fallbackServicesData,
+        clientExperience: fallbackClientExperience,
+        education: fallbackEducation,
         servicesCta: redactServicesCta(json.data.servicesCta),
       };
     }

@@ -16,11 +16,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
+    default: "Chinmaya Kumar Mishra | Full-Stack & Application Security Engineer",
     template: "%s | Chinmaya Kumar Mishra",
   },
   description:
-    "Chinmaya Kumar Mishra is an Application Security Engineer and Security Researcher in Bhubaneswar, India, focused on vulnerability analysis, API security, SAST tooling, and LLM application security.",
+    "Chinmaya Kumar Mishra is a Full-Stack Developer and Application Security Engineer in Bhubaneswar, India, building Next.js/Express.js products and working across web, API, cloud, and AI/RAG security.",
   authors: [{ name: "Chinmaya Kumar Mishra", url: `${siteUrl}/` }],
   creator: "Chinmaya Kumar Mishra",
   publisher: "Chinmaya Kumar Mishra",
@@ -63,9 +63,9 @@ export const metadata = {
     google: "XWfRmtiHt4gGRl2kjgSULgG3lEOqQ0kQMCd688OF3G8",
   },
   openGraph: {
-    title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
+    title: "Chinmaya Kumar Mishra | Full-Stack & Application Security Engineer",
     description:
-      "Application Security Engineer & Security Researcher focused on vulnerability analysis, API authorization security, SAST tooling, and LLM security.",
+      "Full-Stack Developer & Application Security Engineer building web apps, APIs, cybersecurity SaaS products, and exploring AI/RAG security.",
     url: `${siteUrl}/`,
     siteName: "Chinmaya Kumar Mishra — Security Research & AppSec",
     locale: "en_IN",
@@ -93,9 +93,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chinmaya Kumar Mishra | Application Security Engineer & Security Researcher",
+    title: "Chinmaya Kumar Mishra | Full-Stack & Application Security Engineer",
     description:
-      "Vulnerability research, API security, SAST workflows, and resilient full-stack engineering.",
+      "Full-stack engineering, web & API security, and AI/RAG security.",
     images: [`${siteUrl}/og-image.png`],
     creator: "@chinmaya00111",
   },
@@ -128,12 +128,12 @@ const structuredData = {
         caption: "Chinmaya Kumar Mishra",
       },
       jobTitle: [
-        "Application Security Engineer",
-        "Security Researcher",
         "Full-Stack Developer",
+        "Application Security Engineer",
+        "Founding Engineer",
       ],
       description:
-        "Chinmaya Kumar Mishra is an Application Security Engineer and Security Researcher based in Bhubaneswar, Odisha, India, specializing in web and API security, Semgrep SAST workflows, LLM security, and Node.js/Next.js systems.",
+        "Chinmaya Kumar Mishra is a Full-Stack Developer and Application Security Engineer based in Bhubaneswar, Odisha, India, building web applications, APIs, cybersecurity SaaS products, and exploring AI/RAG security.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bhubaneswar",

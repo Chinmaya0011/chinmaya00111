@@ -56,7 +56,7 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
               </span>
             </div>
             <p className="text-xs sm:text-sm font-sans text-zinc-400">
-              Application Security Engineer
+              Full-Stack Developer &amp; Application Security Engineer
             </p>
           </div>
 

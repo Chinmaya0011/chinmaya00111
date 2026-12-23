@@ -257,7 +257,7 @@ export default function BlogArticleContent({ post }) {
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-md font-sans">
-                  Application Security Engineer &amp; Security Researcher in Bhubaneswar, India.
+                  Full-Stack Developer &amp; Application Security Engineer in Bhubaneswar, India.
                 </p>
               </div>
             </div>

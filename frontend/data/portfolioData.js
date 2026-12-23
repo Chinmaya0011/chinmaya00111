@@ -1,5 +1,5 @@
 // Centralized Source of Truth for Chinmaya Kumar Mishra
-// Application Security Engineer | Full-Stack Developer
+// Full-Stack Developer & Application Security Engineer
 // Canonical Domain: https://www.chinmayakumarmishra.sbs/
 
 export const personalInfo = {
@@ -8,10 +8,10 @@ export const personalInfo = {
   brand: "Chinmaya Kumar Mishra",
   brandShort: "CM",
   brandSlug: "chinmaya00111",
-  title: "Application Security Engineer",
-  tag: "Application Security",
-  specialization: "Application Security & Software Engineering",
-  headline: "Securing web applications, backend APIs, and AI-enabled products.",
+  title: "Full-Stack & Application Security Engineer",
+  tag: "Full-Stack & AppSec",
+  specialization: "Full-Stack Engineering & Application Security",
+  headline: "Building web applications, backend APIs, and learning to secure AI systems.",
   location: "Bhubaneswar, Odisha, India",
   heroLocation: "Bhubaneswar, India",
   email: null,
@@ -21,18 +21,18 @@ export const personalInfo = {
     linkedin: "https://www.linkedin.com/in/chinmaya00111/",
     portfolio: "https://www.chinmayakumarmishra.sbs/",
   },
-  resumeTitle: "Application Security & Engineering Resume",
+  resumeTitle: "Full-Stack & Application Security Resume",
   heroIntro:
-    "Securing web applications, backend APIs, and AI-enabled products.",
+    "Building web applications, backend APIs, and securing modern SaaS and AI-enabled products.",
   aboutHeading: "Approach",
   aboutBio: [
-    "Application Security Engineer and Full-Stack Developer based in Bhubaneswar, India.",
-    "Focused on authentication flows, access control boundaries, and practical code remediation.",
-    "Experienced across multi-tenant web applications, backend APIs, and AI developer tooling.",
+    "Full-Stack Developer and Application Security Engineer based in Bhubaneswar, India, with a B.Tech in Civil Engineering from PMEC (2021).",
+    "Transitioned into software development in 2022, delivered 30+ client web and Android projects, and built production systems at MetaDee AI.",
+    "Currently contributing as a Founding Engineer on a cybersecurity SaaS product while deepening skills in Application Security and AI/RAG Security.",
   ],
   contactHeading: "Contact",
   contactDescription:
-    "Available for Application Security roles, authorized security reviews, and engineering work.",
+    "Available for Full-Stack Engineering, Application Security roles, and client web or security engagements.",
 };
 
 export const expertiseAreas = [
@@ -41,13 +41,13 @@ export const expertiseAreas = [
     areaNumber: "01",
     title: "Application Security",
     description:
-      "Web and API security assessments, access control reviews, and secure code analysis.",
+      "Applying web, API, cloud, and supply-chain security practices while building and hardening SaaS products.",
     points: [
-      "Web and API security testing",
-      "Authentication, session, and authorization reviews",
-      "Secure code review and static analysis",
+      "Web application and API security checks",
+      "Authentication, session, and authorization boundaries",
+      "SBOM, IaC, and static analysis workflows",
     ],
-    technologies: ["Web Security", "API Security", "Access Control", "Code Review"],
+    technologies: ["Web Security", "API Security", "SBOM & IaC", "Code Review"],
   },
   {
     id: "ai-sec",
@@ -67,13 +67,13 @@ export const expertiseAreas = [
     areaNumber: "03",
     title: "Full-Stack Engineering",
     description:
-      "Web applications, backend APIs, and multi-tenant data architecture.",
+      "30+ client projects and SaaS products built with Next.js, React, Node.js, Express.js, AWS, and databases.",
     points: [
-      "Frontend interfaces and dashboards",
-      "Backend APIs and database modeling",
-      "Multi-tenant isolation and deployment",
+      "Frontend interfaces, dashboards, and Android apps",
+      "Backend Express.js/Node.js APIs, payments, and real-time chat",
+      "AWS cloud infrastructure and production delivery",
     ],
-    technologies: ["Web Applications", "Backend APIs", "Multi-Tenancy", "Architecture"],
+    technologies: ["Next.js", "Express.js", "AWS", "Databases"],
   },
 ];
 
@@ -143,35 +143,35 @@ export const experiences = [
   {
     id: "secure-code",
     company: "Secure Code LLC",
-    role: "Application Security & Full-Stack Engineer",
+    role: "Founding Engineer · Full-Stack & AppSec",
     location: "Remote · Texas, USA",
     period: "Jul 2025 – Present",
     isCurrent: true,
     description:
-      "Building application security workflows, repository integrations, and vulnerability triage systems.",
-    tags: ["Application Security", "Security Workflows"],
+      "Founding Engineer building a cybersecurity SaaS product with Next.js dashboards, Express.js APIs, and web, API, cloud, AI, SBOM, and IaC security workflows.",
+    tags: ["Next.js", "Express.js", "Application Security"],
   },
   {
     id: "freelance",
     company: "Independent Consulting",
-    role: "Security & Software Consultant",
+    role: "Web & App Developer",
     location: "Remote",
-    period: "2021 – Present",
+    period: "Aug 2024 – Present",
     isCurrent: true,
     description:
-      "Delivered 20+ client web applications, API integrations, and security hardening engagements.",
-    tags: ["Client Delivery", "Hardening"],
+      "Delivered 30+ client websites and Android applications directly for businesses including MughalMings, Positive Vibes Salon, DD Photography, Aproadline, and VisualAura.",
+    tags: ["30+ Client Projects", "Web & Android"],
   },
   {
     id: "metadee-ai",
-    company: "Metadee AI",
+    company: "MetaDee AI",
     role: "Full-Stack Developer",
     location: "Remote · Delhi, India",
-    period: "Jan 2025 – Jun 2025",
+    period: "Jan 2025 – Jul 2025",
     isCurrent: false,
     description:
-      "Built full-stack web applications, backend APIs, and AI product features.",
-    tags: ["Web Engineering", "AI Integrations"],
+      "Built frontend and backend production features including payment gateway integrations, real-time chat systems, management workflows, and AWS cloud infrastructure.",
+    tags: ["Full-Stack", "AWS & Real-Time"],
   },
 ];
 
@@ -214,7 +214,7 @@ export const servicesData = [
       "Authorized black-box and grey-box penetration testing for web applications and backend APIs to validate real-world exploitability.",
     services: [
       "OWASP Top 10 & API Top 10 vulnerability testing (IDOR/BOLA, injection, XSS)",
-      "Business logic and multi-tenant isolation testing",
+      "Multi-tenant isolation & privilege escalation checks",
       "Reproducible findings report with severity and fix diffs",
     ],
     technologies: ["Web Pentest", "API Pentest", "OWASP"],
@@ -238,21 +238,21 @@ export const servicesData = [
 ];
 
 export const clientExperience = {
-  headline: "20+ Client Projects Completed",
+  headline: "30+ Client Projects Completed",
   description:
-    "Delivered over 20 client builds across web applications, backend APIs, bug remediation, and production deployment.",
+    "Delivered more than 30 client websites and Android applications—handling requirements, design, full-stack development, and deployment.",
 };
 
 export const servicesCta = {
   heading: "Get in Touch",
-  description: "Open to Application Security roles, authorized assessments, and engineering collaborations.",
+  description: "Open to Full-Stack Engineering and Application Security roles, as well as client builds and authorized assessments.",
   location: "Bhubaneswar, Odisha, India",
   requiresVerification: true,
 };
 
 export const education = {
-  degree: "Bachelor of Technology (B.Tech)",
-  institution: "Parala Maharaja Engineering College",
+  degree: "B.Tech in Civil Engineering",
+  institution: "Parala Maharaja Engineering College (PMEC)",
   location: "Berhampur, Odisha, India",
   period: "2018 – 2021",
 };
