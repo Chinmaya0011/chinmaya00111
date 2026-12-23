@@ -41,7 +41,7 @@ export default function Services({ servicesData: propServicesData }) {
     <section
       ref={sectionRef}
       id="services"
-      className="relative z-20 border-t border-zinc-800 bg-[#08080A] scroll-mt-20 overflow-x-clip"
+      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/60 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
 

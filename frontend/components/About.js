@@ -37,7 +37,7 @@ export default function About({ education: propEducation }) {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 border-t border-zinc-800 bg-[#050505] scroll-mt-20 overflow-x-clip"
+      className="relative z-20 border-t border-zinc-800 bg-[#050505]/55 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div

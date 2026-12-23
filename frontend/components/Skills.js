@@ -25,7 +25,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
     <section
       ref={sectionRef}
       id="expertise"
-      className="relative z-20 border-t border-zinc-800 bg-[#08080A] overflow-x-clip scroll-mt-20"
+      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/60 overflow-x-clip scroll-mt-20"
     >
       <SectionDivider />
       <div id="skills" className="scroll-mt-20">

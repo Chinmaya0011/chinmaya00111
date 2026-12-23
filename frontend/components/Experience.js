@@ -18,7 +18,7 @@ export default function Experience({ experiences: propExperiences }) {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative z-20 bg-[#050505] border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
+      className="relative z-20 bg-[#050505]/55 border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div

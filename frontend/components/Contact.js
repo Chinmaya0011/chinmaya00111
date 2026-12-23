@@ -205,7 +205,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     <section
       ref={sectionRef}
       id="contact"
-      className="py-14 sm:py-16 md:py-20 relative z-20 border-t border-zinc-800 bg-[#050505] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative z-20 border-t border-zinc-800 bg-[#050505]/60 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

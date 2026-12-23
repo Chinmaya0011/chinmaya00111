@@ -1,17 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useAmbientMotion } from "./AmbientMotionContext";
 
-export default function AnimatedBackground() {
-  const canvasRef = useRef(null);
-  const mouseRef = useRef({ x: -1000, y: -1000, targetX: -1000, targetY: -1000, active: false });
-  const { isPaused } = useAmbientMotion();
-  const isPausedRef = useRef(isPaused);
+const SecurityScene = dynamic(() => import("./bg/SecurityScene"), {
+  ssr: false,
+});
 
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
+function hasWebGLSupport() {
+  if (typeof window === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (canvas.getContext("webgl2") || canvas.getContext("webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function FallbackCanvas({ isPaused }) {
+  const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -23,96 +34,61 @@ export default function AnimatedBackground() {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let particles = [];
+    let nodes = [];
 
-    const handlePointerMove = (e) => {
-      if (isPausedRef.current) return;
-      mouseRef.current.targetX = e.clientX;
-      mouseRef.current.targetY = e.clientY;
-      mouseRef.current.active = true;
-    };
-
-    const handlePointerLeave = () => {
-      mouseRef.current.active = false;
-      mouseRef.current.targetX = -1000;
-      mouseRef.current.targetY = -1000;
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("mouseleave", handlePointerLeave);
-
-    const initParticles = () => {
-      const isMobile = width < 768;
-      const count = isMobile ? 16 : 32;
-      particles = [];
-
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          radius: Math.random() * 1.0 + 0.6,
-          baseAlpha: Math.random() * 0.16 + 0.08,
-        });
-      }
+    const initNodes = () => {
+      const count = width < 768 ? 16 : 30;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.2,
+        r: Math.random() * 1.1 + 0.7,
+        alpha: Math.random() * 0.16 + 0.08,
+      }));
     };
 
     const drawFrame = () => {
-      const paused = isPausedRef.current;
       ctx.clearRect(0, 0, width, height);
+      const maxDist = width < 768 ? 85 : 130;
+      const maxDistSq = maxDist * maxDist;
 
-      const mouse = mouseRef.current;
-      mouse.x += (mouse.targetX - mouse.x) * 0.1;
-      mouse.y += (mouse.targetY - mouse.y) * 0.1;
-
-      const connectionDist = width < 768 ? 85 : 125;
-      const connectionDistSq = connectionDist * connectionDist;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p1 = particles[i];
-
-        if (!paused) {
-          p1.x += p1.vx;
-          p1.y += p1.vy;
-
-          if (p1.x < 0) { p1.x = 0; p1.vx *= -1; }
-          else if (p1.x > width) { p1.x = width; p1.vx *= -1; }
-          if (p1.y < 0) { p1.y = 0; p1.vy *= -1; }
-          else if (p1.y > height) { p1.y = height; p1.vy *= -1; }
+      for (let i = 0; i < nodes.length; i++) {
+        const n1 = nodes[i];
+        if (!isPaused) {
+          n1.x += n1.vx;
+          n1.y += n1.vy;
+          if (n1.x < 0 || n1.x > width) n1.vx *= -1;
+          if (n1.y < 0 || n1.y > height) n1.vy *= -1;
         }
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const distSq = dx * dx + dy * dy;
-
-          if (distSq < connectionDistSq) {
-            const dist = Math.sqrt(distSq);
-            const alpha = (1 - dist / connectionDist) * 0.08;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n2 = nodes[j];
+          const dx = n1.x - n2.x;
+          const dy = n1.y - n2.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < maxDistSq) {
+            const alpha = (1 - Math.sqrt(dSq) / maxDist) * 0.08;
             ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
+            ctx.moveTo(n1.x, n1.y);
+            ctx.lineTo(n2.x, n2.y);
             ctx.stroke();
           }
         }
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${p1.baseAlpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${n1.alpha})`;
         ctx.beginPath();
-        ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+        ctx.arc(n1.x, n1.y, n1.r, 0, Math.PI * 2);
         ctx.fill();
       }
     };
 
     const renderLoop = () => {
       drawFrame();
-      if (!isPausedRef.current) {
+      if (!isPaused) {
         animationFrameId = requestAnimationFrame(renderLoop);
-      } else {
-        animationFrameId = null;
       }
     };
 
@@ -123,41 +99,65 @@ export default function AnimatedBackground() {
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initParticles();
+      initNodes();
       drawFrame();
     };
 
     resize();
     window.addEventListener("resize", resize);
-    if (!isPausedRef.current) {
-      renderLoop();
-    }
+    if (!isPaused) renderLoop();
 
     return () => {
       if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("mouseleave", handlePointerLeave);
     };
   }, [isPaused]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+    />
+  );
+}
+
+export default function AnimatedBackground() {
+  const { isPaused } = useAmbientMotion();
+  const [webglReady, setWebglReady] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
+
+  useEffect(() => {
+    setWebglReady(hasWebGLSupport());
+  }, []);
+
+  const showWebGL = webglReady && !webglFailed;
 
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#050505]"
     >
+      {/* Subtle Architectural Grid Overlay */}
       <div
-        className="absolute inset-0 pointer-events-none tech-grid-bg"
+        className="absolute inset-0 z-10 pointer-events-none tech-grid-bg opacity-65"
         style={{
-          maskImage: "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
+          maskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
         }}
       />
 
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none"
-      />
+      {showWebGL ? (
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <SecurityScene
+            isPaused={isPaused}
+            onWebGLError={() => setWebglFailed(true)}
+          />
+        </div>
+      ) : (
+        <FallbackCanvas isPaused={isPaused} />
+      )}
     </div>
   );
 }
