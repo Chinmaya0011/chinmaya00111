@@ -51,85 +51,139 @@ function CameraAndScrollRig({ scrollStateRef, pointerRef, isPaused }) {
     state.motionDamp = 1.0;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.9,
-          invalidateOnRefresh: true,
-        },
-      });
+      const projectsEl = document.getElementById("projects");
+      const expertiseEl = document.getElementById("expertise");
+      const aboutEl = document.getElementById("about");
+      const writingEl = document.getElementById("writing");
+      const contactEl = document.getElementById("contact");
 
-      // Stage 1: Hero -> Projects (closer angle + subtle scanning sweep)
-      tl.to(state, {
-        camX: 1.35,
-        camY: 0.2,
-        camZ: 13.5,
-        lookX: 0.35,
-        lookY: -0.05,
-        scanIntensity: 0.65,
-        layerExpansion: 0.45,
-        motionDamp: 0.95,
-        ease: "none",
-        duration: 0.2,
-      });
+      if (projectsEl && expertiseEl && aboutEl && writingEl && contactEl) {
+        const heroVars = {
+          camX: 0,
+          camY: 0.55,
+          camZ: 15.5,
+          lookX: 0,
+          lookY: 0,
+          scanIntensity: 0.25,
+          layerExpansion: 0.15,
+          motionDamp: 1.0,
+        };
 
-      // Stage 2: Projects -> Skills / Expertise (additional wireframe layers & connections)
-      tl.to(state, {
-        camX: -1.5,
-        camY: 0.85,
-        camZ: 12.6,
-        lookX: -0.2,
-        lookY: 0.1,
-        scanIntensity: 0.55,
-        layerExpansion: 1.0,
-        motionDamp: 0.9,
-        ease: "none",
-        duration: 0.2,
-      });
+        const stages = [
+          {
+            el: projectsEl,
+            vars: {
+              camX: 1.35,
+              camY: 0.2,
+              camZ: 13.5,
+              lookX: 0.35,
+              lookY: -0.05,
+              scanIntensity: 0.65,
+              layerExpansion: 0.45,
+              motionDamp: 0.95,
+            },
+          },
+          {
+            el: expertiseEl,
+            vars: {
+              camX: -1.5,
+              camY: 0.85,
+              camZ: 12.6,
+              lookX: -0.2,
+              lookY: 0.1,
+              scanIntensity: 0.55,
+              layerExpansion: 1.0,
+              motionDamp: 0.9,
+            },
+          },
+          {
+            el: aboutEl,
+            vars: {
+              camX: -0.55,
+              camY: -0.25,
+              camZ: 10.6,
+              lookX: 0,
+              lookY: 0,
+              scanIntensity: 0.45,
+              layerExpansion: 0.85,
+              motionDamp: 0.85,
+            },
+          },
+          {
+            el: writingEl,
+            vars: {
+              camX: 0.85,
+              camY: 0.35,
+              camZ: 11.4,
+              lookX: 0,
+              lookY: 0,
+              scanIntensity: 1.0,
+              layerExpansion: 0.9,
+              motionDamp: 0.9,
+            },
+          },
+          {
+            el: contactEl,
+            vars: {
+              camX: 0,
+              camY: 0.15,
+              camZ: 14.2,
+              lookX: 0,
+              lookY: 0,
+              scanIntensity: 0.2,
+              layerExpansion: 0.35,
+              motionDamp: 0.28,
+            },
+          },
+        ];
 
-      // Stage 3: Skills -> About (camera moves gradually closer into infrastructure)
-      tl.to(state, {
-        camX: -0.55,
-        camY: -0.25,
-        camZ: 10.6,
-        lookX: 0,
-        lookY: 0,
-        scanIntensity: 0.45,
-        layerExpansion: 0.85,
-        motionDamp: 0.85,
-        ease: "none",
-        duration: 0.2,
-      });
+        let prevVars = heroVars;
+        stages.forEach(({ el, vars }) => {
+          gsap.fromTo(state, prevVars, {
+            ...vars,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              end: "top 20%",
+              scrub: 0.9,
+              invalidateOnRefresh: true,
+            },
+          });
+          prevVars = vars;
+        });
+      } else {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
 
-      // Stage 4: About -> Security Research / Writing (heightened scanning activity)
-      tl.to(state, {
-        camX: 0.85,
-        camY: 0.35,
-        camZ: 11.4,
-        lookX: 0,
-        lookY: 0,
-        scanIntensity: 1.0,
-        layerExpansion: 0.9,
-        motionDamp: 0.9,
-        ease: "none",
-        duration: 0.2,
-      });
-
-      // Stage 5: Experience / Services -> Contact (settle camera & dampen movement)
-      tl.to(state, {
-        camX: 0,
-        camY: 0.15,
-        camZ: 14.2,
-        lookX: 0,
-        lookY: 0,
-        scanIntensity: 0.2,
-        layerExpansion: 0.35,
-        motionDamp: 0.3,
-        ease: "none",
-        duration: 0.2,
-      });
+        tl.to(state, {
+          camX: 0.9,
+          camY: 0.2,
+          camZ: 12.2,
+          scanIntensity: 0.65,
+          layerExpansion: 0.75,
+          motionDamp: 0.85,
+          ease: "none",
+          duration: 0.5,
+        }).to(state, {
+          camX: 0,
+          camY: 0.15,
+          camZ: 14.0,
+          scanIntensity: 0.25,
+          layerExpansion: 0.35,
+          motionDamp: 0.4,
+          ease: "none",
+          duration: 0.5,
+        });
+      }
     });
 
     const timer = window.setTimeout(() => {

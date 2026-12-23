@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 
 // Deterministic PRNG so node positions are identical across renders
@@ -223,14 +224,34 @@ export default function NetworkInfrastructure({
     []
   );
 
-  // Architectural wireframe geometries (static memoized)
+  // Architectural wireframe geometries (static memoized + disposed on unmount)
   const wireGeoms = useMemo(() => {
-    const outerIco = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(4.4, 1));
-    const innerOct = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(2.5, 0));
-    const extraBox = new THREE.EdgesGeometry(new THREE.BoxGeometry(8.4, 4.8, 8.4, 2, 1, 2));
-    const extraPlane = new THREE.EdgesGeometry(new THREE.CylinderGeometry(6.2, 6.2, 0.01, 24, 1, true));
+    const baseIco = new THREE.IcosahedronGeometry(4.4, 1);
+    const baseOct = new THREE.OctahedronGeometry(2.5, 0);
+    const baseBox = new THREE.BoxGeometry(8.4, 4.8, 8.4, 2, 1, 2);
+    const baseCyl = new THREE.CylinderGeometry(6.2, 6.2, 0.01, 24, 1, true);
+
+    const outerIco = new THREE.EdgesGeometry(baseIco);
+    const innerOct = new THREE.EdgesGeometry(baseOct);
+    const extraBox = new THREE.EdgesGeometry(baseBox);
+    const extraPlane = new THREE.EdgesGeometry(baseCyl);
+
+    baseIco.dispose();
+    baseOct.dispose();
+    baseBox.dispose();
+    baseCyl.dispose();
+
     return { outerIco, innerOct, extraBox, extraPlane };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      wireGeoms.outerIco.dispose();
+      wireGeoms.innerOct.dispose();
+      wireGeoms.extraBox.dispose();
+      wireGeoms.extraPlane.dispose();
+    };
+  }, [wireGeoms]);
 
   // Pre-allocated active edge index pool for packets
   const activeEdgesRef = useRef([]);
@@ -433,13 +454,19 @@ export default function NetworkInfrastructure({
   return (
     <group ref={rootGroupRef}>
       {/* Central Wireframe Architectural Polyhedra */}
-      <lineSegments ref={outerWireRef} geometry={wireGeoms.outerIco}>
-        <lineBasicMaterial color="#71717a" transparent opacity={0.18} depthWrite={false} />
-      </lineSegments>
+      <Float
+        speed={isPaused ? 0 : 0.75}
+        rotationIntensity={isPaused ? 0 : 0.06}
+        floatIntensity={isPaused ? 0 : 0.22}
+      >
+        <lineSegments ref={outerWireRef} geometry={wireGeoms.outerIco}>
+          <lineBasicMaterial color="#71717a" transparent opacity={0.18} depthWrite={false} />
+        </lineSegments>
 
-      <lineSegments ref={innerWireRef} geometry={wireGeoms.innerOct}>
-        <lineBasicMaterial color="#d4d4d8" transparent opacity={0.22} depthWrite={false} />
-      </lineSegments>
+        <lineSegments ref={innerWireRef} geometry={wireGeoms.innerOct}>
+          <lineBasicMaterial color="#d4d4d8" transparent opacity={0.22} depthWrite={false} />
+        </lineSegments>
+      </Float>
 
       {/* Expandable Wireframe Security Layers (intensified in Skills & Research) */}
       <group ref={extraLayerRef}>
