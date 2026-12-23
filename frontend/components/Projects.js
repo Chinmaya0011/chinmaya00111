@@ -71,7 +71,7 @@ export default function Projects({ projects: propProjects }) {
               as="h2"
               text="Selected Work"
               highlightWord="Work"
-              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
+              className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.06] font-display"
             />
 
             <div
@@ -120,7 +120,7 @@ export default function Projects({ projects: propProjects }) {
 
               return (
                 <div key={proj.id} data-gsap-card className="h-full">
-                  <SpotlightCard className="bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
+                  <SpotlightCard className="bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
                     <div>
                       <div className="flex items-center justify-between pb-3 mb-5 border-b border-zinc-800">
                         <div className="flex items-center gap-2 text-zinc-400 font-terminal text-[11px] uppercase tracking-wider">

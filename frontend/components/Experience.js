@@ -29,7 +29,7 @@ export default function Experience({ experiences: propExperiences }) {
           <EditorialHeading
             as="h2"
             text="Experience"
-            className="heading-optical text-2xl sm:text-4xl font-semibold text-white tracking-wide leading-[1.08] font-array"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.06] font-display"
           />
         </div>
 
@@ -50,7 +50,7 @@ export default function Experience({ experiences: propExperiences }) {
                 }`}
               />
 
-              <SpotlightCard className="border border-zinc-800 hover:border-zinc-500 bg-[#0B0B0D] p-4 sm:p-5 transition-colors">
+              <SpotlightCard className="border border-zinc-800 hover:border-zinc-500 bg-[#0B0B0D]/90 backdrop-blur-[2px] p-4 sm:p-5 transition-colors">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">

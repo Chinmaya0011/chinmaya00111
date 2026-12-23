@@ -17,7 +17,7 @@ export default function CookiesPage() {
       <Navbar />
 
       <main className="pt-28 pb-20 md:pt-32 md:pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link
               href="/"
@@ -27,19 +27,19 @@ export default function CookiesPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
-              Cookie &amp; <span className="text-zinc-300">Tracking</span> Policy
+            <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight font-display mb-4">
+              Cookie &amp; <span className="text-zinc-400">Tracking</span> Policy
             </h1>
 
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
+            <p className="text-zinc-300 text-[15px] sm:text-base leading-relaxed font-sans max-w-[60ch]">
               How this website uses essential cookies and storage for session security.
             </p>
           </div>
 
           <div className="space-y-6">
-            <div className="p-6 sm:p-7 rounded-xl bg-[#111114] border border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-semibold text-white font-array tracking-wide">
+                <h2 className="text-base font-semibold text-white font-display tracking-tight">
                   Manage Cookie Preferences
                 </h2>
                 <p className="text-xs text-zinc-400 font-sans mt-0.5">
@@ -50,14 +50,14 @@ export default function CookiesPage() {
               <button
                 type="button"
                 onClick={triggerCookieModal}
-                className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold transition-colors flex items-center gap-2 shrink-0"
+                className="min-h-[42px] px-5 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-mono font-bold transition-colors flex items-center gap-2 shrink-0"
               >
                 <Settings2 aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>Preferences</span>
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                 <div className="flex items-center gap-2">
                   <Lock aria-hidden="true" className="w-4 h-4 text-white" />
@@ -65,7 +65,7 @@ export default function CookiesPage() {
                     1. Strictly Necessary Cookies
                   </h3>
                 </div>
-                <span className="text-[11px] font-terminal font-bold uppercase text-white bg-zinc-900 px-2.5 py-0.5 rounded border border-zinc-700">
+                <span className="text-[11px] font-terminal font-bold uppercase text-white bg-[#050505] px-2.5 py-0.5 rounded-[2px] border border-zinc-700">
                   Required
                 </span>
               </div>
@@ -95,7 +95,7 @@ export default function CookiesPage() {
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                 <div className="flex items-center gap-2">
                   <Cookie aria-hidden="true" className="w-4 h-4 text-zinc-400" />
@@ -103,7 +103,7 @@ export default function CookiesPage() {
                     2. Optional Analytics &amp; Advertising
                   </h3>
                 </div>
-                <span className="text-[11px] font-terminal uppercase text-zinc-400 bg-[#09090B] px-2.5 py-0.5 rounded border border-zinc-800">
+                <span className="text-[11px] font-terminal uppercase text-zinc-400 bg-[#050505] px-2.5 py-0.5 rounded-[2px] border border-zinc-800">
                   Off by Default
                 </span>
               </div>

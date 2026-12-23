@@ -87,7 +87,7 @@ export default function AccessibleModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex ${alignClass} p-4 bg-[#05070A]/80 backdrop-blur-sm`}
+      className={`fixed inset-0 z-50 flex ${alignClass} p-4 bg-[#000000]/80 backdrop-blur-sm`}
       onClick={onClose}
     >
       <div

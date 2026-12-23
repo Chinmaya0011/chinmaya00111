@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <Navbar />
 
       <main className="pt-28 pb-20 md:pt-32 md:pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link
               href="/"
@@ -28,18 +28,18 @@ export default function PrivacyPage() {
               <span>Back to Portfolio</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
-              Privacy <span className="text-zinc-300">Policy</span>
+            <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight font-display mb-4">
+              Privacy <span className="text-zinc-400">Policy</span>
             </h1>
 
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
+            <p className="text-zinc-300 text-[15px] sm:text-base leading-relaxed font-sans max-w-[60ch]">
               Minimal data collection, strict verification boundaries, and zero third-party tracking.
             </p>
           </div>
 
           <div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg font-semibold text-white font-display tracking-tight mb-3 flex items-center gap-2">
                 <Lock aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>1. Data Collected</span>
               </h2>
@@ -53,8 +53,8 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg font-semibold text-white font-display tracking-tight mb-3 flex items-center gap-2">
                 <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>2. Verification Purpose</span>
               </h2>
@@ -63,8 +63,8 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg font-semibold text-white font-display tracking-tight mb-3 flex items-center gap-2">
                 <Clock aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>3. Retention</span>
               </h2>
@@ -73,8 +73,8 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg font-semibold text-white font-display tracking-tight mb-3 flex items-center gap-2">
                 <EyeOff aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>4. Zero Tracking</span>
               </h2>
@@ -86,8 +86,8 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg font-semibold text-white font-array tracking-wide mb-3 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg font-semibold text-white font-display tracking-tight mb-3 flex items-center gap-2">
                 <Mail aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>5. Contact</span>
               </h2>

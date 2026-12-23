@@ -9,21 +9,34 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "#050505",
-        surface: "#0B0B0D",
-        "surface-elevated": "#141417",
-        "surface-well": "#020203",
-        border: "#26262A",
-        "border-hover": "#52525B",
-        "border-control": "#71717A",
-        primary: "#FFFFFF",
-        secondary: "#E4E4E7",
-        muted: "#A1A1AA",
+        background: "var(--bg-canvas)",
+        "background-deep": "var(--bg-primary)",
+        "background-secondary": "var(--bg-secondary)",
+        surface: "var(--bg-surface)",
+        "surface-elevated": "var(--bg-elevated)",
+        "surface-well": "var(--bg-well)",
+        "surface-hover": "var(--bg-hover)",
+        border: "var(--border-subtle)",
+        "border-hover": "var(--border-hover)",
+        "border-control": "var(--border-strong)",
+        primary: "var(--text-primary)",
+        secondary: "var(--text-secondary)",
+        muted: "var(--text-muted)",
         accent: {
-          DEFAULT: "#FFFFFF",
-          hover: "#E4E4E7",
+          DEFAULT: "var(--accent-primary)",
+          hover: "var(--accent-secondary)",
           subtle: "rgba(255, 255, 255, 0.08)",
         },
+      },
+      borderRadius: {
+        token: "var(--radius-sm)",
+      },
+      maxWidth: {
+        container: "var(--container-max)",
+        editorial: "var(--container-editorial)",
+      },
+      boxShadow: {
+        elevated: "var(--shadow-elevated)",
       },
       fontFamily: {
         display: [
@@ -31,11 +44,6 @@ module.exports = {
           "Bricolage Grotesque",
           "-apple-system",
           "BlinkMacSystemFont",
-          "sans-serif",
-        ],
-        serif: [
-          "var(--font-sans)",
-          "Hanken Grotesk",
           "sans-serif",
         ],
         sans: [
@@ -60,27 +68,7 @@ module.exports = {
           "ui-monospace",
           "monospace",
         ],
-        hand: [
-          "var(--font-sans)",
-          "Hanken Grotesk",
-          "sans-serif",
-        ],
-        script: [
-          "var(--font-sans)",
-          "Hanken Grotesk",
-          "sans-serif",
-        ],
         array: [
-          "var(--font-display)",
-          "Bricolage Grotesque",
-          "sans-serif",
-        ],
-        aktura: [
-          "var(--font-display)",
-          "Bricolage Grotesque",
-          "sans-serif",
-        ],
-        comico: [
           "var(--font-display)",
           "Bricolage Grotesque",
           "sans-serif",

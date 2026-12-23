@@ -135,7 +135,7 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#050505]"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#000000]"
     >
       {/* Subtle Architectural Grid Overlay */}
       <div

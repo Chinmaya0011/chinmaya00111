@@ -16,7 +16,7 @@ export default function ProjectModal({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg bg-[#09090B] text-zinc-400 hover:text-white border border-zinc-800 transition-colors"
+            className="absolute top-4 right-4 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[2px] bg-[#050505] text-zinc-400 hover:text-white border border-zinc-800 transition-colors"
             aria-label="Close project details"
           >
             <X aria-hidden="true" className="w-4 h-4" />
@@ -27,7 +27,7 @@ export default function ProjectModal({ project, onClose }) {
             <span>SPEC // {project.number}</span>
           </div>
 
-          <h2 id="project-modal-title" className="text-xl md:text-2xl font-semibold text-white tracking-wide mb-1 font-array pr-10">
+          <h2 id="project-modal-title" className="text-xl md:text-2xl font-semibold text-white tracking-tight mb-1 font-display pr-10">
             {project.title}
           </h2>
 
@@ -67,7 +67,7 @@ export default function ProjectModal({ project, onClose }) {
             )}
 
             {project.securityConsiderations && (
-              <div className="py-4 bg-zinc-900/60 -mx-2 px-3 rounded-lg">
+              <div className="py-4 bg-zinc-900/60 -mx-2 px-3 rounded-[2px]">
                 <h3 className="text-xs font-terminal uppercase tracking-wider text-white font-semibold flex items-center gap-1.5 mb-1.5">
                   <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                   <span>Security Controls</span>
@@ -85,7 +85,7 @@ export default function ProjectModal({ project, onClose }) {
                 {project.stack.map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 rounded bg-[#09090B] border border-zinc-800 text-xs font-mono text-zinc-300"
+                    className="px-2.5 py-1 rounded-[2px] bg-[#050505] border border-zinc-800 text-xs font-mono text-zinc-300"
                   >
                     {t}
                   </span>

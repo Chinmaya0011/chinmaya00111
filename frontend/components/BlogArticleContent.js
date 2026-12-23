@@ -71,7 +71,7 @@ export function ShareButton({ slug }) {
     <button
       type="button"
       onClick={handleShare}
-      className="w-full py-2 px-3 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-mono font-medium text-white flex items-center justify-center gap-2 transition-colors"
+      className="w-full py-2 px-3 rounded-[2px] border border-zinc-700 bg-[#050505] hover:bg-zinc-900 text-xs font-mono font-medium text-white flex items-center justify-center gap-2 transition-colors"
     >
       {copied ? (
         <>
@@ -94,7 +94,7 @@ export default function BlogArticleContent({ post }) {
       <article className="lg:col-span-8 space-y-12 min-w-0">
         {post.sections.map((section) => (
           <section key={section.id} id={section.id} className="scroll-mt-28">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-wide font-array mb-5 pb-3 border-b border-zinc-800">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight font-display mb-5 pb-3 border-b border-zinc-800">
               {section.heading}
             </h2>
 
@@ -143,20 +143,20 @@ export default function BlogArticleContent({ post }) {
             </div>
 
             {section.diagram && (
-              <div className="my-6 rounded-xl border border-zinc-800 bg-[#111114] p-5 sm:p-6 overflow-x-auto">
+              <div className="my-6 rounded-[2px] border border-zinc-800 bg-[#0B0B0D] p-5 sm:p-6 overflow-x-auto">
                 <div className="flex items-center gap-2 mb-3 pb-2 border-b border-zinc-800 text-xs font-terminal font-semibold text-white">
                   <Network className="w-4 h-4" />
                   <span>{section.diagram.title || "SYSTEM ARCHITECTURE & ATTACK FLOW"}</span>
                 </div>
-                <pre className="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-100 bg-[#050507] p-4 rounded-lg border border-zinc-800 overflow-x-auto">
+                <pre className="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-100 bg-[#020203] p-4 rounded-[2px] border border-zinc-800 overflow-x-auto">
                   {section.diagram.content}
                 </pre>
               </div>
             )}
 
             {(section.codeBlocks || (section.codeBlock ? [section.codeBlock] : [])).map((block, bIdx) => (
-              <div key={bIdx} className="my-6 rounded-xl overflow-hidden border border-zinc-800 bg-[#050507] text-white">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#111114] border-b border-zinc-800 font-terminal text-xs">
+              <div key={bIdx} className="my-6 rounded-[2px] overflow-hidden border border-zinc-800 bg-[#020203] text-white">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#0B0B0D] border-b border-zinc-800 font-terminal text-xs">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-zinc-700" />
                     <span className="w-2 h-2 rounded-full bg-zinc-500" />
@@ -194,10 +194,10 @@ export default function BlogArticleContent({ post }) {
                 {section.testCases.map((tc, tcIdx) => (
                   <div
                     key={tcIdx}
-                    className="p-3.5 rounded-lg border border-zinc-800 bg-[#111114] flex items-start justify-between gap-3"
+                    className="p-3.5 rounded-[2px] border border-zinc-800 bg-[#0B0B0D] flex items-start justify-between gap-3"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-6 h-6 rounded bg-[#09090B] border border-zinc-800 flex items-center justify-center shrink-0 font-terminal text-xs font-bold text-zinc-400 mt-0.5">
+                      <div className="w-6 h-6 rounded-[2px] bg-[#050505] border border-zinc-800 flex items-center justify-center shrink-0 font-terminal text-xs font-bold text-zinc-400 mt-0.5">
                         0{tcIdx + 1}
                       </div>
                       <div>
@@ -220,7 +220,7 @@ export default function BlogArticleContent({ post }) {
             )}
 
             {section.callout && (
-              <div className="my-6 p-4 rounded-xl border border-zinc-700 bg-[#111114] flex items-start gap-3.5">
+              <div className="my-6 p-4 rounded-[2px] border border-zinc-700 bg-[#0B0B0D] flex items-start gap-3.5">
                 {section.callout.type === "warning" ? (
                   <AlertTriangle className="w-5 h-5 text-zinc-300 flex-shrink-0 mt-0.5" />
                 ) : section.callout.type === "tip" ? (
@@ -241,10 +241,10 @@ export default function BlogArticleContent({ post }) {
           </section>
         ))}
 
-        <div className="pt-8 mt-12 p-6 sm:p-8 rounded-xl border border-zinc-800 bg-[#111114]">
+        <div className="pt-8 mt-12 p-6 sm:p-8 rounded-[2px] border border-zinc-800 bg-[#0B0B0D]">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl overflow-hidden border border-zinc-700 flex-shrink-0 bg-[#09090B]">
+              <div className="w-14 h-14 rounded-[2px] overflow-hidden border border-zinc-700 flex-shrink-0 bg-[#050505]">
                 <img
                   src="/chinmaya.png"
                   alt="Chinmaya Kumar Mishra"
@@ -253,7 +253,7 @@ export default function BlogArticleContent({ post }) {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-lg font-semibold text-white font-array tracking-wide">Chinmaya Kumar Mishra</h3>
+                  <h3 className="text-lg font-semibold text-white font-display tracking-tight">Chinmaya Kumar Mishra</h3>
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-md font-sans">
@@ -267,7 +267,7 @@ export default function BlogArticleContent({ post }) {
                 href="https://github.com/chinmaya0011"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-700 hover:border-white text-xs font-mono text-white flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-[2px] bg-[#050505] border border-zinc-700 hover:border-white text-xs font-mono text-white flex items-center gap-1.5 transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
                 <span>GitHub</span>
@@ -276,7 +276,7 @@ export default function BlogArticleContent({ post }) {
                 href="https://www.linkedin.com/in/chinmaya00111/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-lg bg-white hover:bg-zinc-200 text-[#09090B] text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
@@ -287,7 +287,7 @@ export default function BlogArticleContent({ post }) {
       </article>
 
       <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-        <div className="p-5 rounded-xl bg-[#111114] border border-zinc-800">
+        <div className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
           <div className="flex items-center gap-2 text-xs font-terminal font-bold text-white uppercase tracking-wider mb-4 pb-2 border-b border-zinc-800">
             <BookOpen className="w-4 h-4 text-white" />
             <span>Table of Contents</span>
@@ -298,7 +298,7 @@ export default function BlogArticleContent({ post }) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="block py-1.5 px-2 rounded text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors leading-relaxed"
+                className="block py-1.5 px-2 rounded-[2px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors leading-relaxed"
               >
                 {item.title}
               </a>
@@ -306,7 +306,7 @@ export default function BlogArticleContent({ post }) {
           </nav>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#111114] border border-zinc-800 space-y-3">
+        <div className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 space-y-3">
           <div className="text-xs font-terminal font-bold text-white uppercase tracking-wider mb-2">
             Share Investigation
           </div>
@@ -316,18 +316,18 @@ export default function BlogArticleContent({ post }) {
             href="https://github.com/chinmaya0011"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-2 px-3 rounded-lg border border-zinc-800 bg-[#09090B] hover:border-zinc-600 text-xs font-mono font-medium text-zinc-300 hover:text-white flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2 px-3 rounded-[2px] border border-zinc-800 bg-[#050505] hover:border-zinc-600 text-xs font-mono font-medium text-zinc-300 hover:text-white flex items-center justify-center gap-2 transition-colors"
           >
             <Github className="w-3.5 h-3.5" />
             <span>GitHub (@chinmaya0011)</span>
           </a>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#111114] border border-zinc-700">
+        <div className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700">
           <div className="text-[11px] font-terminal text-white font-bold uppercase tracking-wider mb-2">
             SECURITY ADVISORY
           </div>
-          <h4 className="text-sm font-semibold text-white mb-2 font-array tracking-wide">
+          <h4 className="text-sm font-semibold text-white mb-2 font-display tracking-tight">
             Need an authorization &amp; code review?
           </h4>
           <p className="text-xs text-zinc-400 mb-4 leading-relaxed font-sans">

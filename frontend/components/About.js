@@ -49,7 +49,7 @@ export default function About({ education: propEducation }) {
             as="h2"
             text="Engineering Approach"
             highlightWord="Approach"
-            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.06] font-display"
           />
 
           <div
@@ -81,7 +81,7 @@ export default function About({ education: propEducation }) {
             <div
               key={item.title}
               data-gsap-card
-              className="p-5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4 group"
+              className="p-5 rounded-[2px] bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-array text-lg font-semibold tracking-wide text-white">

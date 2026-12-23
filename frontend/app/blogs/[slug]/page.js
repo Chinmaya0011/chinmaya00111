@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }) {
       <Navbar />
 
       <main className="pt-28 pb-20 md:pt-32 md:pb-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-terminal text-zinc-400 mb-8">
             <Link href="/" className="min-h-[40px] flex items-center hover:text-white transition-colors">Home</Link>
             <span aria-hidden="true">/</span>
@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }) {
 
           <header className="mb-12 pb-8 border-b border-zinc-800">
             <div className="flex flex-wrap items-center gap-3 text-xs font-terminal text-zinc-400 mb-4">
-              <span className="px-2.5 py-1 rounded bg-zinc-900 text-white font-semibold border border-zinc-700">
+              <span className="px-2.5 py-1 rounded-[2px] bg-[#0B0B0D] text-white font-semibold border border-zinc-700">
                 {post.category}
               </span>
               <span className="flex items-center gap-1.5">
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }) {
               </span>
             </div>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide leading-[1.12] mb-5 font-array">
+            <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.12] mb-5 font-display">
               {post.title}
             </h1>
 
@@ -175,7 +175,7 @@ export default async function BlogPostPage({ params }) {
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-zinc-800">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-lg overflow-hidden border border-zinc-700 flex-shrink-0 bg-[#111114]">
+                <div className="w-11 h-11 rounded-[2px] overflow-hidden border border-zinc-700 flex-shrink-0 bg-[#0B0B0D]">
                   <img
                     src="/chinmaya-kumar-mishra-avatar.webp"
                     srcSet="/chinmaya-kumar-mishra-avatar-32.webp 32w, /chinmaya-kumar-mishra-avatar.webp 64w"
@@ -187,12 +187,12 @@ export default async function BlogPostPage({ params }) {
                   />
                 </div>
                 <div>
-                  <div className="text-base font-normal text-white flex items-center gap-1.5 font-aktura tracking-wide">
+                  <div className="text-base font-semibold text-white flex items-center gap-1.5 font-display tracking-tight">
                     <span>Chinmaya Kumar Mishra</span>
                     <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                   </div>
                   <div className="text-xs font-terminal text-zinc-400">
-                    Application Security Engineer &amp; Security Researcher
+                    Full-Stack &amp; Application Security Engineer
                   </div>
                 </div>
               </div>
@@ -201,7 +201,7 @@ export default async function BlogPostPage({ params }) {
                 {post.tags.map((tag, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded bg-[#111114] border border-zinc-800 text-[11px] font-mono text-zinc-300"
+                    className="px-2 py-0.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-[11px] font-mono text-zinc-300"
                   >
                     #{tag}
                   </span>

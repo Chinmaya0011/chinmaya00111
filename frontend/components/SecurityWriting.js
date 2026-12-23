@@ -36,7 +36,7 @@ export default function SecurityWriting({ posts = [] }) {
             as="h2"
             text="Technical Writing"
             highlightWord="Writing"
-            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white tracking-wide leading-[1.06] font-array"
+            className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight leading-[1.06] font-display"
           />
 
           <Link
@@ -51,7 +51,7 @@ export default function SecurityWriting({ posts = [] }) {
         </div>
 
         <div data-gsap-item>
-          <SpotlightCard className="p-5 sm:p-7 bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors">
+          <SpotlightCard className="p-5 sm:p-7 bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 transition-colors">
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-terminal uppercase tracking-wider text-zinc-400 mb-3">
               <span className="text-white font-semibold">
                 {featured.category || "Application Security"}
