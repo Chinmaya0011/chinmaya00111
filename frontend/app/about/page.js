@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ArrowRight, Check } from "lucide-react";
 
@@ -47,7 +48,7 @@ export default function AboutPage() {
 
       <main className="pt-28 pb-20 sm:pt-32 sm:pb-24">
         <article className="w-full max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-6 sm:p-9 rounded-[2px] bg-[#050505]/82 backdrop-blur-[3px] border border-zinc-800/80">
+          <div className="p-4 sm:p-9 rounded-[2px] bg-[#050505]/82 backdrop-blur-[3px] border border-zinc-800/80">
           <Link
             href="/"
             className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-terminal text-zinc-400 hover:text-white transition-colors mb-7 group"
@@ -59,25 +60,42 @@ export default function AboutPage() {
             <span>Back to Portfolio</span>
           </Link>
 
-          {/* Clean Editorial Header (No Image) */}
-          <header className="pb-8 border-b border-zinc-800">
-            <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white font-display tracking-tight leading-[1.08] mb-4 max-w-[24ch]">
-              From Civil Engineering to{" "}
-              <span className="text-zinc-400">Building Technology</span>
-            </h1>
+          {/* Editorial Header with Portrait */}
+          <header className="grid grid-cols-1 sm:grid-cols-[1fr_190px] gap-6 sm:gap-8 items-center pb-8 border-b border-zinc-800">
+            <div>
+              <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white font-display tracking-tight leading-[1.08] mb-4 max-w-[20ch]">
+                From Civil Engineering to{" "}
+                <span className="text-zinc-400">Building Technology</span>
+              </h1>
 
-            <p className="text-[15px] sm:text-base text-zinc-300 font-sans leading-relaxed mb-5 max-w-[60ch]">
-              My path into technology wasn&apos;t planned—it grew out of curiosity,
-              independent learning, 30+ client projects, and moving from full-stack
-              engineering into cybersecurity and AI systems.
-            </p>
+              <p className="text-[15px] sm:text-base text-zinc-300 font-sans leading-relaxed mb-5 max-w-[54ch]">
+                My path into technology wasn&apos;t planned—it grew out of curiosity,
+                independent learning, 30+ client projects, and moving from full-stack
+                engineering into cybersecurity and AI systems.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-terminal uppercase tracking-wider text-zinc-400">
-              <span className="text-white">Chinmaya Kumar Mishra</span>
-              <span aria-hidden="true">/</span>
-              <span>B.Tech Civil, PMEC 2021</span>
-              <span aria-hidden="true">/</span>
-              <span>Bhubaneswar, India</span>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-terminal uppercase tracking-wider text-zinc-400">
+                <span className="text-white">Chinmaya Kumar Mishra</span>
+                <span aria-hidden="true">/</span>
+                <span>B.Tech Civil, PMEC 2021</span>
+                <span aria-hidden="true">/</span>
+                <span>Bhubaneswar, India</span>
+              </div>
+            </div>
+
+            <div className="w-[170px] sm:w-full mx-auto sm:mx-0">
+              <div className="p-2 bg-[#0B0B0D] border border-zinc-800 rounded-[2px]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#020203]">
+                  <Image
+                    src="/chinmaya-kumar-mishra-portrait.png"
+                    alt="Chinmaya Kumar Mishra"
+                    fill
+                    sizes="(max-width: 640px) 170px, 190px"
+                    priority
+                    className="object-cover object-top filter grayscale contrast-[1.12] hover:grayscale-0 hover:contrast-100 transition-[filter] duration-500 ease-out"
+                  />
+                </div>
+              </div>
             </div>
           </header>
 

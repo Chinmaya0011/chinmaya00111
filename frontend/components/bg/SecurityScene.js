@@ -34,7 +34,7 @@ class WebGLErrorBoundary extends Component {
  * without triggering React re-renders during scroll.
  */
 function CameraAndScrollRig({ scrollStateRef, pointerRef, isPaused }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const smoothLookAt = useRef(new THREE.Vector3(0, 0, 0));
   const targetLookAt = useRef(new THREE.Vector3(0, 0, 0));
   const smoothPointer = useRef({ x: 0, y: 0 });
@@ -204,6 +204,18 @@ function CameraAndScrollRig({ scrollStateRef, pointerRef, isPaused }) {
   useFrame((_, delta) => {
     const state = scrollStateRef.current;
     const lerpFactor = Math.min(1, delta * 4.0);
+    const aspect = size.width / Math.max(size.height, 1);
+
+    // On narrow portrait screens (mobile), pull camera back proportionally so the
+    // full 3D Earth & Bhubaneswar attack arcs remain framed cleanly inside the viewport.
+    const mobileDepthBoost =
+      aspect < 1.0 ? Math.min(1.88, Math.max(1.0, 0.96 / Math.max(aspect, 0.42))) : 1.0;
+
+    const targetFov = aspect < 0.85 ? 48 : 42;
+    if (Math.abs(camera.fov - targetFov) > 0.1) {
+      camera.fov = targetFov;
+      camera.updateProjectionMatrix();
+    }
 
     const pTargetX = isPaused ? 0 : pointerRef.current.x * 0.42 * state.motionDamp;
     const pTargetY = isPaused ? 0 : pointerRef.current.y * 0.26 * state.motionDamp;
@@ -213,7 +225,7 @@ function CameraAndScrollRig({ scrollStateRef, pointerRef, isPaused }) {
 
     camera.position.x += (state.camX + smoothPointer.current.x - camera.position.x) * lerpFactor;
     camera.position.y += (state.camY + smoothPointer.current.y - camera.position.y) * lerpFactor;
-    camera.position.z += (state.camZ - camera.position.z) * lerpFactor;
+    camera.position.z += (state.camZ * mobileDepthBoost - camera.position.z) * lerpFactor;
 
     targetLookAt.current.set(state.lookX, state.lookY, 0);
     smoothLookAt.current.lerp(targetLookAt.current, lerpFactor);
@@ -283,7 +295,7 @@ export default function SecurityScene({ isPaused = false, onWebGLError }) {
         camera={{ position: [0, 0.25, 12.8], fov: 42, near: 0.1, far: 70 }}
         frameloop={effectivePaused ? "demand" : "always"}
         gl={{
-          antialias: !isMobile,
+          antialias: true,
           powerPreference: "high-performance",
           alpha: false,
           toneMapping: THREE.ACESFilmicToneMapping,

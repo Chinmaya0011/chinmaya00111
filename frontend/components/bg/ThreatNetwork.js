@@ -395,10 +395,10 @@ export function GlobeThreatOverlay({
         >
           <div
             ref={originLabelRef}
-            className="pointer-events-none select-none flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border border-white/25 whitespace-nowrap transition-opacity duration-200"
+            className="pointer-events-none select-none flex items-center gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border border-white/25 whitespace-nowrap transition-opacity duration-200"
           >
             <span className="block w-1.5 h-1.5 bg-white shrink-0" />
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-zinc-200 font-medium">
+            <span className="font-mono text-[8px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-zinc-200 font-medium">
               BHUBANESWAR, ODISHA
             </span>
           </div>
