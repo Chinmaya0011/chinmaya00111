@@ -39,7 +39,8 @@
   }
 }
 
-:root {
+:root,
+:root[data-theme="monochrome"] {
   /* Typography Tokens */
   --font-display: "Bricolage Grotesque";
   --font-sans: "Hanken Grotesk";
@@ -62,6 +63,8 @@
 
   --accent-primary: #FFFFFF;
   --accent-secondary: #D4D4D8;
+  --accent-contrast: #050505;
+  --accent-rgb: 255, 255, 255;
 
   --border-subtle: #26262A;
   --border-default: #27272A;
@@ -78,9 +81,97 @@
   --container-editorial: 800px;
 }
 
+:root[data-theme="cyan"] {
+  --bg-primary: #020611;
+  --bg-canvas: #040914;
+  --bg-secondary: #071021;
+  --bg-surface: #0A1426;
+  --bg-elevated: #101E38;
+  --bg-well: #02050D;
+  --bg-hover: #142544;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #8FA7C4;
+
+  --accent-primary: #38BDF8;
+  --accent-secondary: #7DD3FC;
+  --accent-contrast: #03101C;
+  --accent-rgb: 56, 189, 248;
+
+  --border-subtle: #1A2C47;
+  --border-default: #213657;
+  --border-hover: #38BDF8;
+  --border-strong: #7DD3FC;
+  --focus-ring: #38BDF8;
+}
+
+:root[data-theme="amber"] {
+  --bg-primary: #050402;
+  --bg-canvas: #0B0805;
+  --bg-secondary: #100C07;
+  --bg-surface: #15100A;
+  --bg-elevated: #1E170E;
+  --bg-well: #040302;
+  --bg-hover: #281E12;
+
+  --text-primary: #FFFDF7;
+  --text-secondary: #E7DEC9;
+  --text-muted: #B0A089;
+
+  --accent-primary: #F59E0B;
+  --accent-secondary: #FBBF24;
+  --accent-contrast: #140D03;
+  --accent-rgb: 245, 158, 11;
+
+  --border-subtle: #2D2317;
+  --border-default: #3A2D1D;
+  --border-hover: #F59E0B;
+  --border-strong: #FBBF24;
+  --focus-ring: #F59E0B;
+}
+
+:root[data-theme="emerald"] {
+  --bg-primary: #020805;
+  --bg-canvas: #040A07;
+  --bg-secondary: #07120C;
+  --bg-surface: #0A1811;
+  --bg-elevated: #10241A;
+  --bg-well: #020604;
+  --bg-hover: #142D21;
+
+  --text-primary: #F2FBF7;
+  --text-secondary: #CBE3D7;
+  --text-muted: #84A897;
+
+  --accent-primary: #34D399;
+  --accent-secondary: #6EE7B7;
+  --accent-contrast: #03140D;
+  --accent-rgb: 52, 211, 153;
+
+  --border-subtle: #183225;
+  --border-default: #1F3F2F;
+  --border-hover: #34D399;
+  --border-strong: #6EE7B7;
+  --focus-ring: #34D399;
+}
+
 html {
   color-scheme: dark;
   scroll-padding-top: 84px;
+  font-size: 16px;
+}
+
+html[data-font-size="compact"] {
+  font-size: 14.5px;
+}
+
+html[data-font-size="standard"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -91,7 +182,7 @@ html {
 
 body {
   color: var(--text-primary);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-canvas);
   font-family: var(--font-sans), "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
@@ -101,7 +192,7 @@ body {
 
 ::selection {
   background: var(--accent-primary);
-  color: var(--bg-canvas);
+  color: var(--accent-contrast);
 }
 
 ::-webkit-scrollbar {
@@ -121,7 +212,7 @@ body {
   background: var(--accent-primary);
 }
 
-/* Unified Monochrome Surface Utility */
+/* Unified Surface Utility */
 .editorial-card,
 .sec-surface {
   background-color: var(--bg-surface);
@@ -141,10 +232,85 @@ body {
 /* Architectural Dither Dot & Hairline Grid Overlay */
 .tech-grid-bg {
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    radial-gradient(rgba(var(--accent-rgb), 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--accent-rgb), 0.03) 1px, transparent 1px);
   background-size: 24px 24px, 72px 72px, 72px 72px;
+}
+
+/* Propagate active theme palette across utility-styled components */
+:root[data-theme]:not([data-theme="monochrome"]) .bg-\[\#000000\] {
+  background-color: var(--bg-primary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .bg-\[\#050505\],
+:root[data-theme]:not([data-theme="monochrome"]) .bg-\[\#020203\] {
+  background-color: var(--bg-canvas);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) [class*="bg-[#050505]/"] {
+  background-color: color-mix(in srgb, var(--bg-canvas) 78%, transparent);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .bg-\[\#0B0B0D\],
+:root[data-theme]:not([data-theme="monochrome"]) .bg-zinc-950 {
+  background-color: var(--bg-surface);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) [class*="bg-[#0B0B0D]/"] {
+  background-color: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .bg-zinc-900 {
+  background-color: var(--bg-elevated);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .border-zinc-800,
+:root[data-theme]:not([data-theme="monochrome"]) .border-zinc-700,
+:root[data-theme]:not([data-theme="monochrome"]) [class*="border-zinc-800/"] {
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .text-zinc-400,
+:root[data-theme]:not([data-theme="monochrome"]) .text-zinc-500 {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .text-zinc-300,
+:root[data-theme]:not([data-theme="monochrome"]) .text-zinc-200 {
+  color: var(--text-secondary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .text-white {
+  color: var(--text-primary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .bg-white {
+  background-color: var(--accent-primary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .text-\[\#050505\] {
+  color: var(--accent-contrast);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .hover\:bg-zinc-200:hover {
+  background-color: var(--accent-secondary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .hover\:bg-white:hover {
+  background-color: var(--accent-primary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .hover\:text-\[\#050505\]:hover {
+  color: var(--accent-contrast);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .hover\:border-white:hover {
+  border-color: var(--accent-primary);
+}
+
+:root[data-theme]:not([data-theme="monochrome"]) .hover\:text-white:hover {
+  color: var(--accent-primary);
 }
 
 a:focus-visible,

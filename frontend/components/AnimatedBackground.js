@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useAmbientMotion } from "./AmbientMotionContext";
+import { usePortfolioTheme } from "./ThemeContext";
 
 const SecurityScene = dynamic(() => import("./bg/SecurityScene"), {
   ssr: false,
@@ -21,7 +22,7 @@ function hasWebGLSupport() {
   }
 }
 
-function FallbackCanvas({ isPaused }) {
+function FallbackCanvas({ isPaused, palette }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -69,7 +70,7 @@ function FallbackCanvas({ isPaused }) {
           const dSq = dx * dx + dy * dy;
           if (dSq < maxDistSq) {
             const alpha = (1 - Math.sqrt(dSq) / maxDist) * 0.08;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(${palette.dustRgba}, ${alpha})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(n1.x, n1.y);
@@ -78,7 +79,7 @@ function FallbackCanvas({ isPaused }) {
           }
         }
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${n1.alpha})`;
+        ctx.fillStyle = `rgba(${palette.dustRgba}, ${n1.alpha})`;
         ctx.beginPath();
         ctx.arc(n1.x, n1.y, n1.r, 0, Math.PI * 2);
         ctx.fill();
@@ -111,7 +112,7 @@ function FallbackCanvas({ isPaused }) {
       if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
     };
-  }, [isPaused]);
+  }, [isPaused, palette]);
 
   return (
     <canvas
@@ -123,6 +124,8 @@ function FallbackCanvas({ isPaused }) {
 
 export default function AnimatedBackground() {
   const { isPaused } = useAmbientMotion();
+  const { theme } = usePortfolioTheme();
+  const palette = theme.palette3d;
   const [webglReady, setWebglReady] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
 
@@ -135,7 +138,7 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[#000000]"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-[var(--bg-primary)] transition-colors duration-300"
     >
       {/* Subtle Architectural Grid Overlay */}
       <div
@@ -161,11 +164,12 @@ export default function AnimatedBackground() {
         <div className="absolute inset-0 z-0 pointer-events-none">
           <SecurityScene
             isPaused={isPaused}
+            palette={palette}
             onWebGLError={() => setWebglFailed(true)}
           />
         </div>
       ) : (
-        <FallbackCanvas isPaused={isPaused} />
+        <FallbackCanvas isPaused={isPaused} palette={palette} />
       )}
     </div>
   );

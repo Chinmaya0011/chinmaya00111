@@ -5,11 +5,20 @@ import { ArrowUp, Github, Linkedin, Mail, Pause, Play } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import MagneticButton from "./ui/MagneticButton";
 import { useAmbientMotion } from "./AmbientMotionContext";
+import { usePortfolioTheme } from "./ThemeContext";
 
 export default function Footer({ personalInfo: propPersonalInfo }) {
   const info = propPersonalInfo || personalInfo;
   const [time, setTime] = useState("");
   const { isPaused, togglePause } = useAmbientMotion();
+  const {
+    themeId,
+    themes,
+    setTheme,
+    fontSizeId,
+    fontSizes,
+    setFontSize,
+  } = usePortfolioTheme();
 
   useEffect(() => {
     const updateTime = () => {
@@ -35,7 +44,7 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
   };
 
   return (
-    <footer className="bg-[#020203] border-t border-zinc-800 py-10 sm:py-12 text-zinc-400 relative z-20">
+    <footer className="bg-[#020203] border-t border-zinc-800 pt-10 pb-16 sm:py-12 text-zinc-400 relative z-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-zinc-800">
           <div>
@@ -144,6 +153,65 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
               <span>Top</span>
               <ArrowUp aria-hidden="true" className="w-3 h-3 text-white" />
             </MagneticButton>
+          </div>
+        </div>
+
+        <div className="py-5 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div role="group" aria-label="Color theme switcher" className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-terminal uppercase tracking-wider text-zinc-500 mr-1">
+              Theme
+            </span>
+            {themes.map((item) => {
+              const active = item.id === themeId;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTheme(item.id)}
+                  aria-label={`Switch to ${item.label} theme`}
+                  aria-pressed={active}
+                  className={`min-h-[36px] px-2.5 py-1.5 rounded-[2px] border text-[11px] font-terminal uppercase tracking-wider transition-colors flex items-center gap-2 ${
+                    active
+                      ? "border-white text-white bg-[#0B0B0D]"
+                      : "border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white bg-[#050505]/60"
+                  }`}
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-[1px] shrink-0 border border-white/30"
+                    style={{ backgroundColor: item.swatch }}
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div role="group" aria-label="Font size switcher" className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-terminal uppercase tracking-wider text-zinc-500 mr-1">
+              Text Size
+            </span>
+            <div className="inline-flex items-center gap-1 p-1 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              {fontSizes.map((item) => {
+                const active = item.id === fontSizeId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFontSize(item.id)}
+                    aria-label={`Set ${item.label} font size`}
+                    aria-pressed={active}
+                    className={`min-h-[30px] px-2.5 py-1 rounded-[2px] font-terminal text-[11px] uppercase tracking-wider transition-colors ${
+                      active
+                        ? "bg-white text-[#050505] font-semibold"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {item.badge} · {item.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

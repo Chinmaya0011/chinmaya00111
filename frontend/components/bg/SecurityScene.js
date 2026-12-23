@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import EarthGlobe from "./EarthGlobe";
 import { GlobeThreatOverlay, OrbitalCyberLayer } from "./ThreatNetwork";
+import { PORTFOLIO_THEMES } from "../ThemeContext";
 
 class WebGLErrorBoundary extends Component {
   constructor(props) {
@@ -235,7 +236,11 @@ function CameraAndScrollRig({ scrollStateRef, pointerRef, isPaused }) {
   return null;
 }
 
-export default function SecurityScene({ isPaused = false, onWebGLError }) {
+export default function SecurityScene({
+  isPaused = false,
+  palette = PORTFOLIO_THEMES[0].palette3d,
+  onWebGLError,
+}) {
   const [isMobile, setIsMobile] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const pointerRef = useRef({ x: 0, y: 0 });
@@ -314,13 +319,13 @@ export default function SecurityScene({ isPaused = false, onWebGLError }) {
         style={{ pointerEvents: "none" }}
         className="w-full h-full pointer-events-none"
       >
-        <color attach="background" args={["#000000"]} />
-        <fog attach="fog" args={["#000000", 12, 34]} />
+        <color attach="background" args={[palette.bg]} />
+        <fog attach="fog" args={[palette.bg, 12, 34]} />
 
-        {/* Restrained Monochrome Cinematic Illumination */}
-        <ambientLight intensity={0.36} color="#d4d4d8" />
-        <directionalLight position={[7, 6, 8]} intensity={0.95} color="#ffffff" />
-        <directionalLight position={[-7, -5, -6]} intensity={0.32} color="#a1a1aa" />
+        {/* Restrained Cinematic Illumination */}
+        <ambientLight intensity={0.36} color={palette.lightAmbient} />
+        <directionalLight position={[7, 6, 8]} intensity={0.95} color={palette.lightMain} />
+        <directionalLight position={[-7, -5, -6]} intensity={0.32} color={palette.lightBack} />
 
         <CameraAndScrollRig
           scrollStateRef={scrollStateRef}
@@ -332,12 +337,14 @@ export default function SecurityScene({ isPaused = false, onWebGLError }) {
         <EarthGlobe
           radius={4.0}
           scrollStateRef={scrollStateRef}
+          palette={palette}
           isMobile={isMobile}
           isPaused={effectivePaused}
         >
           <GlobeThreatOverlay
             radius={4.0}
             scrollStateRef={scrollStateRef}
+            palette={palette}
             isMobile={isMobile}
             isPaused={effectivePaused}
           />
@@ -351,6 +358,7 @@ export default function SecurityScene({ isPaused = false, onWebGLError }) {
         >
           <OrbitalCyberLayer
             scrollStateRef={scrollStateRef}
+            palette={palette}
             isMobile={isMobile}
             isPaused={effectivePaused}
           />

@@ -7,6 +7,7 @@ import {
   createCoastlineGeometry,
   createMonochromeEarthTexture,
 } from "./earthGeoData";
+import { PORTFOLIO_THEMES } from "../ThemeContext";
 
 const earthVertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -30,6 +31,12 @@ const earthFragmentShader = /* glsl */ `
   uniform float uScanIntensity;
   uniform float uLayerExpansion;
   uniform vec3 uLightDir;
+  uniform vec3 uOceanColor;
+  uniform vec3 uLandColor;
+  uniform vec3 uCoastColor;
+  uniform vec3 uGridColor;
+  uniform vec3 uScanColor;
+  uniform vec3 uRimColor;
 
   varying vec2 vUv;
   varying vec3 vNormalWorld;
@@ -63,19 +70,17 @@ const earthFragmentShader = /* glsl */ `
     float scanBeam = smoothstep(0.045, 0.0, lonDist) * (0.18 + uScanIntensity * 0.45);
     float scanTrailing = smoothstep(0.14, 0.0, mod(scanLon - vUv.x + 1.0, 1.0)) * 0.08 * uScanIntensity;
 
-    // Combine monochrome layers (#040406 ocean -> textured charcoal landmass -> crisp white coast & rim)
-    vec3 oceanColor = vec3(0.014, 0.015, 0.019);
-    vec3 landColor = vec3(0.095, 0.098, 0.108) + vec3(texSample.r * 0.18);
-    vec3 base = mix(oceanColor, landColor, landMask) * shade;
+    vec3 landColor = uLandColor + vec3(texSample.r * 0.18);
+    vec3 base = mix(uOceanColor, landColor, landMask) * shade;
 
     float coastGlow = coastEdge * (0.46 + scanBeam * 0.8);
     float rimLight = fresnel * (0.42 + uScanIntensity * 0.12);
 
     vec3 finalColor = base
-      + vec3(0.90, 0.92, 0.95) * coastGlow
-      + vec3(0.70, 0.72, 0.76) * grid
-      + vec3(0.95, 0.96, 0.98) * (scanBeam * 0.35 + scanTrailing)
-      + vec3(0.92, 0.93, 0.96) * rimLight;
+      + uCoastColor * coastGlow
+      + uGridColor * grid
+      + uScanColor * (scanBeam * 0.35 + scanTrailing)
+      + uRimColor * rimLight;
 
     gl_FragColor = vec4(finalColor, 1.0);
   }
@@ -95,6 +100,7 @@ const atmosphereVertexShader = /* glsl */ `
 
 const atmosphereFragmentShader = /* glsl */ `
   uniform float uScanIntensity;
+  uniform vec3 uAtmosColor;
   varying vec3 vNormalWorld;
   varying vec3 vViewDir;
 
@@ -102,13 +108,14 @@ const atmosphereFragmentShader = /* glsl */ `
     float viewDot = dot(normalize(vNormalWorld), normalize(vViewDir));
     float intensity = pow(clamp(0.62 - viewDot, 0.0, 1.0), 3.5);
     float alpha = intensity * (0.28 + uScanIntensity * 0.12);
-    gl_FragColor = vec4(vec3(0.90, 0.92, 0.95), alpha);
+    gl_FragColor = vec4(uAtmosColor, alpha);
   }
 `;
 
 export default function EarthGlobe({
   radius = 4.0,
   scrollStateRef,
+  palette = PORTFOLIO_THEMES[0].palette3d,
   isMobile = false,
   isPaused = false,
   children,
@@ -149,16 +156,40 @@ export default function EarthGlobe({
       uScanIntensity: { value: 0.25 },
       uLayerExpansion: { value: 0.15 },
       uLightDir: { value: new THREE.Vector3(6, 5, 7).normalize() },
+      uOceanColor: { value: new THREE.Color(...palette.ocean) },
+      uLandColor: { value: new THREE.Color(...palette.land) },
+      uCoastColor: { value: new THREE.Color(...palette.coast) },
+      uGridColor: { value: new THREE.Color(...palette.grid) },
+      uScanColor: { value: new THREE.Color(...palette.scan) },
+      uRimColor: { value: new THREE.Color(...palette.rim) },
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [earthTexture]
   );
 
   const atmosUniforms = useMemo(
     () => ({
       uScanIntensity: { value: 0.25 },
+      uAtmosColor: { value: new THREE.Color(...palette.rim) },
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
+
+  useEffect(() => {
+    if (earthMatRef.current) {
+      const u = earthMatRef.current.uniforms;
+      u.uOceanColor.value.setRGB(...palette.ocean);
+      u.uLandColor.value.setRGB(...palette.land);
+      u.uCoastColor.value.setRGB(...palette.coast);
+      u.uGridColor.value.setRGB(...palette.grid);
+      u.uScanColor.value.setRGB(...palette.scan);
+      u.uRimColor.value.setRGB(...palette.rim);
+    }
+    if (atmosMatRef.current) {
+      atmosMatRef.current.uniforms.uAtmosColor.value.setRGB(...palette.rim);
+    }
+  }, [palette]);
 
   useFrame((_, delta) => {
     const state = scrollStateRef.current;
@@ -205,7 +236,7 @@ export default function EarthGlobe({
       {/* Crisp Illuminated Geographical Boundaries */}
       <lineSegments geometry={coastlineGeom}>
         <lineBasicMaterial
-          color="#e4e4e7"
+          color={palette.coastHex}
           transparent
           opacity={0.58}
           depthWrite={false}
@@ -216,7 +247,7 @@ export default function EarthGlobe({
       <lineSegments geometry={cageGeom}>
         <lineBasicMaterial
           ref={cageMatRef}
-          color="#a1a1aa"
+          color={palette.mutedHex}
           transparent
           opacity={0.05}
           depthWrite={false}

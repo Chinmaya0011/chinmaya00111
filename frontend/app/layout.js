@@ -3,6 +3,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import CookieConsent from "@/components/CookieConsent";
 import { AmbientMotionProvider } from "@/components/AmbientMotionContext";
+import { ThemeProvider } from "@/components/ThemeContext";
+import ThemeCornerControl from "@/components/ThemeCornerControl";
 import "./globals.css";
 
 const siteUrl = "https://www.chinmayakumarmishra.sbs";
@@ -268,16 +270,19 @@ export default function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-dvh bg-[#050505] text-white font-sans antialiased selection:bg-white selection:text-[#050505] relative"
+        className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent-primary)] selection:text-[var(--accent-contrast)] relative transition-colors duration-300"
       >
-        <AmbientMotionProvider>
-          <ScrollProgress />
-          <CookieConsent />
-          <SmoothScroll>
-            <AnimatedBackground />
-            <div className="relative z-10">{children}</div>
-          </SmoothScroll>
-        </AmbientMotionProvider>
+        <ThemeProvider>
+          <AmbientMotionProvider>
+            <ScrollProgress />
+            <CookieConsent />
+            <ThemeCornerControl />
+            <SmoothScroll>
+              <AnimatedBackground />
+              <div className="relative z-10">{children}</div>
+            </SmoothScroll>
+          </AmbientMotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

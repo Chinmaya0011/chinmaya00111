@@ -5,6 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { BHUBANESWAR_HUB, GLOBAL_HUBS, latLonToVector3 } from "./earthGeoData";
+import { PORTFOLIO_THEMES } from "../ThemeContext";
 
 function createSeededRandom(seed = 2026) {
   let s = seed % 2147483647;
@@ -28,6 +29,8 @@ const arcVertexShader = /* glsl */ `
 const arcFragmentShader = /* glsl */ `
   uniform float uCycle;
   uniform float uActivity;
+  uniform vec3 uColorA;
+  uniform vec3 uColorB;
   varying float vProgress;
 
   void main() {
@@ -45,7 +48,7 @@ const arcFragmentShader = /* glsl */ `
     float alpha = (basePath + trail * 0.72 + headGlow * 1.0) * (0.65 + 0.35 * uActivity);
     if (alpha < 0.01) discard;
 
-    vec3 color = mix(vec3(0.78, 0.80, 0.84), vec3(1.0, 1.0, 1.0), clamp(trail + headGlow, 0.0, 1.0));
+    vec3 color = mix(uColorA, uColorB, clamp(trail + headGlow, 0.0, 1.0));
     gl_FragColor = vec4(color, clamp(alpha, 0.0, 0.98));
   }
 `;
@@ -66,12 +69,13 @@ const dustVertexShader = /* glsl */ `
 `;
 
 const dustFragmentShader = /* glsl */ `
+  uniform vec3 uDustColor;
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
     float soft = smoothstep(0.5, 0.05, d);
-    gl_FragColor = vec4(vec3(0.78, 0.80, 0.84), soft * vAlpha);
+    gl_FragColor = vec4(uDustColor, soft * vAlpha);
   }
 `;
 
@@ -107,6 +111,7 @@ const ROUTE_PAIRS = [
 export function GlobeThreatOverlay({
   radius = 4.0,
   scrollStateRef,
+  palette = PORTFOLIO_THEMES[0].palette3d,
   isMobile = false,
   isPaused = false,
 }) {
@@ -211,6 +216,8 @@ export function GlobeThreatOverlay({
         uniforms: {
           uCycle: { value: initialPhase },
           uActivity: { value: 0.65 },
+          uColorA: { value: new THREE.Color(...palette.arcA) },
+          uColorB: { value: new THREE.Color(...palette.arcB) },
         },
       });
     }
@@ -224,6 +231,16 @@ export function GlobeThreatOverlay({
       arcs.forEach((a) => a.geom.dispose());
     };
   }, [originMarker, arcs]);
+
+  useEffect(() => {
+    for (let i = 0; i < arcMatRefs.current.length; i++) {
+      const mat = arcMatRefs.current[i];
+      if (mat) {
+        mat.uniforms.uColorA.value.setRGB(...palette.arcA);
+        mat.uniforms.uColorB.value.setRGB(...palette.arcB);
+      }
+    }
+  }, [palette]);
 
   // Initialize static city hub matrices once
   useEffect(() => {
@@ -335,14 +352,14 @@ export function GlobeThreatOverlay({
       {/* Glowing City Hub Nodes */}
       <instancedMesh ref={hubNodeRef} args={[undefined, undefined, hubCount]}>
         <sphereGeometry args={[0.036, 10, 10]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        <meshBasicMaterial color={palette.accentHex} toneMapped={false} />
       </instancedMesh>
 
       {/* Surface-Tangent Expanding Scanning Rings */}
       <instancedMesh ref={pulseRingRef} args={[undefined, undefined, hubCount]}>
         <ringGeometry args={[0.058, 0.082, 24]} />
         <meshBasicMaterial
-          color="#e4e4e7"
+          color={palette.coastHex}
           transparent
           opacity={0.48}
           side={THREE.DoubleSide}
@@ -352,17 +369,17 @@ export function GlobeThreatOverlay({
 
       {/* Bhubaneswar, Odisha Dedicated Origin Marker & Label */}
       <group ref={originGroupRef} position={originMarker.surfacePos}>
-        {/* Illuminated White Beacon Core */}
+        {/* Illuminated Beacon Core */}
         <mesh>
           <sphereGeometry args={[0.068, 16, 16]} />
-          <meshBasicMaterial color="#ffffff" toneMapped={false} />
+          <meshBasicMaterial color={palette.accentHex} toneMapped={false} />
         </mesh>
 
         {/* Dual Expanding Surface Pulse Rings */}
         <mesh ref={originRing1Ref} quaternion={originMarker.quat}>
           <ringGeometry args={[0.09, 0.12, 32]} />
           <meshBasicMaterial
-            color="#ffffff"
+            color={palette.accentHex}
             transparent
             opacity={0.75}
             side={THREE.DoubleSide}
@@ -373,7 +390,7 @@ export function GlobeThreatOverlay({
         <mesh ref={originRing2Ref} quaternion={originMarker.quat}>
           <ringGeometry args={[0.09, 0.115, 32]} />
           <meshBasicMaterial
-            color="#d4d4d8"
+            color={palette.secondaryHex}
             transparent
             opacity={0.65}
             side={THREE.DoubleSide}
@@ -384,7 +401,7 @@ export function GlobeThreatOverlay({
 
       {/* Thin Radial Leader Line + Minimal Label */}
       <lineSegments geometry={originMarker.leaderGeom}>
-        <lineBasicMaterial color="#ffffff" transparent opacity={0.55} depthWrite={false} />
+        <lineBasicMaterial color={palette.accentHex} transparent opacity={0.55} depthWrite={false} />
       </lineSegments>
 
       <group position={originMarker.labelAnchor}>
@@ -395,9 +412,10 @@ export function GlobeThreatOverlay({
         >
           <div
             ref={originLabelRef}
-            className="pointer-events-none select-none flex items-center gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border border-white/25 whitespace-nowrap transition-opacity duration-200"
+            className="pointer-events-none select-none flex items-center gap-1.5 px-1.5 sm:px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border whitespace-nowrap transition-opacity duration-200"
+            style={{ borderColor: `${palette.accentHex}44` }}
           >
-            <span className="block w-1.5 h-1.5 bg-white shrink-0" />
+            <span className="block w-1.5 h-1.5 shrink-0" style={{ backgroundColor: palette.accentHex }} />
             <span className="font-mono text-[8px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-zinc-200 font-medium">
               BHUBANESWAR, ODISHA
             </span>
@@ -405,7 +423,7 @@ export function GlobeThreatOverlay({
         </Html>
       </group>
 
-      {/* Curved White Attack Routes */}
+      {/* Curved Attack Routes */}
       {arcs.map((arc, idx) => (
         <line key={arc.id} geometry={arc.geom}>
           <shaderMaterial
@@ -422,10 +440,10 @@ export function GlobeThreatOverlay({
         </line>
       ))}
 
-      {/* Traveling White Attack Packets Along Arcs */}
+      {/* Traveling Attack Packets Along Arcs */}
       <instancedMesh ref={packetHeadRef} args={[undefined, undefined, arcCount]}>
         <sphereGeometry args={[0.042, 10, 10]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        <meshBasicMaterial color={palette.accentHex} toneMapped={false} />
       </instancedMesh>
     </group>
   );
@@ -437,6 +455,7 @@ export function GlobeThreatOverlay({
  */
 export function OrbitalCyberLayer({
   scrollStateRef,
+  palette = PORTFOLIO_THEMES[0].palette3d,
   isMobile = false,
   isPaused = false,
 }) {
@@ -547,14 +566,24 @@ export function OrbitalCyberLayer({
     return { positions, sizes, alphas };
   }, [dustCount]);
 
+  const dustMatRef = useRef(null);
+
   const dustUniforms = useMemo(
     () => ({
       uPixelRatio: {
         value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
       },
+      uDustColor: { value: new THREE.Color(...palette.dust) },
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     []
   );
+
+  useEffect(() => {
+    if (dustMatRef.current) {
+      dustMatRef.current.uniforms.uDustColor.value.setRGB(...palette.dust);
+    }
+  }, [palette]);
 
   useEffect(() => {
     if (!relayMeshRef.current) return;
@@ -636,7 +665,7 @@ export function OrbitalCyberLayer({
         <line geometry={orbitGeoms.r1}>
           <lineBasicMaterial
             ref={orbitMat1Ref}
-            color="#d4d4d8"
+            color={palette.secondaryHex}
             transparent
             opacity={0.16}
             depthWrite={false}
@@ -648,7 +677,7 @@ export function OrbitalCyberLayer({
         <line geometry={orbitGeoms.r2}>
           <lineBasicMaterial
             ref={orbitMat2Ref}
-            color="#a1a1aa"
+            color={palette.mutedHex}
             transparent
             opacity={0.14}
             depthWrite={false}
@@ -660,7 +689,7 @@ export function OrbitalCyberLayer({
         <line geometry={orbitGeoms.r3}>
           <lineBasicMaterial
             ref={orbitMat3Ref}
-            color="#71717a"
+            color={palette.dimHex}
             transparent
             opacity={0.11}
             depthWrite={false}
@@ -671,19 +700,19 @@ export function OrbitalCyberLayer({
       {/* Orbiting Digital Traffic Particles */}
       <instancedMesh ref={trafficMeshRef} args={[undefined, undefined, orbitalTrafficCount]}>
         <sphereGeometry args={[0.034, 8, 8]} />
-        <meshBasicMaterial color="#ffffff" toneMapped={false} />
+        <meshBasicMaterial color={palette.accentHex} toneMapped={false} />
       </instancedMesh>
 
       {/* Surrounding Outer Network Relay Nodes & Connections */}
       <instancedMesh ref={relayMeshRef} args={[undefined, undefined, relayCount]}>
         <octahedronGeometry args={[0.048, 0]} />
-        <meshStandardMaterial color="#a1a1aa" metalness={0.85} roughness={0.25} />
+        <meshStandardMaterial color={palette.mutedHex} metalness={0.85} roughness={0.25} />
       </instancedMesh>
 
       <lineSegments geometry={relayLineGeom}>
         <lineBasicMaterial
           ref={relayLineMatRef}
-          color="#a1a1aa"
+          color={palette.mutedHex}
           transparent
           opacity={0.09}
           depthWrite={false}
@@ -713,6 +742,7 @@ export function OrbitalCyberLayer({
           />
         </bufferGeometry>
         <shaderMaterial
+          ref={dustMatRef}
           vertexShader={dustVertexShader}
           fragmentShader={dustFragmentShader}
           uniforms={dustUniforms}

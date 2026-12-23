@@ -51,11 +51,17 @@ export default function Navbar({ personalInfo: propPersonalInfo }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
-        scrolled || mobileMenuOpen
-          ? "bg-[#050505]/55 backdrop-blur-md border-b border-zinc-800/70"
-          : "bg-transparent border-b border-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-40 transition-colors duration-200 border-b"
+      style={{
+        backgroundColor:
+          scrolled || mobileMenuOpen
+            ? "color-mix(in srgb, var(--bg-canvas) 62%, transparent)"
+            : "transparent",
+        backdropFilter: scrolled || mobileMenuOpen ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled || mobileMenuOpen ? "blur(12px)" : "none",
+        borderColor:
+          scrolled || mobileMenuOpen ? "var(--border-subtle)" : "transparent",
+      }}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
         {/* Brand Lockup */}

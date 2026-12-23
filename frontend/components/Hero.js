@@ -13,11 +13,13 @@ import { personalInfo } from "@/data/portfolioData";
 import dynamic from "next/dynamic";
 import MagneticButton from "./ui/MagneticButton";
 import { gsap, useGSAP, EASE_CINEMATIC, EASE_EDITORIAL } from "@/lib/gsap";
+import { usePortfolioTheme } from "./ThemeContext";
 
 const ResumeModal = dynamic(() => import("./ResumeModal"), { ssr: false });
 
 export default function Hero({ personalInfo: propPersonalInfo }) {
   const info = propPersonalInfo || personalInfo;
+  const { themeId } = usePortfolioTheme();
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   useReducedMotion();
   const sectionRef = useRef(null);
@@ -77,7 +79,15 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
               className="text-[2.15rem] sm:text-5xl md:text-6xl lg:text-[4.35rem] font-bold text-white tracking-tight leading-[1.06] mb-5 font-display max-w-[16ch]"
             >
               Full-Stack &amp; AppSec{" "}
-              <span className="text-zinc-400">
+              <span
+                className="transition-colors duration-300"
+                style={{
+                  color:
+                    themeId === "monochrome"
+                      ? "var(--text-muted)"
+                      : "var(--accent-primary)",
+                }}
+              >
                 Engineer.
               </span>
             </h1>
