@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ShieldCheck, Mail, ChevronLeft, CheckCircle2, Lock } from "lucide-react";
 
 export const metadata = {
-  title: "Responsible Vulnerability Disclosure Policy | Chinmaya Kumar Mishra",
+  title: "Vulnerability Disclosure | Chinmaya Kumar Mishra",
   description:
-    "Responsible security disclosure guidelines, reporting instructions, scope, and communication timelines for security researchers.",
+    "Guidelines for responsibly reporting security bugs or vulnerabilities on chinmayakumarmishra.sbs.",
   alternates: {
     canonical: "https://www.chinmayakumarmishra.sbs/security/disclosure",
   },
@@ -18,27 +18,27 @@ export default function DisclosurePage() {
       <Navbar />
 
       <main className="pt-28 pb-20 md:pt-32 md:pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link
               href="/security"
               className="min-h-[42px] inline-flex items-center gap-1.5 text-xs font-terminal text-zinc-400 hover:text-white transition-colors mb-4 group"
             >
               <ChevronLeft aria-hidden="true" className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-              <span>Back to Security Posture</span>
+              <span>Back to Security Notes</span>
             </Link>
 
-            <h1 className="heading-optical text-3xl sm:text-5xl font-semibold text-white tracking-wide font-array mb-4">
-              Vulnerability <span className="font-aktura font-normal tracking-normal text-zinc-200">Disclosure</span> Policy
+            <h1 className="heading-optical text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white tracking-tight font-display mb-4">
+              Vulnerability <span className="text-zinc-400">Disclosure</span>
             </h1>
 
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed font-sans max-w-[60ch]">
-              Responsible reporting guidelines, in-scope assets, and safe-harbor commitment.
+            <p className="text-zinc-300 text-[15px] sm:text-base leading-relaxed font-sans max-w-[60ch]">
+              Simple guidelines for reporting any security issue you notice on this site.
             </p>
           </div>
 
           <div className="space-y-6">
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
               <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
                 <ShieldCheck aria-hidden="true" className="w-4 h-4 text-white" />
                 <span>In-Scope Assets</span>
@@ -72,23 +72,23 @@ export default function DisclosurePage() {
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg sm:text-xl font-semibold text-white font-display tracking-tight mb-4 flex items-center gap-2">
                 <Mail aria-hidden="true" className="w-4 h-4 text-white" />
-                <span>Reporting Channel</span>
+                <span>How to Report</span>
               </h2>
 
-              <div className="p-4 rounded-lg bg-[#09090B] border border-zinc-800 mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="p-4 rounded-[2px] bg-[#050505] border border-zinc-800 mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-terminal text-zinc-400 uppercase block">Security Contact</span>
+                  <span className="text-[11px] font-terminal text-zinc-400 uppercase block">Contact Form</span>
                   <Link
                     href="/#contact?topic=Security%20Disclosure%20%2F%20Privacy%20Inquiry"
-                    className="font-mono text-sm sm:text-base font-bold text-white hover:underline"
+                    className="font-mono text-sm font-bold text-white hover:underline"
                   >
-                    Unlock Direct Channel / Submit via Encrypted Gate
+                    Send a message or unlock direct email
                   </Link>
                 </div>
-                <span className="text-xs font-terminal text-zinc-400">Email Verification Required</span>
+                <span className="text-xs font-terminal text-zinc-400">Reply within 48h</span>
               </div>
 
               <ul className="space-y-1.5 text-xs text-zinc-300 font-sans list-disc pl-5">
@@ -98,18 +98,18 @@ export default function DisclosurePage() {
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 rounded-xl bg-[#111114] border border-zinc-800">
-              <h2 className="text-lg sm:text-xl font-semibold text-white font-array tracking-wide mb-4 flex items-center gap-2">
+            <div className="p-6 sm:p-7 rounded-[2px] bg-[#0B0B0D] border border-zinc-800">
+              <h2 className="text-lg sm:text-xl font-semibold text-white font-display tracking-tight mb-4 flex items-center gap-2">
                 <Lock aria-hidden="true" className="w-4 h-4 text-white" />
-                <span>Safe Harbor</span>
+                <span>Good-Faith Commitment</span>
               </h2>
 
               <div className="space-y-3 text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
                 <p>
-                  <strong className="text-white">Response SLA:</strong> Acknowledgment within 48 hours.
+                  <strong className="text-white">Response Time:</strong> I aim to acknowledge reports within 48 hours.
                 </p>
                 <p>
-                  <strong className="text-white">Commitment:</strong> Good-faith research avoiding privacy violations and service disruption will not face legal action.
+                  <strong className="text-white">Good Faith:</strong> If you test in good faith without disrupting the site or accessing anyone else&apos;s data, I appreciate your help and won&apos;t take legal action.
                 </p>
               </div>
             </div>
