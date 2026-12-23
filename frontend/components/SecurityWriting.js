@@ -27,7 +27,7 @@ export default function SecurityWriting({ posts = [] }) {
     <section
       ref={sectionRef}
       id="writing"
-      className="py-14 sm:py-16 md:py-20 relative z-20 bg-[#08080A]/60 border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative z-20 bg-[#08080A]/74 border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -51,7 +51,7 @@ export default function SecurityWriting({ posts = [] }) {
         </div>
 
         <div data-gsap-item>
-          <SpotlightCard className="p-5 sm:p-7 bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 transition-colors">
+          <SpotlightCard className="p-5 sm:p-7 bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 transition-colors">
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-terminal uppercase tracking-wider text-zinc-400 mb-3">
               <span className="text-white font-semibold">
                 {featured.category || "Application Security"}

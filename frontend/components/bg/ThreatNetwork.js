@@ -325,7 +325,7 @@ export function GlobeThreatOverlay({
       scratch.toCam.subVectors(camera.position, scratch.worldPos).normalize();
 
       const facing = scratch.worldNormal.dot(scratch.toCam);
-      const labelOpacity = THREE.MathUtils.clamp((facing - 0.12) / 0.25, 0, 1);
+      const labelOpacity = THREE.MathUtils.clamp((facing - 0.14) / 0.26, 0, 1) * 0.86;
       originLabelRef.current.style.opacity = String(labelOpacity);
     }
   });
@@ -390,15 +390,15 @@ export function GlobeThreatOverlay({
       <group position={originMarker.labelAnchor}>
         <Html
           center
-          zIndexRange={[1, 0]}
+          zIndexRange={[0, 0]}
           style={{ pointerEvents: "none", userSelect: "none" }}
         >
           <div
             ref={originLabelRef}
-            className="pointer-events-none select-none flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border border-white/30 backdrop-blur-sm whitespace-nowrap transition-opacity duration-200"
+            className="pointer-events-none select-none flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#000000]/80 border border-white/25 whitespace-nowrap transition-opacity duration-200"
           >
             <span className="block w-1.5 h-1.5 bg-white shrink-0" />
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-white font-medium">
+            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-zinc-200 font-medium">
               BHUBANESWAR, ODISHA
             </span>
           </div>

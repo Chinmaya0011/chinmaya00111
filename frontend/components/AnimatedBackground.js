@@ -139,12 +139,21 @@ export default function AnimatedBackground() {
     >
       {/* Subtle Architectural Grid Overlay */}
       <div
-        className="absolute inset-0 z-10 pointer-events-none tech-grid-bg opacity-65"
+        className="absolute inset-0 z-10 pointer-events-none tech-grid-bg opacity-55"
         style={{
           maskImage:
             "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
           WebkitMaskImage:
             "radial-gradient(ellipse 90% 80% at 50% 35%, black 35%, transparent 100%)",
+        }}
+      />
+
+      {/* Readability Scrim: keeps foreground text crisp while preserving visible Earth & routes */}
+      <div
+        className="absolute inset-0 z-20 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 70% at 50% 45%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.56) 100%)",
         }}
       />
 

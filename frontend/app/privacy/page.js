@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <div className="min-h-dvh bg-transparent text-white selection:bg-white/25 selection:text-white">
       <Navbar />
 
-      <main className="pt-28 pb-20 md:pt-32 md:pb-24">
+      <main className="pt-28 pb-20 md:pt-32 md:pb-24 bg-[#050505]/78">
         <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link

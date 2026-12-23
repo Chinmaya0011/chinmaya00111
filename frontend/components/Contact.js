@@ -205,7 +205,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     <section
       ref={sectionRef}
       id="contact"
-      className="py-14 sm:py-16 md:py-20 relative z-20 border-t border-zinc-800 bg-[#050505]/60 scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative z-20 border-t border-zinc-800 bg-[#050505]/75 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -220,7 +220,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           <div data-gsap-item className="lg:col-span-5 flex flex-col justify-between">
-            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 h-full flex flex-col justify-between">
+            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 pb-3.5 mb-5 border-b border-zinc-800">
                   <span className="font-terminal text-[11px] text-white uppercase tracking-[0.1em] flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
           </div>
 
           <div data-gsap-item className="lg:col-span-7">
-            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 h-full">
+            <SpotlightCard className="p-5 sm:p-6 bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 h-full">
               {isSubmitted ? (
                 <div role="status" aria-live="polite" className="py-10 flex flex-col items-center justify-center text-center space-y-3">
                   <CheckCircle2 aria-hidden="true" className="w-8 h-8 text-white" />

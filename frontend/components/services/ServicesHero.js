@@ -57,9 +57,9 @@ export default function ServicesHero({ onSelectService }) {
   );
 
   return (
-    <section ref={sectionRef} className="pt-28 pb-12 sm:pt-32 sm:pb-16 relative overflow-hidden">
+    <section ref={sectionRef} className="pt-28 pb-12 sm:pt-32 sm:pb-16 relative overflow-hidden bg-[#050505]/65">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl p-4 sm:p-6 rounded-[2px] bg-[#050505]/60 backdrop-blur-[2px]">
           <h1
             data-hero-reveal
             className="heading-optical text-3xl sm:text-5xl lg:text-[3.75rem] font-semibold text-white tracking-wide font-array leading-[1.08] mb-4"

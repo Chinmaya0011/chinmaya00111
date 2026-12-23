@@ -41,7 +41,7 @@ export default function Services({ servicesData: propServicesData }) {
     <section
       ref={sectionRef}
       id="services"
-      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/60 scroll-mt-20 overflow-x-clip"
+      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/74 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
 
@@ -72,7 +72,7 @@ export default function Services({ servicesData: propServicesData }) {
 
             return (
               <div key={item.id} data-gsap-card className="h-full">
-                <SpotlightCard className="bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 p-5 flex flex-col justify-between h-full group">
+                <SpotlightCard className="bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 p-5 flex flex-col justify-between h-full group">
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                       <div className="w-14 h-14 flex items-center justify-center shrink-0">

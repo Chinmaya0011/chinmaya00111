@@ -88,7 +88,7 @@ export default function ServicesOverview({ onSelectService }) {
     <section
       ref={sectionRef}
       id="services-overview"
-      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A]/74 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -106,7 +106,7 @@ export default function ServicesOverview({ onSelectService }) {
             const Icon = service.icon;
             return (
               <div key={service.id} data-gsap-card className="h-full">
-                <SpotlightCard className="p-6 sm:p-7 bg-[#0B0B0D] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between h-full">
+                <SpotlightCard className="p-6 sm:p-7 bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-zinc-800">
                       <div className="flex items-center gap-2.5">

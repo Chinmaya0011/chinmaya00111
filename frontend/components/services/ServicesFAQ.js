@@ -56,7 +56,7 @@ export default function ServicesFAQ() {
     <section
       ref={sectionRef}
       id="faq"
-      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#050505] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#050505]/74 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -76,7 +76,7 @@ export default function ServicesFAQ() {
               <div
                 key={idx}
                 data-gsap-card
-                className="rounded-[2px] bg-[#0B0B0D] border border-zinc-800 overflow-hidden transition-colors"
+                className="rounded-[2px] bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 overflow-hidden transition-colors"
               >
                 <button
                   type="button"

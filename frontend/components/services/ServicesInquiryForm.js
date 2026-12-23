@@ -152,7 +152,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
     <section
       ref={sectionRef}
       id="inquiry"
-      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A] scroll-mt-20 overflow-x-clip"
+      className="py-14 sm:py-16 md:py-20 relative border-t border-zinc-800 bg-[#08080A]/76 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div data-gsap-stage className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -168,7 +168,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
         <div className="max-w-3xl">
           <div
             data-gsap-item
-            className="rounded-[2px] bg-[#0B0B0D] border border-zinc-800 p-5 sm:p-8 relative overflow-hidden"
+            className="rounded-[2px] bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 p-5 sm:p-8 relative overflow-hidden"
           >
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-800 text-xs font-terminal">
               <div className="flex items-center gap-2 text-white font-semibold">

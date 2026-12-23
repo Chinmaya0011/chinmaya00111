@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }) {
 
       <Navbar />
 
-      <main className="pt-28 pb-20 md:pt-32 md:pb-24">
+      <main className="pt-28 pb-20 md:pt-32 md:pb-24 bg-[#050505]/78">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-terminal text-zinc-400 mb-8">
             <Link href="/" className="min-h-[40px] flex items-center hover:text-white transition-colors">Home</Link>

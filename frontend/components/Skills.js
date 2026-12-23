@@ -25,7 +25,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
     <section
       ref={sectionRef}
       id="expertise"
-      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/60 overflow-x-clip scroll-mt-20"
+      className="relative z-20 border-t border-zinc-800 bg-[#08080A]/74 overflow-x-clip scroll-mt-20"
     >
       <SectionDivider />
       <div id="skills" className="scroll-mt-20">
@@ -48,7 +48,7 @@ export default function Skills({ expertiseAreas: propExpertiseAreas }) {
 
               return (
                 <div key={area.id} data-gsap-card className="h-full">
-                  <SpotlightCard className="bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
+                  <SpotlightCard className="bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 p-5 sm:p-6 flex flex-col justify-between h-full group">
                     <div>
                       <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                         <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">

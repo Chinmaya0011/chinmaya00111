@@ -63,19 +63,19 @@ const earthFragmentShader = /* glsl */ `
     float scanBeam = smoothstep(0.045, 0.0, lonDist) * (0.18 + uScanIntensity * 0.45);
     float scanTrailing = smoothstep(0.14, 0.0, mod(scanLon - vUv.x + 1.0, 1.0)) * 0.08 * uScanIntensity;
 
-    // Combine monochrome layers (#040406 ocean -> textured charcoal landmass -> bright white coast & rim)
-    vec3 oceanColor = vec3(0.016, 0.017, 0.022);
-    vec3 landColor = vec3(0.11, 0.114, 0.124) + vec3(texSample.r * 0.22);
+    // Combine monochrome layers (#040406 ocean -> textured charcoal landmass -> crisp white coast & rim)
+    vec3 oceanColor = vec3(0.014, 0.015, 0.019);
+    vec3 landColor = vec3(0.095, 0.098, 0.108) + vec3(texSample.r * 0.18);
     vec3 base = mix(oceanColor, landColor, landMask) * shade;
 
-    float coastGlow = coastEdge * (0.58 + scanBeam * 0.95);
-    float rimLight = fresnel * (0.48 + uScanIntensity * 0.14);
+    float coastGlow = coastEdge * (0.46 + scanBeam * 0.8);
+    float rimLight = fresnel * (0.42 + uScanIntensity * 0.12);
 
     vec3 finalColor = base
-      + vec3(0.92, 0.94, 0.97) * coastGlow
-      + vec3(0.74, 0.76, 0.80) * grid
-      + vec3(0.96, 0.97, 1.0) * (scanBeam * 0.4 + scanTrailing)
-      + vec3(0.94, 0.95, 0.98) * rimLight;
+      + vec3(0.90, 0.92, 0.95) * coastGlow
+      + vec3(0.70, 0.72, 0.76) * grid
+      + vec3(0.95, 0.96, 0.98) * (scanBeam * 0.35 + scanTrailing)
+      + vec3(0.92, 0.93, 0.96) * rimLight;
 
     gl_FragColor = vec4(finalColor, 1.0);
   }
@@ -205,9 +205,9 @@ export default function EarthGlobe({
       {/* Crisp Illuminated Geographical Boundaries */}
       <lineSegments geometry={coastlineGeom}>
         <lineBasicMaterial
-          color="#f4f4f5"
+          color="#e4e4e7"
           transparent
-          opacity={0.78}
+          opacity={0.58}
           depthWrite={false}
         />
       </lineSegments>

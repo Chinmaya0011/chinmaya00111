@@ -37,7 +37,7 @@ export default function About({ education: propEducation }) {
     <section
       ref={sectionRef}
       id="about"
-      className="relative z-20 border-t border-zinc-800 bg-[#050505]/55 scroll-mt-20 overflow-x-clip"
+      className="relative z-20 border-t border-zinc-800 bg-[#050505]/72 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div
@@ -81,7 +81,7 @@ export default function About({ education: propEducation }) {
             <div
               key={item.title}
               data-gsap-card
-              className="p-5 rounded-[2px] bg-[#0B0B0D]/90 backdrop-blur-[2px] border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4 group"
+              className="p-5 rounded-[2px] bg-[#0B0B0D]/95 backdrop-blur-sm border border-zinc-800 hover:border-zinc-500 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-array text-lg font-semibold tracking-wide text-white">

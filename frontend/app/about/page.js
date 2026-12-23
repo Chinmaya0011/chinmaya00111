@@ -47,6 +47,7 @@ export default function AboutPage() {
 
       <main className="pt-28 pb-20 sm:pt-32 sm:pb-24">
         <article className="w-full max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-6 sm:p-9 rounded-[2px] bg-[#050505]/82 backdrop-blur-[3px] border border-zinc-800/80">
           <Link
             href="/"
             className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-terminal text-zinc-400 hover:text-white transition-colors mb-7 group"
@@ -358,6 +359,7 @@ export default function AboutPage() {
             >
               View Services
             </Link>
+          </div>
           </div>
         </article>
       </main>

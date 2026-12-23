@@ -18,7 +18,7 @@ export default function Experience({ experiences: propExperiences }) {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative z-20 bg-[#050505]/55 border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
+      className="relative z-20 bg-[#050505]/72 border-t border-zinc-800 scroll-mt-20 overflow-x-clip"
     >
       <SectionDivider />
       <div
@@ -50,7 +50,7 @@ export default function Experience({ experiences: propExperiences }) {
                 }`}
               />
 
-              <SpotlightCard className="border border-zinc-800 hover:border-zinc-500 bg-[#0B0B0D]/90 backdrop-blur-[2px] p-4 sm:p-5 transition-colors">
+              <SpotlightCard className="border border-zinc-800 hover:border-zinc-500 bg-[#0B0B0D]/95 backdrop-blur-sm p-4 sm:p-5 transition-colors">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">

@@ -96,7 +96,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left min-w-0">
+            <div className="lg:col-span-7 relative flex flex-col items-center text-center lg:items-start lg:text-left min-w-0 p-4 sm:p-6 lg:p-8 rounded-[2px] bg-[#050505]/55 backdrop-blur-[2px]">
               <div data-hero-reveal className="mb-5">
                 <span className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-[11px] font-terminal uppercase tracking-[0.1em] text-zinc-300">
                   <span className="block h-1.5 w-1.5 bg-white shrink-0" aria-hidden="true" />
