@@ -92,12 +92,12 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
     <>
       <section
         ref={sectionRef}
-        className="relative flex flex-col justify-center pt-24 pb-12 sm:pt-28 sm:pb-16 lg:min-h-[82dvh] lg:pt-32 lg:pb-20 overflow-hidden bg-transparent z-10"
+        className="relative flex flex-col justify-center min-h-dvh pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-24 lg:pb-12 overflow-hidden bg-transparent z-10"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col items-start min-w-0">
-              <div data-hero-reveal className="mb-4 sm:mb-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left min-w-0">
+              <div data-hero-reveal className="mb-5">
                 <span className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 text-[11px] font-terminal uppercase tracking-[0.1em] text-zinc-300">
                   <span className="block h-1.5 w-1.5 bg-white shrink-0" aria-hidden="true" />
                   <span>{info.location || "Bhubaneswar, India"}</span>
@@ -106,10 +106,10 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <h1
                 data-hero-reveal
-                className="heading-optical text-[2.45rem] sm:text-5xl lg:text-[4.35rem] font-semibold text-white tracking-[0.01em] leading-[1.06] mb-4 font-array max-w-[16ch]"
+                className="text-[2.45rem] sm:text-5xl lg:text-[4.15rem] font-bold text-white tracking-tight leading-[1.05] mb-5 font-display max-w-[15ch]"
               >
                 Full-Stack &amp; AppSec{" "}
-                <span className="text-zinc-300">
+                <span className="text-zinc-400">
                   Engineer.
                 </span>
               </h1>
@@ -123,14 +123,14 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
               <div
                 data-hero-reveal
-                className="flex flex-wrap items-center gap-2.5 w-full"
+                className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 w-full"
               >
                 <MagneticButton
                   as="button"
                   type="button"
                   onClick={() => setResumeModalOpen(true)}
                   strength={0.15}
-                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-array font-semibold uppercase text-xs tracking-wider transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-5 py-2.5 rounded-[2px] bg-white hover:bg-zinc-200 text-[#050505] font-display font-semibold uppercase text-xs tracking-wider transition-colors items-center gap-2"
                 >
                   <FileDown aria-hidden="true" className="w-4 h-4" />
                   <span>Resume</span>
@@ -138,7 +138,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
 
                 <a
                   href="/#contact"
-                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-array font-semibold uppercase text-xs tracking-wider hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
+                  className="flex min-h-[44px] px-4 py-2.5 rounded-[2px] bg-[#0B0B0D] border border-zinc-700 text-white font-display font-semibold uppercase text-xs tracking-wider hover:bg-white hover:text-[#050505] hover:border-white transition-colors items-center gap-2"
                 >
                   <Mail aria-hidden="true" className="w-4 h-4" />
                   <span>Contact</span>
@@ -173,7 +173,7 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
             {/* Right Column: Clean Monochrome Portrait Frame */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div
-                className="relative w-full max-w-[340px] sm:max-w-[380px]"
+                className="relative w-full max-w-[320px] sm:max-w-[360px]"
                 style={{ perspective: 1000 }}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
@@ -183,18 +183,18 @@ export default function Hero({ personalInfo: propPersonalInfo }) {
                   className="group rounded-[2px] bg-[#0B0B0D] border border-zinc-700 hover:border-zinc-500 overflow-hidden transition-colors"
                 >
                   <div className="p-3 bg-[#0B0B0D]">
-                    <div className="relative aspect-[5/5] w-full overflow-hidden bg-[#020203] border border-zinc-800">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#020203] border border-zinc-800">
                       <Image
                         src="/chinmaya-kumar-mishra-portrait.png"
                         alt="Chinmaya Kumar Mishra — Full-Stack & Application Security Engineer"
                         fill
-                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 50vw, 380px"
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 50vw, 360px"
                         priority
                         className="object-cover object-top filter grayscale contrast-[1.18] brightness-[0.95] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-[filter] duration-500 ease-out"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-transparent pointer-events-none" />
                       <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
-                        <span className="block font-array font-semibold text-xl text-white tracking-wide">
+                        <span className="block font-display font-semibold text-xl text-white tracking-tight">
                           {info.name}
                         </span>
                         <span className="block font-sans text-sm text-zinc-300">
