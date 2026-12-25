@@ -41,14 +41,14 @@ module.exports = {
       fontFamily: {
         display: [
           "var(--font-display)",
-          "Bricolage Grotesque",
+          "Space Grotesk",
           "-apple-system",
           "BlinkMacSystemFont",
           "sans-serif",
         ],
         sans: [
           "var(--font-sans)",
-          "Hanken Grotesk",
+          "Plus Jakarta Sans",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -56,7 +56,7 @@ module.exports = {
         ],
         mono: [
           "var(--font-mono)",
-          "IBM Plex Mono",
+          "JetBrains Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
@@ -64,13 +64,13 @@ module.exports = {
         ],
         terminal: [
           "var(--font-terminal)",
-          "IBM Plex Mono",
+          "JetBrains Mono",
           "ui-monospace",
           "monospace",
         ],
         array: [
           "var(--font-display)",
-          "Bricolage Grotesque",
+          "Space Grotesk",
           "sans-serif",
         ],
       },

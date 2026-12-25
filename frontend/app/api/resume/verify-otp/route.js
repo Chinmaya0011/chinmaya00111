@@ -7,6 +7,8 @@ import {
   verifySameOrigin,
 } from "@/lib/securityStore";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
+import { extractVisitorContext } from "@/lib/visitorContext";
+import { saveVerifiedLeadRecord } from "@/lib/portfolioDb";
 
 export async function POST(request) {
   const clientIp = getClientIp(request);
@@ -91,12 +93,29 @@ export async function POST(request) {
   const email = verificationResult.email;
   const session = createResumeAccessSession(transactionId, email);
 
+  const visitorCtx = await extractVisitorContext(request);
+  await saveVerifiedLeadRecord({
+    email,
+    emailMasked: maskEmail(email),
+    purpose: "Verified Resume & Contact Unlock",
+    verified: true,
+    ip: visitorCtx.ip,
+    ipAnonymized: visitorCtx.ipAnonymized,
+    location: visitorCtx.location,
+    userAgent: visitorCtx.userAgent,
+  });
+
   logSecurityEvent({
     eventType: "OTP_VERIFIED",
     ip: clientIp,
     emailMasked: maskEmail(email),
     status: "SUCCESS",
-    metadata: { sessionId: session.id, expiresAt: session.expiresAt },
+    metadata: {
+      sessionId: session.id,
+      expiresAt: session.expiresAt,
+      country: visitorCtx.location?.country || null,
+      city: visitorCtx.location?.city || null,
+    },
   });
 
   const response = NextResponse.json(

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { saveSecurityEventToDb } from "./portfolioDb.js";
 
 const LOGS_DIR = path.join(process.cwd(), ".security-logs");
 const AUDIT_LOG_FILE = path.join(LOGS_DIR, "audit.jsonl");
@@ -87,6 +88,11 @@ export function logSecurityEvent({ eventType, ip, emailMasked, status = "INFO", 
     fs.appendFileSync(AUDIT_LOG_FILE, line, "utf-8");
   } catch (err) {
     // Non-blocking fallback
+  }
+
+  // Persist structured security audit event to MongoDB asynchronously (outside unit tests)
+  if (process.env.NODE_ENV !== "test") {
+    saveSecurityEventToDb(event).catch(() => {});
   }
 
   // Structured console log for container observability

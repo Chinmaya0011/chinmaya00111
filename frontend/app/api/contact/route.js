@@ -10,6 +10,8 @@ import {
 } from "@/lib/securityStore";
 import { sendContactMessageEmail } from "@/lib/emailService";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
+import { extractVisitorContext } from "@/lib/visitorContext";
+import { saveContactRecord } from "@/lib/portfolioDb";
 
 const ALLOWED_TOPICS = [
   "Application Security / Code Audit",
@@ -113,12 +115,26 @@ export async function POST(request) {
   const safeName = sanitizeText(name, 100);
   const safeMessage = sanitizeText(message, 2500);
 
-  saveProjectInquiry({
+  const localInquiry = saveProjectInquiry({
     name: safeName,
     email: normalizedEmail,
     service: safeTopic,
     description: safeMessage,
     ip: clientIp,
+  });
+
+  const visitorCtx = await extractVisitorContext(request);
+  await saveContactRecord({
+    inquiryId: localInquiry.inquiryId,
+    name: safeName,
+    email: normalizedEmail,
+    emailMasked: maskEmail(normalizedEmail),
+    topic: safeTopic,
+    message: safeMessage,
+    ip: visitorCtx.ip,
+    ipAnonymized: visitorCtx.ipAnonymized,
+    location: visitorCtx.location,
+    userAgent: visitorCtx.userAgent,
   });
 
   await sendContactMessageEmail({
@@ -134,7 +150,12 @@ export async function POST(request) {
     ip: clientIp,
     emailMasked: maskEmail(normalizedEmail),
     status: "SUCCESS",
-    metadata: { topic: safeTopic },
+    metadata: {
+      topic: safeTopic,
+      inquiryId: localInquiry.inquiryId,
+      country: visitorCtx.location?.country || null,
+      city: visitorCtx.location?.city || null,
+    },
   });
 
   return NextResponse.json(

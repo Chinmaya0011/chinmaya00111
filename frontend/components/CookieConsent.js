@@ -6,6 +6,22 @@ import { ShieldCheck, Cookie, Settings2, X, Lock } from "lucide-react";
 import Link from "next/link";
 
 const CONSENT_STORAGE_KEY = "chinmaya_cookie_consent_v1";
+const VISITOR_ID_STORAGE_KEY = "chinmaya_visitor_id_v1";
+
+function getOrCreateVisitorId() {
+  try {
+    let existing = localStorage.getItem(VISITOR_ID_STORAGE_KEY);
+    if (existing) return existing;
+    existing =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `v_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem(VISITOR_ID_STORAGE_KEY, existing);
+    return existing;
+  } catch {
+    return null;
+  }
+}
 
 export default function CookieConsent() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +59,7 @@ export default function CookieConsent() {
     return () => window.removeEventListener("openCookieConsent", handleReopen);
   }, []);
 
-  const saveConsent = (analyticsState, marketingState) => {
+  const saveConsent = (analyticsState, marketingState, action = "custom") => {
     const payload = {
       version: 1,
       timestamp: new Date().toISOString(),
@@ -52,8 +68,15 @@ export default function CookieConsent() {
       marketing: marketingState,
     };
 
+    let visitorId = null;
+    let theme = "monochrome";
+    let fontSize = "standard";
+
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload));
+      visitorId = getOrCreateVisitorId();
+      theme = localStorage.getItem("portfolio-theme") || "monochrome";
+      fontSize = localStorage.getItem("portfolio-font-size") || "standard";
     } catch {
       // Non-blocking
     }
@@ -66,11 +89,45 @@ export default function CookieConsent() {
 
     setIsOpen(false);
     setShowPreferences(false);
+
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+      const screenSize =
+        typeof window !== "undefined" && window.screen
+          ? `${window.screen.width}x${window.screen.height}`
+          : null;
+
+      fetch("/api/cookies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          visitorId,
+          action,
+          version: 1,
+          preferences: {
+            essential: true,
+            analytics: analyticsState,
+            marketing: marketingState,
+          },
+          appearance: { theme, fontSize },
+          device: {
+            language: typeof navigator !== "undefined" ? navigator.language : null,
+            timezone: tz,
+            screen: screenSize,
+            path: typeof window !== "undefined" ? window.location.pathname : "/",
+            referrer: typeof document !== "undefined" ? document.referrer || null : null,
+          },
+        }),
+      }).catch(() => {});
+    } catch {
+      // Non-blocking telemetry sync
+    }
   };
 
-  const handleAcceptAll = () => saveConsent(true, true);
-  const handleRejectOptional = () => saveConsent(false, false);
-  const handleSavePreferences = () => saveConsent(preferences.analytics, preferences.marketing);
+  const handleAcceptAll = () => saveConsent(true, true, "accept_all");
+  const handleRejectOptional = () => saveConsent(false, false, "essential_only");
+  const handleSavePreferences = () => saveConsent(preferences.analytics, preferences.marketing, "custom");
 
   if (!isOpen) return null;
 

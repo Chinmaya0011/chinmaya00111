@@ -9,6 +9,8 @@ import {
 } from "@/lib/securityStore";
 import { sendOtpEmail } from "@/lib/emailService";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
+import { extractVisitorContext } from "@/lib/visitorContext";
+import { saveVerifiedLeadRecord } from "@/lib/portfolioDb";
 
 const ALLOWED_PURPOSES = {
   resume: "Resume Download",
@@ -143,6 +145,18 @@ export async function POST(request) {
       { status: 503 }
     );
   }
+
+  const visitorCtx = await extractVisitorContext(request);
+  await saveVerifiedLeadRecord({
+    email: normalized,
+    emailMasked: transaction.maskedEmail,
+    purpose: resolvedPurpose,
+    verified: false,
+    ip: visitorCtx.ip,
+    ipAnonymized: visitorCtx.ipAnonymized,
+    location: visitorCtx.location,
+    userAgent: visitorCtx.userAgent,
+  });
 
   return NextResponse.json(
     {

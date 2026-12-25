@@ -11,6 +11,8 @@ import {
 } from "@/lib/securityStore";
 import { sendInquiryEmail } from "@/lib/emailService";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
+import { extractVisitorContext } from "@/lib/visitorContext";
+import { saveInquiryRecord } from "@/lib/portfolioDb";
 
 export async function POST(request) {
   const clientIp = getClientIp(request);
@@ -190,7 +192,7 @@ export async function POST(request) {
     );
   }
 
-  // 14. Securely persist inquiry server-side
+  // 14. Securely persist inquiry server-side (local backup + MongoDB)
   const inquiryRecord = saveProjectInquiry({
     name: name.trim(),
     email: normalizedEmail,
@@ -201,6 +203,25 @@ export async function POST(request) {
     timeline: timeline || "Not specified",
     description: description.trim(),
     ip: clientIp
+  });
+
+  const visitorCtx = await extractVisitorContext(request);
+  await saveInquiryRecord({
+    inquiryId: inquiryRecord.inquiryId,
+    name: name.trim(),
+    email: normalizedEmail,
+    emailMasked: maskEmail(normalizedEmail),
+    phone: phone ? phone.trim() : "",
+    company: company ? company.trim() : "",
+    service,
+    budget: budget || "Not specified",
+    timeline: timeline || "Not specified",
+    description: description.trim(),
+    consentAccepted: true,
+    ip: visitorCtx.ip,
+    ipAnonymized: visitorCtx.ipAnonymized,
+    location: visitorCtx.location,
+    userAgent: visitorCtx.userAgent,
   });
 
   // 15. Dispatch notification email asynchronously
