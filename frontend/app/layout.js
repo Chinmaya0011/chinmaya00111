@@ -4,6 +4,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import CookieConsent from "@/components/CookieConsent";
 import { AmbientMotionProvider } from "@/components/AmbientMotionContext";
 import { ThemeProvider } from "@/components/ThemeContext";
+import { ToastProvider } from "@/components/ToastContext";
 import ThemeCornerControl from "@/components/ThemeCornerControl";
 import "./globals.css";
 
@@ -273,15 +274,17 @@ export default function RootLayout({ children }) {
         className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[var(--accent-primary)] selection:text-[var(--accent-contrast)] relative transition-colors duration-300"
       >
         <ThemeProvider>
-          <AmbientMotionProvider>
-            <ScrollProgress />
-            <CookieConsent />
-            <ThemeCornerControl />
-            <SmoothScroll>
-              <AnimatedBackground />
-              <div className="relative z-10">{children}</div>
-            </SmoothScroll>
-          </AmbientMotionProvider>
+          <ToastProvider>
+            <AmbientMotionProvider>
+              <ScrollProgress />
+              <CookieConsent />
+              <ThemeCornerControl />
+              <SmoothScroll>
+                <AnimatedBackground />
+                <div className="relative z-10">{children}</div>
+              </SmoothScroll>
+            </AmbientMotionProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

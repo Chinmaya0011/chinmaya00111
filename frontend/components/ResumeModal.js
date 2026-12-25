@@ -21,6 +21,7 @@ import {
   clearClientAccessSession,
   formatRemainingTime,
 } from "@/lib/accessSessionClient";
+import { useToast } from "./ToastContext";
 
 const RESUME_OPTIONS = [
   {
@@ -43,6 +44,7 @@ export default function ResumeModal({ isOpen, onClose }) {
   const [selectedVariant, setSelectedVariant] = useState("ai-appsec");
   const [activeAction, setActiveAction] = useState(null);
   const [actionError, setActionError] = useState(null);
+  const { toast } = useToast();
   const [remainingText, setRemainingText] = useState("05:00");
   const [sessionState, setSessionState] = useState({
     checking: true,
@@ -178,6 +180,7 @@ export default function ResumeModal({ isOpen, onClose }) {
       emailMasked: null,
       expiresAt: null,
     });
+    toast.info("Resume access session locked.", "Locked");
     window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: { revoked: true } }));
   };
 
@@ -214,12 +217,15 @@ export default function ResumeModal({ isOpen, onClose }) {
           emailMasked: null,
           expiresAt: null,
         });
+        toast.warning("Verification session expired. Please verify again.", "Session Expired");
         return;
       }
 
       if (!grantRes.ok || !grantData?.url) {
         if (previewTab) previewTab.close();
-        setActionError(grantData?.error || "Unable to issue one-time resume link.");
+        const msg = grantData?.error || "Unable to issue one-time resume link.";
+        setActionError(msg);
+        toast.error(msg, "Resume Access Error");
         return;
       }
 
@@ -227,7 +233,9 @@ export default function ResumeModal({ isOpen, onClose }) {
       if (!pdfRes.ok) {
         if (previewTab) previewTab.close();
         const errJson = await pdfRes.json().catch(() => ({}));
-        setActionError(errJson?.error || "One-time resume access denied or expired.");
+        const msg = errJson?.error || "One-time resume access denied or expired.";
+        setActionError(msg);
+        toast.error(msg, "Access Denied");
         return;
       }
 
@@ -241,12 +249,15 @@ export default function ResumeModal({ isOpen, onClose }) {
         document.body.appendChild(anchor);
         anchor.click();
         anchor.remove();
+        toast.success(`${activeResume.label} resume downloaded.`, "Download Started");
         window.setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
       } else if (previewTab) {
         previewTab.location.replace(blobUrl);
+        toast.success(`${activeResume.label} preview opened.`, "Resume Opened");
         window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       } else {
         window.open(blobUrl, "_blank", "noopener,noreferrer");
+        toast.success(`${activeResume.label} preview opened.`, "Resume Opened");
         window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       }
     } catch {

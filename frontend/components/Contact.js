@@ -23,6 +23,7 @@ import EditorialHeading from "./EditorialHeading";
 import EmailVerificationGate from "./EmailVerificationGate";
 import { useSectionTransition } from "@/lib/gsap";
 import { sendContactMessage } from "@/lib/api";
+import { useToast } from "./ToastContext";
 import {
   saveClientAccessSession,
   readClientAccessSession,
@@ -63,6 +64,8 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formError, setFormError] = useState(null);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const { toast } = useToast();
 
   const fetchProtectedContacts = useCallback(async (forceCheck = false) => {
     const localSession = readClientAccessSession();
@@ -168,9 +171,11 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     try {
       await navigator.clipboard.writeText(unlockedContact.email);
       setCopyStatus("copied");
+      toast.success("Email address copied to clipboard.", "Copied");
       window.setTimeout(() => setCopyStatus("idle"), 2500);
     } catch {
       setCopyStatus("error");
+      toast.error("Unable to access clipboard.", "Copy Failed");
       window.setTimeout(() => setCopyStatus("idle"), 3500);
     }
   };
@@ -185,24 +190,58 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
     setUnlockedContact(null);
     setVerifiedEmailMasked(null);
     setSessionExpiresAt(null);
+    toast.info("Verified contact session locked.", "Session Locked");
     window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: { revoked: true } }));
+  };
+
+  const validateContactFields = () => {
+    const errors = {};
+    const trimmedName = formState.name.trim();
+    const trimmedEmail = formState.email.trim();
+    const trimmedMessage = formState.message.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 100) {
+      errors.name = "Please enter your name (2 to 100 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (trimmedMessage.length < 5 || trimmedMessage.length > 2500) {
+      errors.message = "Please provide a message between 5 and 2,500 characters.";
+    }
+    return errors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setFormError(null);
+
+    const errors = validateContactFields();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      const firstErr = errors.message || errors.email || errors.name;
+      setFormError(firstErr);
+      toast.error(firstErr, "Check Form Input");
+      return;
+    }
+
+    setFieldErrors({});
+    setIsSubmitting(true);
     try {
       const res = await sendContactMessage(formState);
       if (res.success) {
         setIsSubmitted(true);
+        toast.success("Your message was received. I will get back to you shortly.", "Message Sent");
       } else {
-        setFormError(
-          res.error || "Unable to submit message right now. Please try again shortly."
-        );
+        const msg =
+          res.error || "Unable to submit message right now. Please try again shortly.";
+        setFormError(msg);
+        toast.error(msg, "Message Not Sent");
       }
     } catch {
-      setFormError("Network error. Please retry shortly.");
+      const msg = "Network error. Please retry shortly.";
+      setFormError(msg);
+      toast.error(msg, "Connection Error");
     } finally {
       setIsSubmitting(false);
     }
@@ -459,12 +498,6 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                     aria-hidden="true"
                   />
 
-                  {formError && (
-                    <div role="alert" className="p-3 bg-[#050505] border border-zinc-700 text-xs text-white font-sans">
-                      <p>{formError}</p>
-                    </div>
-                  )}
-
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                       <label htmlFor="contact-name" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
@@ -475,12 +508,24 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                         name="name"
                         autoComplete="name"
                         required
+                        minLength={2}
+                        maxLength={100}
                         type="text"
                         value={formState.name}
-                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, name: e.target.value });
+                          if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: "" }));
+                        }}
                         placeholder="Your name"
-                        className="w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors"
+                        className={`w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors ${
+                          fieldErrors.name ? "border-red-500/80" : "border-zinc-800"
+                        }`}
                       />
+                      {fieldErrors.name && (
+                        <p className="mt-1 text-[11px] text-red-400 font-sans">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div>
@@ -494,10 +539,20 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                         required
                         type="email"
                         value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, email: e.target.value });
+                          if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: "" }));
+                        }}
                         placeholder="you@company.com"
-                        className="w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors"
+                        className={`w-full min-h-[42px] px-3.5 py-2 rounded-[2px] bg-[#020203] border text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors ${
+                          fieldErrors.email ? "border-red-500/80" : "border-zinc-800"
+                        }`}
                       />
+                      {fieldErrors.email && (
+                        <p className="mt-1 text-[11px] text-red-400 font-sans">
+                          {fieldErrors.email}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -521,20 +576,56 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300 block mb-1">
-                      Message
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <label htmlFor="contact-message" className="text-[11px] font-terminal uppercase tracking-wider text-zinc-300">
+                        Message
+                      </label>
+                      <span
+                        className={`text-[10px] font-terminal tabular-nums ${
+                          formState.message.trim().length > 0 && formState.message.trim().length < 5
+                            ? "text-amber-400"
+                            : "text-zinc-500"
+                        }`}
+                      >
+                        {formState.message.trim().length} / 2,500
+                      </span>
+                    </div>
                     <textarea
                       id="contact-message"
                       name="message"
                       required
-                      rows={3}
+                      minLength={5}
+                      maxLength={2500}
+                      rows={4}
                       value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      placeholder="How can I help?"
-                      className="w-full px-3.5 py-2 rounded-[2px] bg-[#020203] border border-zinc-800 text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors resize-none"
+                      onChange={(e) => {
+                        setFormState({ ...formState, message: e.target.value });
+                        if (fieldErrors.message) setFieldErrors((p) => ({ ...p, message: "" }));
+                        if (formError) setFormError(null);
+                      }}
+                      placeholder="How can I help? (min 5 characters)"
+                      className={`w-full px-3.5 py-2.5 rounded-[2px] bg-[#020203] border text-sm font-sans text-white placeholder-zinc-600 focus:border-white transition-colors resize-none ${
+                        fieldErrors.message ? "border-red-500/80" : "border-zinc-800"
+                      }`}
                     />
+                    {fieldErrors.message ? (
+                      <p role="alert" className="mt-1.5 text-xs text-red-400 font-sans flex items-center gap-1.5">
+                        <AlertCircle aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+                        <span>{fieldErrors.message}</span>
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[11px] font-sans text-zinc-500">
+                        Minimum 5 characters required.
+                      </p>
+                    )}
                   </div>
+
+                  {formError && (
+                    <div role="alert" className="p-3 bg-[#050505] border border-red-500/60 text-xs text-white font-sans flex items-start gap-2">
+                      <AlertCircle aria-hidden="true" className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                      <span>{formError}</span>
+                    </div>
+                  )}
 
                   <MagneticButton
                     as="button"

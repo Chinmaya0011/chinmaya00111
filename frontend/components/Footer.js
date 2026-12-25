@@ -6,11 +6,13 @@ import { personalInfo } from "@/data/portfolioData";
 import MagneticButton from "./ui/MagneticButton";
 import { useAmbientMotion } from "./AmbientMotionContext";
 import { usePortfolioTheme } from "./ThemeContext";
+import { useToast } from "./ToastContext";
 
 export default function Footer({ personalInfo: propPersonalInfo }) {
   const info = propPersonalInfo || personalInfo;
   const [time, setTime] = useState("");
   const { isPaused, togglePause } = useAmbientMotion();
+  const { toast } = useToast();
   const {
     themeId,
     themes,
@@ -129,7 +131,13 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
 
             <button
               type="button"
-              onClick={togglePause}
+              onClick={() => {
+                togglePause();
+                toast.info(
+                  isPaused ? "Background animation resumed." : "Background animation paused.",
+                  "Motion"
+                );
+              }}
               aria-pressed={isPaused}
               aria-label={isPaused ? "Play ambient background motion" : "Pause ambient background motion"}
               className="min-h-[40px] px-3 rounded-[2px] bg-[#0B0B0D] border border-zinc-800 hover:border-white text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 text-[11px] font-terminal uppercase"
@@ -167,7 +175,10 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setTheme(item.id)}
+                  onClick={() => {
+                    setTheme(item.id);
+                    toast.info(`Theme switched to ${item.label}.`, "Appearance");
+                  }}
                   aria-label={`Switch to ${item.label} theme`}
                   aria-pressed={active}
                   className={`min-h-[36px] px-2.5 py-1.5 rounded-[2px] border text-[11px] font-terminal uppercase tracking-wider transition-colors flex items-center gap-2 ${
@@ -198,7 +209,10 @@ export default function Footer({ personalInfo: propPersonalInfo }) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setFontSize(item.id)}
+                    onClick={() => {
+                      setFontSize(item.id);
+                      toast.info(`Text size set to ${item.label}.`, "Display");
+                    }}
                     aria-label={`Set ${item.label} font size`}
                     aria-pressed={active}
                     className={`min-h-[30px] px-2.5 py-1 rounded-[2px] font-terminal text-[11px] uppercase tracking-wider transition-colors ${

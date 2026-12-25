@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Cookie, Settings2, X, Lock } from "lucide-react";
 import Link from "next/link";
+import { useToast } from "./ToastContext";
 
 const CONSENT_STORAGE_KEY = "chinmaya_cookie_consent_v1";
 const VISITOR_ID_STORAGE_KEY = "chinmaya_visitor_id_v1";
@@ -71,6 +72,7 @@ function syncConsentToServer({ visitorId, action, analytics, marketing, theme, f
 export default function CookieConsent() {
   const [isOpen, setIsOpen] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
+  const { toast } = useToast();
   const [preferences, setPreferences] = useState({
     essential: true,
     analytics: false,
@@ -152,6 +154,14 @@ export default function CookieConsent() {
 
     setIsOpen(false);
     setShowPreferences(false);
+
+    if (action === "accept_all") {
+      toast.success("All cookie preferences saved.", "Cookies");
+    } else if (action === "essential_only") {
+      toast.info("Essential security cookies enabled.", "Cookies");
+    } else {
+      toast.success("Custom cookie preferences saved.", "Cookies");
+    }
 
     syncConsentToServer({
       visitorId,

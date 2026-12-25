@@ -24,6 +24,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { useToast } from "./ToastContext";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutGrid },
@@ -117,6 +118,7 @@ export default function AdminDashboardClient() {
   const [selectedItem, setSelectedItem] = useState(null); // { collection, row }
   const [copiedId, setCopiedId] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
+  const { toast } = useToast();
 
   const fetchAllData = useCallback(async () => {
     setLoadingData(true);
@@ -129,7 +131,9 @@ export default function AdminDashboardClient() {
       }
       const json = await res.json();
       if (!res.ok || !json.success) {
-        setDataError(json.error || "Unable to load database records.");
+        const msg = json.error || "Unable to load database records.";
+        setDataError(msg);
+        toast.error(msg, "Database Error");
         return;
       }
       setUser(json.user || null);
@@ -137,7 +141,9 @@ export default function AdminDashboardClient() {
       setCounts(json.counts || {});
       setRecords(json.data || {});
     } catch {
-      setDataError("Network error while fetching records.");
+      const msg = "Network error while fetching records.";
+      setDataError(msg);
+      toast.error(msg, "Connection Error");
     } finally {
       setLoadingData(false);
     }
@@ -179,14 +185,19 @@ export default function AdminDashboardClient() {
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        setLoginError(json.error || "Invalid credentials.");
+        const msg = json.error || "Invalid credentials.";
+        setLoginError(msg);
+        toast.error(msg, "Sign In Failed");
         return;
       }
       setPassword("");
       setUser(json.user);
+      toast.success(`Signed in as ${json.user?.username || "owner"}.`, "Authenticated");
       await fetchAllData();
     } catch {
-      setLoginError("Unable to complete sign-in. Please try again.");
+      const msg = "Unable to complete sign-in. Please try again.";
+      setLoginError(msg);
+      toast.error(msg, "Connection Error");
     } finally {
       setSubmitting(false);
     }
@@ -201,6 +212,7 @@ export default function AdminDashboardClient() {
     setUser(null);
     setSelectedItem(null);
     setRecords({ cookies: [], contacts: [], inquiries: [], leads: [], events: [] });
+    toast.info("Signed out of Owner Console.", "Signed Out");
   };
 
   const handleStatusUpdate = async (collection, id, status) => {
@@ -219,6 +231,9 @@ export default function AdminDashboardClient() {
             ? { ...prev, row: { ...prev.row, status } }
             : prev
         );
+        toast.success(`Record marked as ${status}.`, "Status Updated");
+      } else {
+        toast.error("Failed to update record status.", "Update Failed");
       }
     } finally {
       setActionBusy(false);
@@ -236,7 +251,10 @@ export default function AdminDashboardClient() {
       });
       if (res.ok) {
         if (selectedItem?.row?._id === id) setSelectedItem(null);
+        toast.success("Record removed from MongoDB.", "Deleted");
         await fetchAllData();
+      } else {
+        toast.error("Unable to delete record.", "Delete Failed");
       }
     } finally {
       setActionBusy(false);
@@ -247,9 +265,10 @@ export default function AdminDashboardClient() {
     try {
       await navigator.clipboard.writeText(JSON.stringify(row, null, 2));
       setCopiedId(true);
+      toast.success("Document JSON copied to clipboard.", "Copied");
       setTimeout(() => setCopiedId(false), 1800);
     } catch {
-      // ignore clipboard errors
+      toast.error("Unable to copy JSON.", "Copy Failed");
     }
   };
 
@@ -265,6 +284,7 @@ export default function AdminDashboardClient() {
     a.download = `portfolio-${activeTab}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    toast.success(`Exported ${activeTab} data as JSON.`, "Exported");
   };
 
   const totalCount =

@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { usePortfolioTheme } from "./ThemeContext";
+import { useToast } from "./ToastContext";
 
 export default function ThemeCornerControl() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
+  const { toast } = useToast();
   const {
     themeId,
     theme,
@@ -75,7 +77,10 @@ export default function ThemeCornerControl() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setTheme(item.id)}
+                    onClick={() => {
+                      setTheme(item.id);
+                      toast.info(`Theme switched to ${item.label}.`, "Appearance");
+                    }}
                     aria-pressed={active}
                     className={`px-2 py-1.5 rounded-[2px] border text-[10px] font-terminal uppercase tracking-wider flex items-center gap-1.5 transition-colors ${
                       active
@@ -110,7 +115,10 @@ export default function ThemeCornerControl() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setFontSize(item.id)}
+                    onClick={() => {
+                      setFontSize(item.id);
+                      toast.info(`Text size set to ${item.label}.`, "Display");
+                    }}
                     aria-pressed={active}
                     title={`${item.label} font size`}
                     className={`py-1 rounded-[2px] font-terminal text-[10px] uppercase tracking-wider transition-colors ${

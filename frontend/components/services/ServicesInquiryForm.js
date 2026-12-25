@@ -18,6 +18,7 @@ import { buttonMotionProps } from "@/lib/motion";
 import SectionDivider from "../SectionDivider";
 import EditorialHeading from "../EditorialHeading";
 import { useSectionTransition } from "@/lib/gsap";
+import { useToast } from "../ToastContext";
 
 export default function ServicesInquiryForm({ selectedService, onServiceChange }) {
   const sectionRef = useRef(null);
@@ -40,6 +41,7 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+  const { toast } = useToast();
 
   useEffect(() => {
     if (selectedService) {
@@ -92,6 +94,9 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
     const errors = validateClient();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
+      const firstErr = Object.values(errors)[0];
+      setErrorMessage(firstErr);
+      toast.error(firstErr, "Check Required Fields");
       return;
     }
 
@@ -119,14 +124,19 @@ export default function ServicesInquiryForm({ selectedService, onServiceChange }
       setIsSubmitting(false);
 
       if (!res.ok || !data.success) {
-        setErrorMessage(data.error || "Unable to send inquiry. Please try again.");
+        const msg = data.error || "Unable to send inquiry. Please try again.";
+        setErrorMessage(msg);
+        toast.error(msg, "Inquiry Failed");
         return;
       }
 
       setIsSuccess(true);
+      toast.success("Project inquiry received. I will review and respond within 24h.", "Inquiry Sent");
     } catch {
       setIsSubmitting(false);
-      setErrorMessage("Network error. Please try again.");
+      const msg = "Network error. Please try again.";
+      setErrorMessage(msg);
+      toast.error(msg, "Connection Error");
     }
   };
 

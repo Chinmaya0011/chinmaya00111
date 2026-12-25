@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Mail, Lock, ShieldCheck, ArrowRight, RotateCcw, Loader2, AlertCircle } from "lucide-react";
 import { saveClientAccessSession } from "@/lib/accessSessionClient";
+import { useToast } from "./ToastContext";
 
 /**
  * Reusable Email OTP verification gate backed by /api/resume/request-otp & /api/resume/verify-otp.
@@ -24,6 +25,7 @@ export default function EmailVerificationGate({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [statusMessage, setStatusMessage] = useState(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -52,7 +54,9 @@ export default function EmailVerificationGate({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || "Unable to send verification code.");
+        const msg = data.error || "Unable to send verification code.";
+        setError(msg);
+        toast.error(msg, "Verification Error");
         return;
       }
 
@@ -60,9 +64,13 @@ export default function EmailVerificationGate({
       setMaskedEmail(data.maskedEmail || email.trim());
       setStep("otp");
       setCooldown(60);
-      setStatusMessage(data.message || "Verification code sent to your inbox.");
+      const sentMsg = data.message || "Verification code sent to your inbox.";
+      setStatusMessage(sentMsg);
+      toast.success(sentMsg, "Code Sent");
     } catch {
-      setError("Network error while requesting verification code.");
+      const msg = "Network error while requesting verification code.";
+      setError(msg);
+      toast.error(msg, "Connection Error");
     } finally {
       setIsLoading(false);
     }
@@ -86,7 +94,9 @@ export default function EmailVerificationGate({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error || "Verification failed.");
+        const msg = data.error || "Verification failed.";
+        setError(msg);
+        toast.error(msg, "Invalid Code");
         return;
       }
 
@@ -95,6 +105,8 @@ export default function EmailVerificationGate({
         emailMasked: data.emailMasked,
       });
 
+      toast.success("Email verified! Access unlocked for 5 minutes.", "Verified");
+
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("accessSessionUpdated", { detail: data }));
       }
@@ -102,7 +114,9 @@ export default function EmailVerificationGate({
         onVerified(data);
       }
     } catch {
-      setError("Network error during code verification.");
+      const msg = "Network error during code verification.";
+      setError(msg);
+      toast.error(msg, "Connection Error");
     } finally {
       setIsLoading(false);
     }
