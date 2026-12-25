@@ -64,8 +64,15 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formError, setFormError] = useState(null);
 
-  const fetchProtectedContacts = useCallback(async () => {
-    readClientAccessSession(); // Clear expired localStorage metadata if past 5-min window
+  const fetchProtectedContacts = useCallback(async (forceCheck = false) => {
+    const localSession = readClientAccessSession();
+    if (!forceCheck && !localSession?.authenticated) {
+      setUnlockedContact(null);
+      setVerifiedEmailMasked(null);
+      setSessionExpiresAt(null);
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact/reveal", { cache: "no-store" });
       if (!res.ok) {
@@ -96,14 +103,14 @@ export default function Contact({ personalInfo: propPersonalInfo }) {
   }, []);
 
   useEffect(() => {
-    fetchProtectedContacts();
+    fetchProtectedContacts(false);
     const handleSessionUpdate = (e) => {
       if (e?.detail?.revoked || e?.detail?.expired) {
         setUnlockedContact(null);
         setVerifiedEmailMasked(null);
         setSessionExpiresAt(null);
       } else {
-        fetchProtectedContacts();
+        fetchProtectedContacts(true);
       }
     };
     window.addEventListener("accessSessionUpdated", handleSessionUpdate);

@@ -69,7 +69,9 @@ export async function GET(request) {
     );
   }
 
-  const limit = 250;
+  const url = new URL(request.url);
+  const requestedLimit = Number(url.searchParams.get("limit")) || 100;
+  const limit = Math.min(Math.max(requestedLimit, 10), 200);
 
   const [
     cookiesDocs,
@@ -83,15 +85,15 @@ export async function GET(request) {
     eventsDocs,
     eventsTotal,
   ] = await Promise.all([
-    db.collection("cookie_consents").find({}).sort({ updatedAt: -1, createdAt: -1 }).limit(limit).toArray(),
+    db.collection("cookie_consents").find({}).sort({ updatedAt: -1, createdAt: -1 }).limit(limit).maxTimeMS(4000).toArray(),
     db.collection("cookie_consents").countDocuments(),
-    db.collection("contact_messages").find({}).sort({ createdAt: -1 }).limit(limit).toArray(),
+    db.collection("contact_messages").find({}).sort({ createdAt: -1 }).limit(limit).maxTimeMS(4000).toArray(),
     db.collection("contact_messages").countDocuments(),
-    db.collection("project_inquiries").find({}).sort({ createdAt: -1 }).limit(limit).toArray(),
+    db.collection("project_inquiries").find({}).sort({ createdAt: -1 }).limit(limit).maxTimeMS(4000).toArray(),
     db.collection("project_inquiries").countDocuments(),
-    db.collection("verified_leads").find({}).sort({ updatedAt: -1 }).limit(limit).toArray(),
+    db.collection("verified_leads").find({}).sort({ updatedAt: -1 }).limit(limit).maxTimeMS(4000).toArray(),
     db.collection("verified_leads").countDocuments(),
-    db.collection("security_events").find({}).sort({ createdAt: -1, timestamp: -1 }).limit(limit).toArray(),
+    db.collection("security_events").find({}).sort({ createdAt: -1, timestamp: -1 }).limit(limit).maxTimeMS(4000).toArray(),
     db.collection("security_events").countDocuments(),
   ]);
 

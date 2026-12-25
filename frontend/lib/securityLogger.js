@@ -6,6 +6,23 @@ import { saveSecurityEventToDb } from "./portfolioDb.js";
 const LOGS_DIR = path.join(process.cwd(), ".security-logs");
 const AUDIT_LOG_FILE = path.join(LOGS_DIR, "audit.jsonl");
 
+// Only persist high-signal security events to MongoDB; routine records live in dedicated collections
+const DB_PERSISTED_EVENTS = new Set([
+  "ADMIN_LOGIN_SUCCESS",
+  "ADMIN_LOGIN_FAILED",
+  "ADMIN_LOGIN_RATE_LIMITED",
+  "ADMIN_CSRF_BLOCKED",
+  "ADMIN_UNAUTHORIZED_DATA_ACCESS",
+  "OTP_VERIFIED",
+  "OTP_FAILED",
+  "RATE_LIMIT_TRIGGERED",
+  "CSRF_ORIGIN_BLOCKED",
+  "SPAM_HONEYPOT_TRIGGERED",
+  "RESUME_DOWNLOADED",
+  "RESUME_PREVIEW_ACCESSED",
+  "UNAUTHORIZED_CONTACT_ACCESS",
+]);
+
 // In-memory circular buffer for recent safe audit telemetry
 const recentEvents = [];
 const MAX_RECENT_EVENTS = 100;
@@ -90,8 +107,8 @@ export function logSecurityEvent({ eventType, ip, emailMasked, status = "INFO", 
     // Non-blocking fallback
   }
 
-  // Persist structured security audit event to MongoDB asynchronously (outside unit tests)
-  if (process.env.NODE_ENV !== "test") {
+  // Persist high-signal security events only to MongoDB (avoid double-writes and noisy traffic)
+  if (process.env.NODE_ENV !== "test" && DB_PERSISTED_EVENTS.has(eventType)) {
     saveSecurityEventToDb(event).catch(() => {});
   }
 

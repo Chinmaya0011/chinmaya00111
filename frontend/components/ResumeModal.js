@@ -68,9 +68,19 @@ export default function ResumeModal({ isOpen, onClose }) {
   }, []);
 
   const checkSession = useCallback(async () => {
-    setSessionState((prev) => ({ ...prev, checking: true }));
     setActionError(null);
-    readClientAccessSession(); // Auto-clears stale localStorage if expired
+    const localSession = readClientAccessSession();
+    if (!localSession?.authenticated) {
+      setSessionState({
+        checking: false,
+        authenticated: false,
+        emailMasked: null,
+        expiresAt: null,
+      });
+      return;
+    }
+
+    setSessionState((prev) => ({ ...prev, checking: true }));
 
     try {
       const res = await fetch("/api/resume/session", { cache: "no-store" });

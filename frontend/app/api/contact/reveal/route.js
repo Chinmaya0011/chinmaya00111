@@ -9,12 +9,15 @@ export async function GET(request) {
 
   const sessionCheck = validateResumeAccessSession(token);
   if (!sessionCheck.valid) {
-    logSecurityEvent({
-      eventType: "UNAUTHORIZED_CONTACT_ACCESS",
-      ip: clientIp,
-      status: "BLOCKED",
-      metadata: { endpoint: "/api/contact/reveal", reason: sessionCheck.reason },
-    });
+    // Only log forged/invalid session cookies; ignore anonymous unauthenticated page checks
+    if (token) {
+      logSecurityEvent({
+        eventType: "UNAUTHORIZED_CONTACT_ACCESS",
+        ip: clientIp,
+        status: "BLOCKED",
+        metadata: { endpoint: "/api/contact/reveal", reason: sessionCheck.reason },
+      });
+    }
     return NextResponse.json(
       {
         authenticated: false,

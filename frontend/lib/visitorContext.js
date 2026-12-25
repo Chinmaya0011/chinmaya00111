@@ -62,8 +62,18 @@ function cleanHeaderValue(value, maxLen = 120) {
   }
 }
 
+const GEO_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour per public IP
+const globalGeoCache = globalThis._portfolioGeoCache || new Map();
+globalThis._portfolioGeoCache = globalGeoCache;
+
 async function fetchPublicIpGeo(ip) {
   if (isPrivateOrLocalIp(ip)) return null;
+
+  const cached = globalGeoCache.get(ip);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 1200);
   try {
@@ -74,7 +84,7 @@ async function fetchPublicIpGeo(ip) {
     if (!res.ok) return null;
     const data = await res.json();
     if (!data || data.success === false) return null;
-    return {
+    const geoData = {
       country: cleanHeaderValue(data.country, 80),
       countryCode: cleanHeaderValue(data.country_code, 10),
       region: cleanHeaderValue(data.region, 80),
@@ -86,6 +96,13 @@ async function fetchPublicIpGeo(ip) {
       isp: cleanHeaderValue(data.connection?.isp || data.connection?.org, 120),
       source: "ipwho.is",
     };
+
+    if (globalGeoCache.size >= 500) {
+      const oldestKey = globalGeoCache.keys().next().value;
+      globalGeoCache.delete(oldestKey);
+    }
+    globalGeoCache.set(ip, { data: geoData, expiresAt: Date.now() + GEO_CACHE_TTL_MS });
+    return geoData;
   } catch {
     return null;
   } finally {
