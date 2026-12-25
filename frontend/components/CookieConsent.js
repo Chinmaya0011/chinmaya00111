@@ -7,6 +7,7 @@ import Link from "next/link";
 
 const CONSENT_STORAGE_KEY = "chinmaya_cookie_consent_v1";
 const VISITOR_ID_STORAGE_KEY = "chinmaya_visitor_id_v1";
+const SESSION_SYNC_KEY = "chinmaya_cookie_synced_v1";
 
 function getOrCreateVisitorId() {
   try {
@@ -20,6 +21,50 @@ function getOrCreateVisitorId() {
     return existing;
   } catch {
     return null;
+  }
+}
+
+function syncConsentToServer({ visitorId, action, analytics, marketing, theme, fontSize }) {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+    const screenSize =
+      typeof window !== "undefined" && window.screen
+        ? `${window.screen.width}x${window.screen.height}`
+        : null;
+
+    fetch("/api/cookies", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        visitorId,
+        action,
+        version: 1,
+        preferences: {
+          essential: true,
+          analytics: Boolean(analytics),
+          marketing: Boolean(marketing),
+        },
+        appearance: { theme, fontSize },
+        device: {
+          language: typeof navigator !== "undefined" ? navigator.language : null,
+          timezone: tz,
+          screen: screenSize,
+          path: typeof window !== "undefined" ? window.location.pathname : "/",
+          referrer: typeof document !== "undefined" ? document.referrer || null : null,
+        },
+      }),
+    })
+      .then(() => {
+        try {
+          sessionStorage.setItem(SESSION_SYNC_KEY, "1");
+        } catch {
+          // ignore
+        }
+      })
+      .catch(() => {});
+  } catch {
+    // Non-blocking telemetry sync
   }
 }
 
@@ -40,11 +85,28 @@ export default function CookieConsent() {
         return () => clearTimeout(timer);
       } else {
         const parsed = JSON.parse(stored);
+        const analyticsState = Boolean(parsed.analytics);
+        const marketingState = Boolean(parsed.marketing);
         setPreferences({
           essential: true,
-          analytics: Boolean(parsed.analytics),
-          marketing: Boolean(parsed.marketing),
+          analytics: analyticsState,
+          marketing: marketingState,
         });
+
+        const path = typeof window !== "undefined" ? window.location.pathname : "/";
+        const alreadySynced = sessionStorage.getItem(SESSION_SYNC_KEY);
+        if (!alreadySynced && !path.startsWith("/admin")) {
+          syncConsentToServer({
+            visitorId: getOrCreateVisitorId(),
+            action:
+              parsed.action ||
+              (analyticsState && marketingState ? "accept_all" : "essential_only"),
+            analytics: analyticsState,
+            marketing: marketingState,
+            theme: localStorage.getItem("portfolio-theme") || "monochrome",
+            fontSize: localStorage.getItem("portfolio-font-size") || "standard",
+          });
+        }
       }
     } catch {
       // LocalStorage unavailable
@@ -62,6 +124,7 @@ export default function CookieConsent() {
   const saveConsent = (analyticsState, marketingState, action = "custom") => {
     const payload = {
       version: 1,
+      action,
       timestamp: new Date().toISOString(),
       essential: true,
       analytics: analyticsState,
@@ -90,39 +153,14 @@ export default function CookieConsent() {
     setIsOpen(false);
     setShowPreferences(false);
 
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
-      const screenSize =
-        typeof window !== "undefined" && window.screen
-          ? `${window.screen.width}x${window.screen.height}`
-          : null;
-
-      fetch("/api/cookies", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({
-          visitorId,
-          action,
-          version: 1,
-          preferences: {
-            essential: true,
-            analytics: analyticsState,
-            marketing: marketingState,
-          },
-          appearance: { theme, fontSize },
-          device: {
-            language: typeof navigator !== "undefined" ? navigator.language : null,
-            timezone: tz,
-            screen: screenSize,
-            path: typeof window !== "undefined" ? window.location.pathname : "/",
-            referrer: typeof document !== "undefined" ? document.referrer || null : null,
-          },
-        }),
-      }).catch(() => {});
-    } catch {
-      // Non-blocking telemetry sync
-    }
+    syncConsentToServer({
+      visitorId,
+      action,
+      analytics: analyticsState,
+      marketing: marketingState,
+      theme,
+      fontSize,
+    });
   };
 
   const handleAcceptAll = () => saveConsent(true, true, "accept_all");

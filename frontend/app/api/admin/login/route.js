@@ -104,11 +104,15 @@ export async function POST(request) {
     { status: 200, headers: NO_INDEX_HEADERS }
   );
 
+  const isHttps =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.url?.startsWith("https://");
+
   response.cookies.set({
     name: ADMIN_SESSION_COOKIE,
     value: result.sessionToken,
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     sameSite: "strict",
     path: "/",
     maxAge: Math.floor(ADMIN_SESSION_TTL_MS / 1000),

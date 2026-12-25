@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import { ObjectId } from "mongodb";
 import { ADMIN_SESSION_COOKIE, validateAdminSession } from "@/lib/adminAuth";
 import { getDb } from "@/lib/mongodb";
+import { verifySameOrigin } from "@/lib/securityStore";
 import { getClientIp, logSecurityEvent } from "@/lib/securityLogger";
 
 const NO_INDEX_HEADERS = {
@@ -9,31 +11,55 @@ const NO_INDEX_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
-function serializeDoc(doc) {
-  return {
-    ...doc,
-    _id: doc._id ? String(doc._id) : undefined,
-    createdAt: doc.createdAt instanceof Date ? doc.createdAt.toISOString() : doc.createdAt,
-    updatedAt: doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : doc.updatedAt,
-  };
+const COLLECTION_MAP = {
+  cookies: "cookie_consents",
+  contacts: "contact_messages",
+  inquiries: "project_inquiries",
+  leads: "verified_leads",
+  events: "security_events",
+};
+
+const ALLOWED_STATUSES = new Set(["NEW", "REVIEWED", "ARCHIVED"]);
+
+function serializeValue(val) {
+  if (val === null || val === undefined) return val;
+  if (val instanceof Date) return val.toISOString();
+  if (val instanceof ObjectId) return val.toHexString();
+  if (Array.isArray(val)) return val.map(serializeValue);
+  if (typeof val === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = serializeValue(v);
+    }
+    return out;
+  }
+  return val;
 }
 
-export async function GET(request) {
+async function requireAdmin(request) {
   const clientIp = getClientIp(request);
   const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
   const sessionCheck = await validateAdminSession(token);
-
   if (!sessionCheck.valid) {
     logSecurityEvent({
       eventType: "ADMIN_UNAUTHORIZED_DATA_ACCESS",
       ip: clientIp,
       status: "BLOCKED",
     });
-    return NextResponse.json(
-      { authenticated: false, error: "Authentication required." },
-      { status: 401, headers: NO_INDEX_HEADERS }
-    );
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { authenticated: false, error: "Authentication required." },
+        { status: 401, headers: NO_INDEX_HEADERS }
+      ),
+    };
   }
+  return { ok: true, session: sessionCheck.session, clientIp };
+}
+
+export async function GET(request) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
 
   const db = await getDb();
   if (!db) {
@@ -43,7 +69,7 @@ export async function GET(request) {
     );
   }
 
-  const limit = 200;
+  const limit = 250;
 
   const [
     cookiesDocs,
@@ -72,7 +98,8 @@ export async function GET(request) {
   return NextResponse.json(
     {
       success: true,
-      user: sessionCheck.session,
+      dbName: db.databaseName,
+      user: auth.session,
       counts: {
         cookies: cookiesTotal,
         contacts: contactsTotal,
@@ -81,13 +108,75 @@ export async function GET(request) {
         events: eventsTotal,
       },
       data: {
-        cookies: cookiesDocs.map(serializeDoc),
-        contacts: contactsDocs.map(serializeDoc),
-        inquiries: inquiriesDocs.map(serializeDoc),
-        leads: leadsDocs.map(serializeDoc),
-        events: eventsDocs.map(serializeDoc),
+        cookies: cookiesDocs.map(serializeValue),
+        contacts: contactsDocs.map(serializeValue),
+        inquiries: inquiriesDocs.map(serializeValue),
+        leads: leadsDocs.map(serializeValue),
+        events: eventsDocs.map(serializeValue),
       },
     },
     { status: 200, headers: NO_INDEX_HEADERS }
   );
+}
+
+export async function PATCH(request) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ success: false, error: "Forbidden origin." }, { status: 403, headers: NO_INDEX_HEADERS });
+  }
+
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "Malformed JSON." }, { status: 400, headers: NO_INDEX_HEADERS });
+  }
+
+  const { collection, id, status } = body || {};
+  if (!["contacts", "inquiries"].includes(collection) || !id || !ObjectId.isValid(id) || !ALLOWED_STATUSES.has(status)) {
+    return NextResponse.json({ success: false, error: "Invalid update payload." }, { status: 422, headers: NO_INDEX_HEADERS });
+  }
+
+  const db = await getDb();
+  if (!db) {
+    return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 503, headers: NO_INDEX_HEADERS });
+  }
+
+  await db
+    .collection(COLLECTION_MAP[collection])
+    .updateOne({ _id: new ObjectId(id) }, { $set: { status, updatedAt: new Date() } });
+
+  return NextResponse.json({ success: true, status }, { status: 200, headers: NO_INDEX_HEADERS });
+}
+
+export async function DELETE(request) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ success: false, error: "Forbidden origin." }, { status: 403, headers: NO_INDEX_HEADERS });
+  }
+
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "Malformed JSON." }, { status: 400, headers: NO_INDEX_HEADERS });
+  }
+
+  const { collection, id } = body || {};
+  const targetCollection = COLLECTION_MAP[collection];
+  if (!targetCollection || !id || !ObjectId.isValid(id)) {
+    return NextResponse.json({ success: false, error: "Invalid delete parameters." }, { status: 422, headers: NO_INDEX_HEADERS });
+  }
+
+  const db = await getDb();
+  if (!db) {
+    return NextResponse.json({ success: false, error: "Database unavailable." }, { status: 503, headers: NO_INDEX_HEADERS });
+  }
+
+  const res = await db.collection(targetCollection).deleteOne({ _id: new ObjectId(id) });
+  return NextResponse.json({ success: res.deletedCount > 0 }, { status: 200, headers: NO_INDEX_HEADERS });
 }

@@ -16,7 +16,9 @@ export default function AdminPage() {
     <div className="min-h-dvh flex flex-col">
       <Navbar />
       <main className="flex-1 pt-24 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 lg:px-8 relative z-10">
-        <AdminDashboardClient />
+        <div className="max-w-[1440px] mx-auto">
+          <AdminDashboardClient />
+        </div>
       </main>
       <Footer />
     </div>
